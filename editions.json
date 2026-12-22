@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-22",
+    "titre": "À Marseille, Amine Kessaci rejoint Raphaël Glucksmann. Bruno Le Maire confirme qu’il ne sera pas candidat",
+    "points": [
+      {
+        "titre": "Un engagement contre le trafic de drogue",
+        "texte": "Mardi 22 décembre, à la cité de La Paternelle, Amine Kessaci a annoncé son soutien à Raphaël Glucksmann, candidat du Parti socialiste et de Place publique. L’adjoint au maire de Marseille, engagé contre le trafic de drogue, a quitté Les Écologistes. Son ancien parti soutient Jean-Luc Mélenchon.",
+        "sources": [
+          [
+            "Le HuffPost",
+            "https://www.huffingtonpost.fr/politique/article/presidentielle-2027-amine-kessaci-a-officialise-son-soutien-a-raphael-glucksmann-dans-un-lieu-symbolique_377245.html"
+          ],
+          [
+            "Le Progrès",
+            "https://www.leprogres.fr/elections/2026/12/22/amine-kessaci-qui-a-quitte-les-ecologistes-annonce-son-soutient-a-raphael-glucksmann"
+          ]
+        ]
+      },
+      {
+        "titre": "Bruno Le Maire salue David Lisnard sans le soutenir",
+        "texte": "Sur LCI, l’ancien ministre de l’Économie a confirmé mardi qu’il ne se présenterait pas. Il partage avec le maire de Cannes la volonté de réformer les institutions. Il exprime toutefois des réserves sur les propositions de David Lisnard en matière de protection sociale et lui demande de clarifier sa position vis-à-vis de l’extrême droite.",
+        "sources": [
+          [
+            "Le Parisien",
+            "https://www.leparisien.fr/elections/presidentielle/presidentielle-2027-bruno-le-maire-renonce-a-se-presenter-et-assure-partager-le-meme-diagnostic-que-david-lisnard-22-12-2026-UP4GY2RB3NCB3FEZ2U3MYQGYA4.php"
+          ],
+          [
+            "Le Monde",
+            "https://www.lemonde.fr/politique/article/2026/12/22/presidentielle-2027-bruno-le-maire-flatte-david-lisnard-mais-se-garde-de-le-soutenir_6824567_823448.html"
+          ]
+        ]
+      },
+      {
+        "titre": "Marine Le Pen va-t-elle maintenir son recours ?",
+        "texte": "Selon Le Monde du 22 décembre, plusieurs avocats de Marine Le Pen lui conseillent de retirer son pourvoi en cassation dans l’affaire des assistants parlementaires du Front national. Ils craignent qu’une annulation de sa condamnation suivie d’un nouveau procès laisse planer un doute sur son droit de se présenter. Le 18 décembre, elle disait ne pas envisager de retrait. Aucune décision de retrait n’a été annoncée mardi.",
+        "sources": [
+          [
+            "Le Monde",
+            "https://www.lemonde.fr/politique/article/2026/12/22/marine-le-pen-confrontee-au-risque-d-ineligibilite-reflechit-au-retrait-de-son-pourvoi-synonyme-de-condamnation-definitive_6824560_823448.html"
+          ],
+          [
+            "Cour de cassation · communiqué du 16 décembre (PDF)",
+            "https://www.courdecassation.fr/getattacheddoc/6b23bb686c2e17781235dde0/ba0f593c3ca64cbf5f75fb21626e8f4d#page=1"
+          ]
+        ]
+      }
+    ],
+    "suite": "La Cour de cassation a fixé au 4 mars 2027 l’audience consacrée aux recours dans cette affaire. La date de l’audience ne donne pas celle de la décision."
+  },
+  {
     "date": "2026-12-21",
     "titre": "À gauche, l’accord avec Mélenchon divise encore les écologistes",
     "points": [
