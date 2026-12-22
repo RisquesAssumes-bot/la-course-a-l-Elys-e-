@@ -1,5 +1,5 @@
 {
-  "derniere_maj": "2026-12-22T00:13:49+00:00",
+  "derniere_maj": "2026-12-22T15:30:13+01:00",
   "source_sondages": "Moyenne agrégée (Elabe / Ipsos / Ifop — déc. 2026, marge d'erreur ±2 à 3 pts)",
   "ecuries": [
     {
@@ -119,6 +119,60 @@
     {
       "key": "nationale",
       "source": "Politique : Toute l’actualité sur Le Monde.fr.",
+      "titre": "Présidentielle 2027 : « Le tour de passe-passe de Marine Le Pen sur l’usage du référendum n’admet aucun échec : ni le non du peuple ni celui du juge »",
+      "date": "2026-12-22",
+      "ecurie_id": "lepen",
+      "url": "https://www.lemonde.fr/idees/article/2026/12/22/presidentielle-2027-le-tour-de-passe-passe-de-marine-le-pen-sur-l-usage-du-referendum-n-admet-aucun-echec-ni-le-non-du-peuple-ni-celui-du-juge_6824507_3232.html",
+      "resume": "La candidate du RN se réclame du général de Gaulle, mais elle omet la moitié de son héritage en oubliant que quand celui-ci sollicitait le peuple, il engageait sa responsabilité, estime le juriste Pierre Brunet, dans une tribune au « Monde »."
+    },
+    {
+      "key": "nationale",
+      "source": "Politique : Toute l’actualité sur Le Monde.fr.",
+      "titre": "Présidentielle 2027 : Amine Kessaci annonce son soutien à Raphaël Glucksmann et quitte Les Ecologistes",
+      "date": "2026-12-22",
+      "ecurie_id": "melenchon",
+      "url": "https://www.lemonde.fr/politique/article/2026/12/22/amine-kessaci-quitte-les-ecologistes-a-marseille-refusant-l-alliance-avec-la-france-insoumise-et-jean-luc-melenchon_6824485_823448.html",
+      "resume": "A Marseille, le médiatique militant contre le narcotrafic a justifié mardi sa décision en raison de l’alliance avec La France insoumise, ajoutant qu’il ne pourra « jamais » militer pour son candidat, Jean-Luc Mélenchon."
+    },
+    {
+      "key": "nationale",
+      "source": "Politique : Toute l’actualité sur Le Monde.fr.",
+      "titre": "Présidentielle 2027 : Amine Kessaci annonce son soutien à Raphaël Glucksmann et quitte Les Ecologistes",
+      "date": "2026-12-22",
+      "ecurie_id": "glucksmann",
+      "url": "https://www.lemonde.fr/politique/article/2026/12/22/amine-kessaci-quitte-les-ecologistes-a-marseille-refusant-l-alliance-avec-la-france-insoumise-et-jean-luc-melenchon_6824485_823448.html",
+      "resume": "A Marseille, le médiatique militant contre le narcotrafic a justifié mardi sa décision en raison de l’alliance avec La France insoumise, ajoutant qu’il ne pourra « jamais » militer pour son candidat, Jean-Luc Mélenchon."
+    },
+    {
+      "key": "nationale",
+      "source": "Politique : Toute l’actualité sur Le Monde.fr.",
+      "titre": "Garry Kasparov : « Marine Le Pen et Jean-Luc Mélenchon sont les deux finalistes favoris de Poutine pour la présidentielle, j’en suis convaincu »",
+      "date": "2026-12-22",
+      "ecurie_id": "lepen",
+      "url": "https://www.lemonde.fr/idees/article/2026/12/22/garry-kasparov-marine-le-pen-et-jean-luc-melenchon-sont-les-deux-finalistes-favoris-de-poutine-pour-la-presidentielle-j-en-suis-convaincu_6824406_3232.html",
+      "resume": "L’analyse des votes et des déclarations du Rassemblement national et de La France insoumise à l’Assemblée nationale et au Parlement européen depuis l’invasion de l’Ukraine ne peut que ravir le chef du Kremlin, observe l’ancien champion du monde d’échecs et opposant russe en exil, dans une tribune au « Monde »."
+    },
+    {
+      "key": "nationale",
+      "source": "Politique : Toute l’actualité sur Le Monde.fr.",
+      "titre": "Garry Kasparov : « Marine Le Pen et Jean-Luc Mélenchon sont les deux finalistes favoris de Poutine pour la présidentielle, j’en suis convaincu »",
+      "date": "2026-12-22",
+      "ecurie_id": "melenchon",
+      "url": "https://www.lemonde.fr/idees/article/2026/12/22/garry-kasparov-marine-le-pen-et-jean-luc-melenchon-sont-les-deux-finalistes-favoris-de-poutine-pour-la-presidentielle-j-en-suis-convaincu_6824406_3232.html",
+      "resume": "L’analyse des votes et des déclarations du Rassemblement national et de La France insoumise à l’Assemblée nationale et au Parlement européen depuis l’invasion de l’Ukraine ne peut que ravir le chef du Kremlin, observe l’ancien champion du monde d’échecs et opposant russe en exil, dans une tribune au « Monde »."
+    },
+    {
+      "key": "nationale",
+      "source": "Politique : Toute l’actualité sur Le Monde.fr.",
+      "titre": "LFI et la police : une guerre des mots et un programme de réforme « de la cave au grenier » pour l’élection présidentielle de 2027",
+      "date": "2026-12-22",
+      "ecurie_id": "melenchon",
+      "url": "https://www.lemonde.fr/societe/article/2026/12/22/lfi-et-la-police-une-guerre-des-mots-et-un-programme-de-reforme-de-la-cave-au-grenier-pour-l-election-presidentielle-de-2027_6824404_3224.html",
+      "resume": "Jean-Luc Mélenchon a haussé le ton lors de la mobilisation des lycéens, dénonçant par exemple la « sauvagerie policière », au risque de créer une rupture avec les troupes, syndicats en tête. Les « insoumis » veulent en finir avec le cycle de politique sécuritaire amorcé par Nicolas Sarkozy."
+    },
+    {
+      "key": "nationale",
+      "source": "Politique : Toute l’actualité sur Le Monde.fr.",
       "titre": "Présidentielle 2027 : Amine Kessaci se rapproche de Raphaël Glucksmann",
       "date": "2026-12-21",
       "ecurie_id": "glucksmann",
@@ -126,13 +180,40 @@
       "resume": "L’élu écologiste marseillais, connu pour son combat contre les ravages du trafic de drogue, était très critique envers l’accord conclu entre La France insoumise et Les Ecologistes."
     },
     {
-      "key": "nationale",
-      "source": "Politique : Toute l’actualité sur Le Monde.fr.",
-      "titre": "Projet d’attentat : LFI accuse Laurent Nuñez de « minimiser » les menaces ; « des personnalités du RN » également visées, selon Marine Le Pen",
-      "date": "2026-12-21",
-      "ecurie_id": "lepen",
-      "url": "https://www.lemonde.fr/politique/article/2026/12/21/projet-d-attentat-lfi-accuse-laurent-nunez-de-minimiser-les-menaces-des-personnalites-du-rn-egalement-visees-selon-marine-le-pen_6824066_823449.html",
-      "resume": "Des membres de La France insoumise, dont le député Eric Coquerel, regrettent de ne pas avoir été prévenus par les autorités et d’avoir découvert le projet d’attentat dans la presse."
+      "key": "locale",
+      "source": "Ouest France.fr - L'actualité en direct, en continu et en images",
+      "titre": "Présidentielle 2027. « Ce n’est pas possible » : Amine Kessaci quitte les Écologistes après l’accord avec LFI et soutient Raphaël Glucksmann",
+      "date": "2026-12-22",
+      "ecurie_id": "glucksmann",
+      "url": "https://www.ouest-france.fr/elections/presidentielle/presidentielle-2027-ce-nest-pas-possible-amine-kessaci-quitte-les-ecologistes-apres-laccord-du-parti-avec-la-france-insoumise-8655054a-fd5c-11f1-ac39-07ca3283b1bc?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
+      "resume": "Le militant anti-narcotrafic marseillais Amine Kessaci, qui avait annoncé abandonner ses fonctions de porte-parole du parti Les Écologistes, lundi, en raison de l’accord conclu entre Marine Tondelier et La France insoumise pour la présidentielle, quitte le parti. Après une rencontre avec le candidat social-démocrate Raphaël Glucksmann, ce mardi, à Marseille, il a annoncé désormais qu’il le soutenait."
+    },
+    {
+      "key": "franceinfo",
+      "source": "franceinfo- Politique",
+      "titre": "DIRECT. Présidentielle 2027 : le militant marseillais anti-narcotrafic Amine Kessaci apporte son soutien à Raphaël Glucksmann",
+      "date": "2026-12-22",
+      "ecurie_id": "glucksmann",
+      "url": "https://www.franceinfo.fr/elections/direct-presidentielle-2027-amine-kessaci-quitte-le-parti-des-ecologistes-apres-l-accord-avec-la-france-insoumise_8339774.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "Le jeune militant anti-narcotrafic avait annoncé un peu plus tôt mardi quitter Les Ecologistes en raison de l'alliance nouée avec La France insoumise."
+    },
+    {
+      "key": "franceinfo",
+      "source": "franceinfo- Politique",
+      "titre": "Narcotrafic, prix des carburants, dates de la présidentielle, David Lisnard... Le \"8h30 franceinfo\" de Mathieu Lefèvre",
+      "date": "2026-12-22",
+      "ecurie_id": "lisnard",
+      "url": "https://www.franceinfo.fr/replay-radio/8h30-fauvelle-dely/narcotrafic-prix-des-carburants-dates-de-la-presidentielle-david-lisnard-le-8h30-franceinfo-de-mathieu-lefevre_8314638.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "Mathieu Lefèvre, porte-parole du gouvernement et ministre délégué chargé de la Transition écologique, est l'invité du \"8h30 franceinfo\", le 22 décembre 2026."
+    },
+    {
+      "key": "franceinfo",
+      "source": "franceinfo- Politique",
+      "titre": "Bruno Le Maire renonce à se présenter à la présidentielle et salue certaines positions de David Lisnard",
+      "date": "2026-12-22",
+      "ecurie_id": "lisnard",
+      "url": "https://www.franceinfo.fr/elections/bruno-le-maire-renonce-a-la-presidentielle-et-defend-les-positions-de-david-lisnard_8339750.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "L'ancien ministre de l'Economie n'a pas pour autant apporté son soutien au candidat de Nouvelle Energie et lui adresse quelques critiques, estimant notamment qu'il ne peut y avoir \"aucune ambiguïté par rapport à l'extrême droite\"."
     },
     {
       "key": "franceinfo",
@@ -147,73 +228,10 @@
       "key": "franceinfo",
       "source": "franceinfo- Politique",
       "titre": "\"Je préfère renoncer à une fonction qu'à mes convictions\" : Amine Kessaci quitte ses fonctions de porte-parole des Ecologistes après l'accord avec La France insoumise",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "ecurie_id": "melenchon",
       "url": "https://www.franceinfo.fr/elections/presidentielle/je-prefere-renoncer-a-une-fonction-qu-a-mes-convictions-amine-kessaci-quitte-ses-fonctions-de-porte-parole-des-ecologistes-apres-l-accord-avec-la-france-insoumise_8338907.html#xtor=RSS-3-%5Bpolitique%5D",
       "resume": "\"Notre parti a fait le choix de rejoindre une coalition politique avec Jean-Luc Mélenchon et LFI. Je respecte cette décision collective, mais je ne peux ni la partager ni l'incarner\", explique le militant anti-narcotrafic."
-    },
-    {
-      "key": "franceinfo",
-      "source": "franceinfo- Politique",
-      "titre": "\"David Lisnard, c’est bizarre qu’il n'ait pas été élu Miss France\" s'interroge Julien Odoul",
-      "date": "2026-12-21",
-      "ecurie_id": "lepen",
-      "url": "https://www.franceinfo.fr/elections/david-lisnard-c-est-bizarre-qu-il-ait-pas-ete-elu-miss-france-s-interroge-julien-odoul_8338559.html#xtor=RSS-3-%5Bpolitique%5D",
-      "resume": "Le RN, par la voix de son porte-parole Julien Odoul dénonce le double-jeu de David Lisnard, potentiellement candidat à la présidentielle face à Marine Le Pen Qui, selon lui, pour être élu, ne pourra pas se passer des voix macronistes."
-    },
-    {
-      "key": "franceinfo",
-      "source": "franceinfo- Politique",
-      "titre": "\"David Lisnard, c’est bizarre qu’il n'ait pas été élu Miss France\" s'interroge Julien Odoul",
-      "date": "2026-12-21",
-      "ecurie_id": "lisnard",
-      "url": "https://www.franceinfo.fr/elections/david-lisnard-c-est-bizarre-qu-il-ait-pas-ete-elu-miss-france-s-interroge-julien-odoul_8338559.html#xtor=RSS-3-%5Bpolitique%5D",
-      "resume": "Le RN, par la voix de son porte-parole Julien Odoul dénonce le double-jeu de David Lisnard, potentiellement candidat à la présidentielle face à Marine Le Pen Qui, selon lui, pour être élu, ne pourra pas se passer des voix macronistes."
-    },
-    {
-      "key": "franceinfo",
-      "source": "franceinfo- Politique",
-      "titre": "ÉDITO. Marine Le Pen veut-elle un traitement de faveur judiciaire ?",
-      "date": "2026-12-21",
-      "ecurie_id": "lepen",
-      "url": "https://www.franceinfo.fr/politique/marine-le-pen/edito-marine-le-pen-veut-elle-un-traitement-de-faveur-judiciaire_8338508.html#xtor=RSS-3-%5Bpolitique%5D",
-      "resume": "Après le rejet de ses questions prioritaires de constitutionnalité la semaine dernière, la candidate du RN veut maintenant que la Cour de cassation dévoile son jeu."
-    },
-    {
-      "key": "franceinfo",
-      "source": "franceinfo- Politique",
-      "titre": "Projet d'attaque terroriste déjoué : \"Les larmes de crocodile de M. Mélenchon ne vont émouvoir personne\", affirme le député RN Julien Odoul",
-      "date": "2026-12-21",
-      "ecurie_id": "melenchon",
-      "url": "https://www.franceinfo.fr/politique/la-france-insoumise/projet-d-attaque-terroriste-dejoue-les-larmes-de-crocodile-de-m-melenchon-ne-vont-emouvoir-personne-affirme-le-depute-rn-julien-odoul_8338293.html#xtor=RSS-3-%5Bpolitique%5D",
-      "resume": "Selon le député du parti d'extrême droite, invité sur franceinfo lundi, la France insoumise \"fait de la violence son carburant\", alors que le parti de Jean-Luc Mélenchon a été la cible d'un projet d'attaque terroriste."
-    },
-    {
-      "key": "franceinfo",
-      "source": "franceinfo- Politique",
-      "titre": "Projet d'attentat déjoué : \"Jean-Luc Mélenchon devrait être plutôt reconnaissant envers ceux qui l'ont protégé\", estime la ministre Éléonore Caroit",
-      "date": "2026-12-21",
-      "ecurie_id": "melenchon",
-      "url": "https://www.franceinfo.fr/replay-magazine/franceinfo/l-invite-politique/le-7-40-franceinfo-du-lundi-21-decembre-2026_8307786.html#xtor=RSS-3-%5Bpolitique%5D",
-      "resume": "Interrogée ce lundi 21 décembre sur les révélations concernant un attentat déjoué contre des cibles politiques, dont le siège de LFI, la ministre déléguée auprès du ministre de l'Europe et des Affaires étrangères déplore \"un climat délétère\", et une \"violence verbale qui va inéluctablement à des formes de violence physique.\""
-    },
-    {
-      "key": "franceinfo",
-      "source": "franceinfo- Politique",
-      "titre": "Attaque terroriste déjouée, pourvoi en cassation de Marine Le Pen, David Lisnard... \"Le 8h30 franceinfo\" de Julien Odoul",
-      "date": "2026-12-21",
-      "ecurie_id": "lepen",
-      "url": "https://www.franceinfo.fr/replay-radio/8h30-fauvelle-dely/attaque-terroriste-dejouee-pourvoi-en-cassation-de-marine-le-pen-david-lisnard-le-8h30-franceinfo-de-julien-odoul_8314641.html#xtor=RSS-3-%5Bpolitique%5D",
-      "resume": "Julien Odoul, député RN de l'Yonne, porte-parole du RN, est l'invité du \"8h30 franceinfo\", le 21 décembre 2026."
-    },
-    {
-      "key": "franceinfo",
-      "source": "franceinfo- Politique",
-      "titre": "Attaque terroriste déjouée, pourvoi en cassation de Marine Le Pen, David Lisnard... \"Le 8h30 franceinfo\" de Julien Odoul",
-      "date": "2026-12-21",
-      "ecurie_id": "lisnard",
-      "url": "https://www.franceinfo.fr/replay-radio/8h30-fauvelle-dely/attaque-terroriste-dejouee-pourvoi-en-cassation-de-marine-le-pen-david-lisnard-le-8h30-franceinfo-de-julien-odoul_8314641.html#xtor=RSS-3-%5Bpolitique%5D",
-      "resume": "Julien Odoul, député RN de l'Yonne, porte-parole du RN, est l'invité du \"8h30 franceinfo\", le 21 décembre 2026."
     }
   ],
   "ticker": [
