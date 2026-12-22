@@ -163,7 +163,8 @@ dialog select{max-width:100%;padding:10px;background:#2c2442;border-radius:5px;f
 .c .panel{border-bottom:2px solid #61407d}.c .panel output{font:16px B}
 .c .buttons .primary{color:#211133;background:#ffdf46}
 @media(max-width:360px){.c .buttons button{font-size:14px}.c .panel output{font-size:14px}}
-.panel button.method{background:none;color:#9beede;display:block;font:13px Arial;padding:8px 0 0;min-height:26px;margin:auto}.c .panel output{font-size:15px}</style><body><div class="top"><b><i class="flag"></i>PRÉSIDENTIELLE 2027</b><small id="stamp"></small></div>
+.panel button.method{background:none;color:#9beede;display:block;font:13px Arial;padding:8px 0 0;min-height:26px;margin:auto}.c .panel output{font-size:15px}@media(max-width:1000px){footer .actu-long{display:none}}
+</style><body><div class="top"><b><i class="flag"></i>PRÉSIDENTIELLE 2027</b><small id="stamp"></small></div>
 <main><section class="c"><h1>GRAND PRIX<span>DE L’ÉLYSÉE</span></h1><svg id="track" viewBox="0 0 800 655" role="img" aria-label="Huit monoplaces roulent vers la droite. Rangs selon le rapport sélectionné.">
 <defs>
 <linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#311459"/><stop offset=".45" stop-color="#a01a78"/><stop offset="1" stop-color="#ff9963"/></linearGradient>
@@ -187,7 +188,7 @@ dialog select{max-width:100%;padding:10px;background:#2c2442;border-radius:5px;f
 <div class="buttons"><button id="back">← J−1</button><button class="primary" id="play">▶ Revoir</button><button id="next">J+1 →</button><button id="reset">16 déc.</button></div><button class="method" onclick="sources()">Sources et méthode · 2 enquêtes sur 6 jours</button></div>
 <div id="garage"></div></section><section class="a"></section><div><section class="b"></section><section class="press"></section></div></main>
 <div class="tools"><div id="ticker"></div><span id="status"></span>Jeu satirique · Intentions de vote sourcées<br><button onclick="sources()">Sources des sondages</button><button onclick="jsonView()">Voir les données</button></div>
-<footer><button onclick="openTab(this,0)">Course</button><button onclick="openTab(this,1)">Écuries</button><button onclick="openTab(this,2)">Paddock</button><button onclick="openTab(this,3)">Pronos</button><button onclick="openTab(this,4)">Gazette</button></footer><dialog></dialog><script>const KEY='gp_elysee_bets_v1',original={
+<footer><button onclick="openTab(this,0)">Course</button><button onclick="openTab(this,1)">Écuries</button><button onclick="openTab(this,2)">L’Actu<span class="actu-long"> des écuries</span></button><button onclick="openTab(this,3)">Pronos</button><button onclick="openTab(this,4)">Gazette</button></footer><dialog></dialog><script>const KEY='gp_elysee_bets_v1',original={
   "derniere_maj": "2026-12-22T00:13:49+00:00",
   "source_sondages": "Moyenne agrégée (Elabe / Ipsos / Ifop — déc. 2026, marge d'erreur ±2 à 3 pts)",
   "ecuries": [
@@ -435,8 +436,8 @@ function render(){
  let m=indexes.indexOf(1),l=indexes.indexOf(2);
  B.innerHTML='<header><span>LA GAZETTE</span><span>PARODIE</span></header><h2>À gauche, on double<br><em>par la droite ?</em></h2><div class="burst">'+[m,l].map(i=>'<button onclick="detail(this,'+i+')">'+pic(i)+'<span>'+short[i]+' · '+pct(E[i])+'</span></button>').join('')+'<i>VS</i></div><p>Lisnard met son clignotant. Mélenchon lui rappelle que pour doubler à gauche, il faut déjà se mettre d’accord sur la gauche.</p>';
  let news=articles();
- $('.press').innerHTML='<h2>Le paddock</h2>'+news.slice(0,2).map(a=>'<button onclick="openTab(this,2)"><small>'+esc(a.source)+' · '+date(a.date)+'</small>'+esc(a.titre)+'</button>').join('')+'<button onclick="openTab(this,2)">Tous les articles ('+news.length+') →</button>';
- document.querySelector('.a header span').textContent=race.day()===5?'HARRIS · 21 DÉC.':'IFOP · 16 DÉC.';$('#status').textContent=offline?'Version intégrée · ':'';$('#ticker').textContent='Paddock et Gazette hors historique · Pronostics sans argent';
+ $('.press').innerHTML='<h2>L’actu des écuries</h2>'+news.slice(0,2).map(a=>'<button onclick="openTab(this,2)"><small>'+esc(a.source)+' · '+date(a.date)+'</small>'+esc(a.titre)+'</button>').join('')+'<button onclick="openTab(this,2)">Tous les articles ('+news.length+') →</button>';
+ document.querySelector('.a header span').textContent=race.day()===5?'HARRIS · 21 DÉC.':'IFOP · 16 DÉC.';$('#status').textContent=offline?'Version intégrée · ':'';$('#ticker').textContent='L’actu des écuries et la Gazette ont leurs propres dates · Pronostics sans argent';
 }
 function show(html){race.stopRun();D.innerHTML='<button class="close" aria-label="Fermer" onclick="D.close()">×</button>'+html;if(!D.open)D.showModal();D.scrollTop=0}
 function date(d){return esc(d).split('-').reverse().join('/')}
@@ -446,14 +447,14 @@ function vote(i){return '<div class="vote">'+['hausse','baisse'].map(t=>'<button
 function bet(el,i,t){let id=E[i].id;if(votes[id]===t)delete votes[id];else votes[id]=t;try{localStorage.setItem(KEY,JSON.stringify(votes))}catch{}el.parentNode.outerHTML=vote(i)}
 function detail(el,i){
  arcade(i);let e=E[i];
- show(pic(i)+'<h2>'+e.nom+' · '+pct(e)+'</h2><p>'+esc(e.parti)+' · P' +rank(i)+'</p><small>'+(race.poll().label+' · '+date(race.poll().date))+' · Pronostic sans argent</small>'+vote(i)+'<h2>Radio des stands</h2><p>'+esc(e.radio)+'</p>'+(e.signal_faible?'<p>Signal faible · '+esc(e.signal_faible)+'</p>':'')+'<small>Texte de jeu · Stand de '+esc(e.lieutenant)+'</small><h2>Paddock</h2>'+links(i))
+ show(pic(i)+'<h2>'+e.nom+' · '+pct(e)+'</h2><p>'+esc(e.parti)+' · P' +rank(i)+'</p><small>'+(race.poll().label+' · '+date(race.poll().date))+' · Pronostic sans argent</small>'+vote(i)+'<h2>Radio des stands</h2><p>'+esc(e.radio)+'</p>'+(e.signal_faible?'<p>Signal faible · '+esc(e.signal_faible)+'</p>':'')+'<small>Texte de jeu · Stand de '+esc(e.lieutenant)+'</small><h2>L’actu des écuries</h2>'+links(i))
 }
 function filterNews(){let v=$('#team').value;$('#feed').innerHTML=links(v===''?null:+v,$('#source').value)}
 function openTab(el,i){
  if(i===4){B.scrollIntoView({block:'start'});return}
  if(!i){window.scrollTo(0,0);return}
  if(i===1)show('<h2>Choisis ton pilote</h2><div class="grid">'+E.map((e,j)=>'<button onclick="detail(this,'+j+')">'+pic(j)+e.nom+'</button>').join('')+'</div>')
- if(i===2)show('<h2>Le paddock</h2><select id="team" aria-label="Écurie" onchange="filterNews()"><option value="">Toutes les écuries</option>'+E.map((e,j)=>'<option value="'+j+'">'+e.nom+'</option>').join('')+'</select> <select id="source" aria-label="Source" onchange="filterNews()"><option value="">Toutes les sources</option>'+[...new Set(data.actualites.map(a=>a.key))].map(k=>'<option value="'+esc(k)+'">'+esc(({franceinfo:'Franceinfo',nationale:'Presse nationale',locale:'Presse locale',afp:'AFP'})[k]||k)+'</option>').join('')+'</select><div id="feed">'+links()+'</div>')
+ if(i===2)show('<h2>L’actu des écuries</h2><select id="team" aria-label="Écurie" onchange="filterNews()"><option value="">Toutes les écuries</option>'+E.map((e,j)=>'<option value="'+j+'">'+e.nom+'</option>').join('')+'</select> <select id="source" aria-label="Source" onchange="filterNews()"><option value="">Toutes les sources</option>'+[...new Set(data.actualites.map(a=>a.key))].map(k=>'<option value="'+esc(k)+'">'+esc(({franceinfo:'Franceinfo',nationale:'Presse nationale',locale:'Presse locale',afp:'AFP'})[k]||k)+'</option>').join('')+'</select><div id="feed">'+links()+'</div>')
  if(i===3)show('<h2>Mes pronostics</h2><small>Sans argent · Retouche ton choix pour l’annuler.</small><button class="share" onclick="shareVotes()">Partager mes pronos ↗</button><button onclick="if(confirm(\'Effacer tous tes pronostics ?\')){votes={};try{localStorage.removeItem(KEY)}catch{}openTab(this,3)}">Tout effacer</button>'+E.map((e,j)=>'<p>'+e.nom+'</p>'+vote(j)).join(''))
 }
 async function shareVotes(){let msg=E.filter(e=>votes[e.id]).map(e=>e.nom+' '+votes[e.id]).join(' · ');if(!msg)return alert('Choisis au moins un pronostic.');let text='Grand Prix de l’Élysée · Mes pronostics fictifs — '+msg+' '+location.href.split('?')[0];if(navigator.share){try{await navigator.share({text})}catch{}return}window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')}
@@ -520,7 +521,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)stopRun();
 return {day:()=>day,seek,stopRun,poll,polls,apply};
 })();
 function rank(i){return E.findIndex(e=>e.score_sondage===E[i].score_sondage)+1}
-function sources(){show('<h2>16–21 décembre 2026</h2><p>Intentions de vote au premier tour. Huit candidats extraits de listes plus larges, sans recalcul des pourcentages. Les rangs sont ceux de cette sélection. Les deux septièmes sont ex æquo.</p><p>Repères par date de rapport. Du 17 au 20, aucune nouvelle mesure retenue ici. Le classement du 16 reste visible. Deux instituts, des listes différentes et des terrains qui se chevauchent. Aucun mouvement quotidien ne peut en être déduit. Les distances sur la piste sont schématiques.</p>'+race.polls.map(m=>'<a target="_blank" rel="noopener" href="'+m.url+'">'+m.label+' · '+date(m.date)+' ↗<p>'+m.note+'</p></a>').join('')+'<p>Les sondages ne prédisent pas le résultat. La Gazette et les radios sont satiriques. Les articles du Paddock gardent leur propre date.</p>')}
+function sources(){show('<h2>16–21 décembre 2026</h2><p>Intentions de vote au premier tour. Huit candidats extraits de listes plus larges, sans recalcul des pourcentages. Les rangs sont ceux de cette sélection. Les deux septièmes sont ex æquo.</p><p>Repères par date de rapport. Du 17 au 20, aucune nouvelle mesure retenue ici. Le classement du 16 reste visible. Deux instituts, des listes différentes et des terrains qui se chevauchent. Aucun mouvement quotidien ne peut en être déduit. Les distances sur la piste sont schématiques.</p>'+race.polls.map(m=>'<a target="_blank" rel="noopener" href="'+m.url+'">'+m.label+' · '+date(m.date)+' ↗<p>'+m.note+'</p></a>').join('')+'<p>Les sondages ne prédisent pas le résultat. La Gazette et les radios sont satiriques. Chaque article de la rubrique « L’actu des écuries » conserve sa date de publication.</p>')}
 function syncTrack(){
  const n=race.day();$('#range').value=n;$('#day').textContent=(16+n)+' DÉC.';$('#call').textContent=n===5?'Toluna Harris · 21 déc.':n===0?'Ifop-Fiducial · 16 déc.':'Pas de nouveau relevé · base du 16';
  $('#back').disabled=!n;$('#next').disabled=n===5;
