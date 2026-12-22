@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-12-21",
+    "titre": "À gauche, l’accord avec Mélenchon divise encore les écologistes",
+    "points": [
+      {"titre":"À Marseille, un porte-parole passe la main","texte":"Amine Kessaci quitte ses fonctions de porte-parole des Écologistes après l’accord du parti avec La France insoumise. L’élu marseillais se rapproche de Raphaël Glucksmann. C’est un choix personnel qui ne remet pas en cause le vote des militants.","sources":[["Franceinfo","https://www.franceinfo.fr/elections/presidentielle/je-prefere-renoncer-a-une-fonction-qu-a-mes-convictions-amine-kessaci-quitte-ses-fonctions-de-porte-parole-des-ecologistes-apres-l-accord-avec-la-france-insoumise_8338907.html"],["Le Monde","https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/21/presidentielle-2027-amine-kessaci-se-rapproche-de-raphael-glucksmann_6824095_6205049.html"]]},
+      {"titre":"Qui devait prévenir LFI ?","texte":"Après la révélation d’un projet d’attentat déjoué, les responsables de La France insoumise reprochent au ministre de l’Intérieur de ne pas les avoir alertés. Le débat porte sur le moment où les personnes menacées doivent être informées.","sources":[["AFP via TV5MONDE","https://information.tv5monde.com/france/projet-dattentat-lfi-accuse-nunez-de-minimiser-les-menaces-la-visant-2849937"],["LCP","https://lcp.fr/actualites/projet-terroriste-contre-le-siege-de-la-france-insoumise-quels-dispositifs-de-protection"]]},
+      {"titre":"Deux points pour une place au second tour","texte":"Dans le scénario où Attal et Philippe se présentent tous les deux, Toluna Harris Interactive mesure Le Pen à 31 %, Mélenchon à 19 % et Lisnard à 17 %. L’incertitude du sondage ne permet pas de trancher la course à la deuxième place.","sources":[["Notice de l’enquête, p. 37","https://www.commission-des-sondages.fr/files/notices/2026/decembre/10442-pres-iv-toluna-harris-interactive-20-decembre.pdf#page=37"]]}
+    ],
+    "suite":"À surveiller dans le prochain sondage, la liste des candidats testés. Si elle change, les écarts peuvent bouger sans qu’un seul électeur ait changé d’avis."
+  },
+  {
+    "date":"2026-12-20",
+    "titre":"Un projet d’attentat déjoué contre LFI est rendu public",
+    "points":[
+      {"titre":"Une enquête commencée en novembre","texte":"TF1 et LCI révèlent ce dimanche que les services de renseignement ont déjoué un projet d’attaque visant La France insoumise. Deux suspects ont été interpellés en novembre. C’est la révélation qui date du 20 décembre.","sources":[["TF1 Info","https://www.tf1info.fr/justice-faits-divers/info-tf1-lci-un-projet-d-attentat-terroriste-d-ultra-droite-visant-la-france-insoumise-lfi-a-ete-dejoue-2483734.html"]]},
+      {"titre":"Le parti découvre la menace dans la presse","texte":"Des responsables de LFI disent ne pas avoir été prévenus. Laurent Nuñez, ministre de l’Intérieur, défend la décision de ne pas les informer plus tôt.","sources":[["Le Parisien","https://www.leparisien.fr/politique/projet-terroriste-contre-le-siege-de-lfi-les-insoumis-surpris-de-ne-pas-avoir-ete-informes-laurent-nunez-assume-20-12-2026-74DSDOOLI5EOTGEAFOCV2O2NGU.php"]]},
+      {"titre":"Au centre, le calendrier reste ouvert","texte":"Sur LCI, Thierry Breton évoque une possible clarification des candidatures fin janvier ou début février. L’ancien commissaire européen ne se déclare pas candidat.","sources":[["Politique Matin","https://www.politiquematin.fr/thierry-breton-lci-presidentielle-2027-rassemblement-janvier-fevrier-20-decembre-2026"]]}
+    ],
+    "suite":"Une question reste ouverte pour la campagne. Comment protéger les équipes politiques lorsqu’une enquête est encore en cours ?"
+  }
+]

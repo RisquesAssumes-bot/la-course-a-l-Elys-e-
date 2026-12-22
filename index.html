@@ -164,8 +164,27 @@ dialog select{max-width:100%;padding:10px;background:#2c2442;border-radius:5px;f
 .c .buttons .primary{color:#211133;background:#ffdf46}
 @media(max-width:360px){.c .buttons button{font-size:14px}.c .panel output{font-size:14px}}
 .panel button.method{background:none;color:#9beede;display:block;font:13px Arial;padding:8px 0 0;min-height:26px;margin:auto}.c .panel output{font-size:15px}@media(max-width:1000px){footer .actu-long{display:none}}
-</style><body><div class="top"><b><i class="flag"></i>PRÉSIDENTIELLE 2027</b><small id="stamp"></small></div>
-<main><section class="c"><h1>GRAND PRIX<span>DE L’ÉLYSÉE</span></h1><svg id="track" viewBox="0 0 800 655" role="img" aria-label="Huit monoplaces roulent vers la droite. Rangs selon le rapport sélectionné.">
+.daily{background:#1a182f;padding:17px 18px;border-top:4px solid #6af3d9;margin-top:16px;scroll-margin-top:8px}
+.daily .edition{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.daily h2{color:#6af3d9;font:italic 24px B}
+.daily select{font:14px B;border:1px solid #746990;border-radius:4px;background:#282240;padding:6px;color:#fff4d8;max-width:100%}
+.daily .lead{font:26px/1.04 B;color:#fff8df;margin:14px 0}
+.daily article{border-top:1px solid #544962;padding:12px 0 8px}
+.daily h3{margin:0;font:20px/1.13 B;color:#fff4d5}
+.daily p{font:15px/1.46 Arial;margin:7px 0;color:#e5dfef}
+.daily a{display:inline-block;margin:4px 14px 6px 0;font:bold 13px Arial;color:#71f3e1;text-underline-offset:3px}
+.daily details summary{font:18px B;color:#ffdf46;cursor:pointer;padding:9px 0}
+.daily .after{padding:10px 12px;border-left:3px solid #ffd850;background:#2c2442}
+.daily .after b{color:#ffdc48}.daily .after button{font-weight:bold;text-decoration:underline}
+.daily .note{font:12px Arial;color:#beb4d7}
+#identity{max-width:380px}#identity input{display:block;width:100%;margin:12px 0;background:#100d23;border:1px solid #7e739b;border-radius:5px;padding:13px;font-size:17px;color:white}
+#identity small,#account small{display:block;line-height:1.55}
+#account button,.minor{text-decoration:underline;margin:10px 10px 8px 0;font-size:14px}
+#feedback{position:fixed;bottom:72px;max-width:min(360px,92vw);margin:auto;left:0;right:0;background:#fff2c2;color:#151126;border:0;border-radius:6px;text-align:center;padding:12px;pointer-events:none}
+#feedback:empty{display:none}.error{color:#ffb5ab}button[disabled]{opacity:.55}
+@media(max-width:1000px){.daily{margin:0;border-radius:0;padding:16px}.daily h2{font-size:22px}.daily .lead{font-size:24px}.daily p{font-size:15px}}
+@media(max-width:1000px){main #garage{display:none!important}}@media(min-width:1001px){#garage{margin-top:16px}} .daily .edition select{max-width:122px} .daily .lead{font-weight:400}</style><body><div class="top"><b><i class="flag"></i>PRÉSIDENTIELLE 2027</b><small id="stamp"></small></div>
+<main><div><section class="c"><h1>GRAND PRIX<span>DE L’ÉLYSÉE</span></h1><svg id="track" viewBox="0 0 800 655" role="img" aria-label="Huit monoplaces roulent vers la droite. Rangs selon le rapport sélectionné.">
 <defs>
 <linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#311459"/><stop offset=".45" stop-color="#a01a78"/><stop offset="1" stop-color="#ff9963"/></linearGradient>
 <linearGradient id="road" x2="0" y2="1"><stop stop-color="#211942"/><stop offset="1" stop-color="#463556"/></linearGradient>
@@ -186,9 +205,9 @@ dialog select{max-width:100%;padding:10px;background:#2c2442;border-radius:5px;f
 <div class="panel"><div class="line"><span id="day"></span><output id="call"></output></div>
 <input type="range" min="0" max="5" value="0" step="1" aria-label="Jour consulté en décembre 2026" id="range">
 <div class="buttons"><button id="back">← J−1</button><button class="primary" id="play">▶ Revoir</button><button id="next">J+1 →</button><button id="reset">16 déc.</button></div><button class="method" onclick="sources()">Sources et méthode · 2 enquêtes sur 6 jours</button></div>
-<div id="garage"></div></section><section class="a"></section><div><section class="b"></section><section class="press"></section></div></main>
+</section><section id="daily" class="daily"></section><section class="c" id="garage"></section></div><section class="a"></section><div><section class="b"></section><section class="press"></section></div></main>
 <div class="tools"><div id="ticker"></div><span id="status"></span>Jeu satirique · Intentions de vote sourcées<br><button onclick="sources()">Sources des sondages</button><button onclick="jsonView()">Voir les données</button></div>
-<footer><button onclick="openTab(this,0)">Course</button><button onclick="openTab(this,1)">Écuries</button><button onclick="openTab(this,2)">L’Actu<span class="actu-long"> des écuries</span></button><button onclick="openTab(this,3)">Pronos</button><button onclick="openTab(this,4)">Gazette</button></footer><dialog></dialog><script>const KEY='gp_elysee_bets_v1',original={
+<footer><button onclick="openTab(this,0)">Course</button><button onclick="openTab(this,1)">Écuries</button><button onclick="openTab(this,2)">L’Actu<span class="actu-long"> des écuries</span></button><button onclick="openTab(this,3)">Pronos</button><button onclick="openTab(this,4)">Gazette</button></footer><dialog></dialog><dialog id="identity"><button class="close" aria-label="Fermer" onclick="idBox.close()">×</button><form id="sign"><h2>Un pseudo et c’est parti</h2><label for="alias">Ton pseudo de pilote</label><input id="alias" autofocus required maxlength="18" minlength="2" placeholder="Ex. Sardine13" autocomplete="off"><small>Seuls ton pseudo et tes points pourront apparaître au classement public. Tes choix restent privés. Ils seront enregistrés sur le serveur et tu seras reconnu sur ce navigateur. Si tu effaces ses données, tu perdras l’accès au profil. Suppression dans Pronos.</small><p class="error" id="aliasError" role="alert"></p><button type="submit" class="share">Enregistrer mon prono →</button><button type="button" class="minor" onclick="idBox.close()">Continuer sans jouer</button></form></dialog><div id="feedback" aria-live="polite"></div><script>const KEY='gp_elysee_bets_v1',original={
   "derniere_maj": "2026-12-22T00:13:49+00:00",
   "source_sondages": "Moyenne agrégée (Elabe / Ipsos / Ifop — déc. 2026, marge d'erreur ±2 à 3 pts)",
   "ecuries": [
@@ -437,14 +456,78 @@ function render(){
  B.innerHTML='<header><span>LA GAZETTE</span><span>PARODIE</span></header><h2>À gauche, on double<br><em>par la droite ?</em></h2><div class="burst">'+[m,l].map(i=>'<button onclick="detail(this,'+i+')">'+pic(i)+'<span>'+short[i]+' · '+pct(E[i])+'</span></button>').join('')+'<i>VS</i></div><p>Lisnard met son clignotant. Mélenchon lui rappelle que pour doubler à gauche, il faut déjà se mettre d’accord sur la gauche.</p>';
  let news=articles();
  $('.press').innerHTML='<h2>L’actu des écuries</h2>'+news.slice(0,2).map(a=>'<button onclick="openTab(this,2)"><small>'+esc(a.source)+' · '+date(a.date)+'</small>'+esc(a.titre)+'</button>').join('')+'<button onclick="openTab(this,2)">Tous les articles ('+news.length+') →</button>';
- document.querySelector('.a header span').textContent=race.day()===5?'HARRIS · 21 DÉC.':'IFOP · 16 DÉC.';$('#status').textContent=offline?'Version intégrée · ':'';$('#ticker').textContent='L’actu des écuries et la Gazette ont leurs propres dates · Pronostics sans argent';
+ document.querySelector('.a header span').textContent=race.day()===5?'HARRIS · 21 DÉC.':'IFOP · 16 DÉC.';$('#status').textContent=offline?'Version intégrée · ':'';$('#ticker').textContent='La piste retrace les sondages du 16 au 21 décembre 2026. Le point quotidien suit sa propre date.';
 }
 function show(html){race.stopRun();D.innerHTML='<button class="close" aria-label="Fermer" onclick="D.close()">×</button>'+html;if(!D.open)D.showModal();D.scrollTop=0}
 function date(d){return esc(d).split('-').reverse().join('/')}
 function articles(i,source){let seen=new Set();return data.actualites.filter(a=>(i==null||a.ecurie_id===E[i].id)&&(!source||a.key===source)&&/^https?:[/][/]/i.test(a.url)&&!seen.has(a.url)&&seen.add(a.url))}
 function links(i,source){return articles(i,source).map(a=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(a.url)+'"><small>'+esc(a.source)+' · '+date(a.date)+' ↗</small>'+esc(a.titre)+'<p>'+esc(a.resume)+'</p></a>').join('')||'<p>Aucun article pour cette sélection.</p>'}
-function vote(i){return '<div class="vote">'+['hausse','baisse'].map(t=>'<button aria-pressed="'+(votes[E[i].id]===t)+'" class="'+(votes[E[i].id]===t?'chosen':'')+'" onclick="bet(this,'+i+',this.value)" value="'+t+'">'+(t==='hausse'?'↗ Hausse':'↘ Baisse')+'</button>').join('')+'</div>'}
-function bet(el,i,t){let id=E[i].id;if(votes[id]===t)delete votes[id];else votes[id]=t;try{localStorage.setItem(KEY,JSON.stringify(votes))}catch{}el.parentNode.outerHTML=vote(i)}
+function vote(i){return '<div class="vote" data-pilot="'+i+'">'+['hausse','baisse'].map(t=>'<button aria-pressed="'+(votes[E[i].id]===t)+'" class="'+(votes[E[i].id]===t?'chosen':'')+'" onclick="bet(this,'+i+',this.value)" value="'+t+'">'+(t==='hausse'?'↗ Hausse':'↘ Baisse')+'</button>').join('')+'</div>'}
+const API='https://pronos-elysee-2027-ra.jazzyspool15.chatgpt.site/pronos', SESSION='gpe_pilote_v1',ROUND='harris-2026-12-21';
+let player={},busy=false,ranking=[],pending,noticeTimer;
+try{player=JSON.parse(localStorage.getItem(SESSION))||{}}catch{}
+const idBox=$('#identity');
+function notice(msg){let f=$('#feedback');if(D.open)D.append(f);else document.body.append(f);f.textContent=msg;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>f.textContent='',3200)}
+function lock(v){busy=v;document.querySelectorAll('.vote button,#account button,#identity .share').forEach(b=>b.disabled=v)}
+async function request(action,extra={}){
+ let response=await fetch(API,{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:player.token,nick:player.nick,action,round:ROUND,...extra}),signal:AbortSignal.timeout(14000)});
+ let r=await response.json();if(!response.ok)throw Error(r.error);return r
+}
+function remember(r){
+ player.nick=r.nick;votes=r.votes;ranking=r.ranking||[];
+ try{localStorage.setItem(SESSION,JSON.stringify(player));localStorage.setItem(KEY,JSON.stringify(votes))}catch{}
+ D.querySelectorAll('.vote').forEach(el=>{el.outerHTML=vote(+el.dataset.pilot)});
+ account();
+}
+function account(){
+ let a=$('#account');if(!a)return;
+ a.innerHTML=(player.nick?'<p>En piste · <b>'+esc(player.nick)+'</b></p><button onclick="clearData(false)">Effacer mes pronos</button><button onclick="clearData(true)">Supprimer mon profil</button>':'<p>Tu peux consulter tout le site sans jouer. Choisis une hausse ou une baisse pour commencer.</p>')+
+ '<small>Prochaine enquête comparable à Toluna Harris du 21/12/2026, scénario Attal et Philippe. Un point par bon prono. Les scores stables ne comptent pas. Validation après contrôle du prochain rapport.</small><details><summary style="margin:12px 0;cursor:pointer;color:#ffdc48">Classement des joueurs</summary>'+(ranking.length?ranking.map(x=>'<p>'+esc(x.nick)+' · '+x.points+' / '+x.total+'</p>').join(''):'<small>Aucun résultat chargé pour cette manche. Il faut deux enquêtes comparables pour départager les joueurs.</small>')+'</details>'
+}
+async function clearData(remove){
+ if(busy||!confirm(remove?'Supprimer ton pseudo et tous tes pronostics du serveur ?':'Effacer tes pronostics de la manche ?'))return;
+ lock(true);try{
+ const r=await request(remove?'delete':'clear');
+ if(remove){player={};votes={};ranking=[];try{localStorage.removeItem(SESSION);localStorage.removeItem(KEY)}catch{}openTab(null,3)}else remember(r);
+ notice(remove?'Profil supprimé':'Pronostics effacés')
+ }catch{notice('Suppression non confirmée. Réessaie.')}finally{lock(false)}
+}
+function bet(el,i,t){
+ if(busy)return;
+ const candidate=E[i].id;
+ pending={candidate,direction:votes[candidate]===t?null:t};
+ if(!player.nick){
+  $('#aliasError').textContent='';idBox.showModal();return
+ }
+ saveBet()
+}
+async function saveBet(){
+ if(busy)return;lock(true);
+ try{
+  const fresh=!player.nick;
+  if(fresh){
+   const nick=$('#alias').value.trim().normalize('NFC');
+   if(!/^[-_\p{L}0-9]{2,18}$/u.test(nick))throw Error('pseudo');
+   player.token??=Array.from(crypto.getRandomValues(new Uint8Array(32))).map(b=>b.toString(16).padStart(2,'0')).join('');
+   try{localStorage.setItem(SESSION,JSON.stringify(player))}catch{throw Error('storage')}
+   pending.nick=nick;
+  }
+  let r=await request('vote',pending);
+  remember(r);if(idBox.open)idBox.close();notice(pending.direction?'Pronostic enregistré pour '+r.nick:'Pronostic annulé')
+ }catch(err){
+ const msg=({taken:'Pseudo déjà pris, essaie une variante.',pseudo:'2 à 18 caractères, lettres, chiffres, tiret ou _',storage:'Active le stockage de ce navigateur pour jouer.'})[err.message]||'Enregistrement non confirmé. Réessaie.';
+ if(idBox.open)$('#aliasError').textContent=msg;else notice(msg)
+ }finally{lock(false)}
+}
+$('#sign').onsubmit=e=>{e.preventDefault();saveBet()};
+async function restore(){
+ if(busy)return;
+ lock(true);try{
+ const result=await request('read',player.token?{}:{token:Array.from(crypto.getRandomValues(new Uint8Array(32))).map(b=>b.toString(16).padStart(2,'0')).join('')});
+ if(player.token&&result.nick)remember(result);else{ranking=result.ranking||[];account()}
+ }catch{if(player.nick)notice('Hors connexion · dernière copie de tes pronos')}finally{lock(false)}
+}
+if(player.token)setTimeout(restore,0);
 function detail(el,i){
  arcade(i);let e=E[i];
  show(pic(i)+'<h2>'+e.nom+' · '+pct(e)+'</h2><p>'+esc(e.parti)+' · P' +rank(i)+'</p><small>'+(race.poll().label+' · '+date(race.poll().date))+' · Pronostic sans argent</small>'+vote(i)+'<h2>Radio des stands</h2><p>'+esc(e.radio)+'</p>'+(e.signal_faible?'<p>Signal faible · '+esc(e.signal_faible)+'</p>':'')+'<small>Texte de jeu · Stand de '+esc(e.lieutenant)+'</small><h2>L’actu des écuries</h2>'+links(i))
@@ -455,7 +538,8 @@ function openTab(el,i){
  if(!i){window.scrollTo(0,0);return}
  if(i===1)show('<h2>Choisis ton pilote</h2><div class="grid">'+E.map((e,j)=>'<button onclick="detail(this,'+j+')">'+pic(j)+e.nom+'</button>').join('')+'</div>')
  if(i===2)show('<h2>L’actu des écuries</h2><select id="team" aria-label="Écurie" onchange="filterNews()"><option value="">Toutes les écuries</option>'+E.map((e,j)=>'<option value="'+j+'">'+e.nom+'</option>').join('')+'</select> <select id="source" aria-label="Source" onchange="filterNews()"><option value="">Toutes les sources</option>'+[...new Set(data.actualites.map(a=>a.key))].map(k=>'<option value="'+esc(k)+'">'+esc(({franceinfo:'Franceinfo',nationale:'Presse nationale',locale:'Presse locale',afp:'AFP'})[k]||k)+'</option>').join('')+'</select><div id="feed">'+links()+'</div>')
- if(i===3)show('<h2>Mes pronostics</h2><small>Sans argent · Retouche ton choix pour l’annuler.</small><button class="share" onclick="shareVotes()">Partager mes pronos ↗</button><button onclick="if(confirm(\'Effacer tous tes pronostics ?\')){votes={};try{localStorage.removeItem(KEY)}catch{}openTab(this,3)}">Tout effacer</button>'+E.map((e,j)=>'<p>'+e.nom+'</p>'+vote(j)).join(''))
+ if(i===3){show('<h2>Mes pronostics</h2><div id="account"></div><small>Sans argent · Retouche ton choix pour l’annuler.</small><button class="share" onclick="shareVotes()">Partager mes pronos ↗</button>'+E.map((e,j)=>'<p>'+e.nom+'</p>'+vote(j)).join(''));account();if(!player.nick)restore()}
+
 }
 async function shareVotes(){let msg=E.filter(e=>votes[e.id]).map(e=>e.nom+' '+votes[e.id]).join(' · ');if(!msg)return alert('Choisis au moins un pronostic.');let text='Grand Prix de l’Élysée · Mes pronostics fictifs — '+msg+' '+location.href.split('?')[0];if(navigator.share){try{await navigator.share({text})}catch{}return}window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')}
 function jsonView(){show('<h2>Données de la course</h2><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(JSON.stringify(data,null,2))+'</pre>')}
@@ -539,4 +623,37 @@ if(!offline)fetch('./data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Erro
  if(x.ecuries.length!==8||!original.ecuries.every(o=>x.ecuries.some(e=>e.id===o.id&&e.avatar===o.avatar&&e.nom===o.nom&&Number.isFinite(e.score_sondage)&&Number.isFinite(e.evolution)))||!Array.isArray(x.actualites))throw Error();
  base=x;race.apply();render()
 }).catch(()=>{offline=true;base=original;race.apply();render()});
+const daily=$('#daily');
+let editions=[
+  {
+    "date": "2026-12-21",
+    "titre": "À gauche, l’accord avec Mélenchon divise encore les écologistes",
+    "points": [
+      {"titre":"À Marseille, un porte-parole passe la main","texte":"Amine Kessaci quitte ses fonctions de porte-parole des Écologistes après l’accord du parti avec La France insoumise. L’élu marseillais se rapproche de Raphaël Glucksmann. C’est un choix personnel qui ne remet pas en cause le vote des militants.","sources":[["Franceinfo","https://www.franceinfo.fr/elections/presidentielle/je-prefere-renoncer-a-une-fonction-qu-a-mes-convictions-amine-kessaci-quitte-ses-fonctions-de-porte-parole-des-ecologistes-apres-l-accord-avec-la-france-insoumise_8338907.html"],["Le Monde","https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/21/presidentielle-2027-amine-kessaci-se-rapproche-de-raphael-glucksmann_6824095_6205049.html"]]},
+      {"titre":"Qui devait prévenir LFI ?","texte":"Après la révélation d’un projet d’attentat déjoué, les responsables de La France insoumise reprochent au ministre de l’Intérieur de ne pas les avoir alertés. Le débat porte sur le moment où les personnes menacées doivent être informées.","sources":[["AFP via TV5MONDE","https://information.tv5monde.com/france/projet-dattentat-lfi-accuse-nunez-de-minimiser-les-menaces-la-visant-2849937"],["LCP","https://lcp.fr/actualites/projet-terroriste-contre-le-siege-de-la-france-insoumise-quels-dispositifs-de-protection"]]},
+      {"titre":"Deux points pour une place au second tour","texte":"Dans le scénario où Attal et Philippe se présentent tous les deux, Toluna Harris Interactive mesure Le Pen à 31 %, Mélenchon à 19 % et Lisnard à 17 %. L’incertitude du sondage ne permet pas de trancher la course à la deuxième place.","sources":[["Notice de l’enquête, p. 37","https://www.commission-des-sondages.fr/files/notices/2026/decembre/10442-pres-iv-toluna-harris-interactive-20-decembre.pdf#page=37"]]}
+    ],
+    "suite":"À surveiller dans le prochain sondage, la liste des candidats testés. Si elle change, les écarts peuvent bouger sans qu’un seul électeur ait changé d’avis."
+  },
+  {
+    "date":"2026-12-20",
+    "titre":"Un projet d’attentat déjoué contre LFI est rendu public",
+    "points":[
+      {"titre":"Une enquête commencée en novembre","texte":"TF1 et LCI révèlent ce dimanche que les services de renseignement ont déjoué un projet d’attaque visant La France insoumise. Deux suspects ont été interpellés en novembre. C’est la révélation qui date du 20 décembre.","sources":[["TF1 Info","https://www.tf1info.fr/justice-faits-divers/info-tf1-lci-un-projet-d-attentat-terroriste-d-ultra-droite-visant-la-france-insoumise-lfi-a-ete-dejoue-2483734.html"]]},
+      {"titre":"Le parti découvre la menace dans la presse","texte":"Des responsables de LFI disent ne pas avoir été prévenus. Laurent Nuñez, ministre de l’Intérieur, défend la décision de ne pas les informer plus tôt.","sources":[["Le Parisien","https://www.leparisien.fr/politique/projet-terroriste-contre-le-siege-de-lfi-les-insoumis-surpris-de-ne-pas-avoir-ete-informes-laurent-nunez-assume-20-12-2026-74DSDOOLI5EOTGEAFOCV2O2NGU.php"]]},
+      {"titre":"Au centre, le calendrier reste ouvert","texte":"Sur LCI, Thierry Breton évoque une possible clarification des candidatures fin janvier ou début février. L’ancien commissaire européen ne se déclare pas candidat.","sources":[["Politique Matin","https://www.politiquematin.fr/thierry-breton-lci-presidentielle-2027-rassemblement-janvier-fevrier-20-decembre-2026"]]}
+    ],
+    "suite":"Une question reste ouverte pour la campagne. Comment protéger les équipes politiques lorsqu’une enquête est encore en cours ?"
+  }
+]
+;
+function brief(index=0){
+ const e=editions[index];if(!e)return;
+ const article=(a)=>'<article><h3>'+esc(a.titre)+'</h3><p>'+esc(a.texte)+'</p>'+a.sources.filter(v=>/^https:\/\//.test(v[1])).map(v=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(v[1])+'">'+esc(v[0])+' ↗</a>').join('')+'</article>';
+ daily.innerHTML='<div class="edition"><h2>Le point sur la course</h2><select aria-label="Choisir une édition" onchange="brief(+this.value)">'+editions.map((d,i)=>'<option value="'+i+'" '+(index===i?'selected':'')+'>'+date(d.date)+'</option>').join('')+'</select></div><div class="lead">'+esc(e.titre)+'</div>'+article(e.points[0])+'<details><summary>Lire la suite · '+(e.points.length-1)+' autres infos</summary>'+e.points.slice(1).map(article).join('')+'<p class="after"><b>Et après ?</b> '+esc(e.suite)+'</p><p class="note">Synthèse assistée par IA · Liens vers les sources originales</p></details>';
+}
+brief();
+if(!offline)fetch('./editions.json',{cache:'no-store'}).then(r=>r.json()).then(list=>{
+ if(list.length&&list.every(x=>x.date&&x.points?.length&&x.points.every(a=>Array.isArray(a.sources)))){editions=list;if(!daily.querySelector('details').open)brief()}
+}).catch(()=>{});
 </script></body></html>
