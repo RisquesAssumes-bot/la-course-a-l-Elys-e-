@@ -152,9 +152,41 @@ dialog select{max-width:100%;padding:10px;background:#2c2442;border-radius:5px;f
 @media(max-width:1000px){.c h1{letter-spacing:-1.3px;font-size:clamp(22px,6.65vw,34px)}footer button{font-size:clamp(14px,4.2vw,19px);letter-spacing:0}.top b{white-space:nowrap}.top small{text-align:right}}
 @media(max-width:360px){.flag{display:none}.top{padding:10px 6px}}
 @media(min-width:1001px){footer button:last-child{display:none}}
-</style><body><div class="top"><b><i class="flag"></i>PRÉSIDENTIELLE 2027</b><small id="stamp"></small></div>
-<main><section class="c"></section><section class="a"></section><div><section class="b"></section><section class="press"></section></div></main>
-<div class="tools"><div id="ticker"></div><span id="status"></span>Jeu satirique · Chiffres non vérifiés<br><button id="sim" onclick="simulate()"></button><button onclick="jsonView()">Voir les données</button></div>
+.panel{padding:10px 4% 12px;background:linear-gradient(120deg,#302051,#201736);border-bottom:1px solid #554270}.line{font:clamp(18px,4.6vw,24px) B;gap:12px}.line span{color:#ffe146;white-space:nowrap}.line output{text-align:right;font-size:.88em;color:#78ffe2}.buttons button,#range{cursor:pointer;touch-action:manipulation}.buttons button{border:none;background:#49346b;color:#fff9dd;border-radius:6px;padding:8px 12px;font:18px B;min-height:42px}.buttons button:hover{filter:brightness(1.16)}.buttons button:active{transform:translateY(1px)}.buttons{gap:7px}.buttons button{flex:1;padding-inline:3px}.buttons .primary{background:#ffdf46;color:#211133;flex:1.55}.buttons button:disabled{opacity:.42;cursor:default}#range{width:100%;margin:7px 0 10px;accent-color:#ffe34f}.car{transition:transform 1.35s cubic-bezier(.36,.03,.3,1)}.scrub .car{transition:none}.wheel{transform-box:fill-box;transform-origin:center;animation:rotate .44s linear infinite}.stripes{animation:move .62s linear infinite}.sky{animation:move 14s linear infinite}.stop *{animation-play-state:paused!important}@keyframes rotate{to{transform:rotate(360deg)}}@keyframes move{to{transform:translateX(-160px)}}
+@media(prefers-reduced-motion:reduce){.wheel,.sky,.stripes{animation:none}.car{transition:none}}
+
+.panel .line,.panel .buttons{display:flex;align-items:center;justify-content:space-between}.panel .buttons .primary{flex:1.55}.panel .buttons button{padding-inline:3px}.panel button:disabled{opacity:.45}
+#track{display:block;width:100%;background:#311459}
+.c h1{background:#311459;padding-bottom:5px}
+.c .line{font-size:18px}.c .buttons button{font-size:16px}
+.c .car{cursor:pointer}.c .car:focus-visible{outline:3px solid #ffdc48}
+.c .panel{border-bottom:2px solid #61407d}.c .panel output{font:16px B}
+.c .buttons .primary{color:#211133;background:#ffdf46}
+@media(max-width:360px){.c .buttons button{font-size:14px}.c .panel output{font-size:14px}}
+.panel button.method{background:none;color:#9beede;display:block;font:13px Arial;padding:8px 0 0;min-height:26px;margin:auto}.c .panel output{font-size:15px}</style><body><div class="top"><b><i class="flag"></i>PRÉSIDENTIELLE 2027</b><small id="stamp"></small></div>
+<main><section class="c"><h1>GRAND PRIX<span>DE L’ÉLYSÉE</span></h1><svg id="track" viewBox="0 0 800 655" role="img" aria-label="Huit monoplaces roulent vers la droite. Rangs selon le rapport sélectionné.">
+<defs>
+<linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#311459"/><stop offset=".45" stop-color="#a01a78"/><stop offset="1" stop-color="#ff9963"/></linearGradient>
+<linearGradient id="road" x2="0" y2="1"><stop stop-color="#211942"/><stop offset="1" stop-color="#463556"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe56c"/><stop offset="1" stop-color="#ff7950"/></linearGradient>
+<pattern id="kerb" width="80" height="16" patternUnits="userSpaceOnUse"><rect width="80" height="16" fill="#ff3464"/><path d="M10 0H50L40 16H0Z" fill="#fff3cd"/></pattern>
+<pattern id="ch" width="24" height="24" patternUnits="userSpaceOnUse"><path fill="#fff6de" d="M0 0h12v12H0ZM12 12h12v12H12Z"/></pattern>
+<g id="tyre"><circle r="24" fill="#0c0b1c" stroke="#151125" stroke-width="3"/><circle r="20" stroke="#ffcb4e" stroke-width="2" fill="#23203a"/><circle r="13" fill="#0c0c1a" stroke="#615c80" stroke-width="3"/><path class="wheel" d="M-11 0h22M0 -11v22" stroke="#aca3ba" stroke-width="3"/><circle r="5" fill="#d8cee1"/></g>
+</defs>
+<rect width="800" height="190" fill="url(#sunset)"/><circle cx="451" cy="111" r="95" fill="url(#sun)"/><path d="M354 70h194M350 86h201M350 105h201M350 127h201" stroke="#e84778" stroke-width="6"/>
+<path d="M0 85l290-20-190 24M800 49L570 79l230-11M0 38l121 7L0 49" fill="#ff8f9c" opacity=".48"/>
+<g id="city"></g>
+<path fill="#201339" fill-rule="evenodd" d="M161 13h4l4 55 10 39 36 62H112l36-62 10-39ZM134 165Q163 109 193 165ZM155 104l8-29 8 29Z"/><path stroke="#201339" stroke-width="6" d="M140 107h46M152 69h22"/>
+<path d="M161 14V3" stroke="#ffe46b" stroke-width="2"/>
+<rect y="161" width="800" height="490" fill="url(#road)"/>
+<g class="stripes"><rect y="160" width="980" height="16" fill="url(#kerb)"/><path d="M0 290H980M0 405H980M0 520H980" stroke="#b09ccd" stroke-width="4" stroke-dasharray="86 74" opacity=".5"/><rect y="640" width="980" height="15" fill="url(#kerb)"/></g>
+<path d="M0 181H800M0 634H800" stroke="#ca69bc" stroke-width="3"/>
+<g id="cars"></g></svg>
+<div class="panel"><div class="line"><span id="day"></span><output id="call"></output></div>
+<input type="range" min="0" max="5" value="0" step="1" aria-label="Jour consulté en décembre 2026" id="range">
+<div class="buttons"><button id="back">← J−1</button><button class="primary" id="play">▶ Revoir</button><button id="next">J+1 →</button><button id="reset">16 déc.</button></div><button class="method" onclick="sources()">Sources et méthode · 2 enquêtes sur 6 jours</button></div>
+<div id="garage"></div></section><section class="a"></section><div><section class="b"></section><section class="press"></section></div></main>
+<div class="tools"><div id="ticker"></div><span id="status"></span>Jeu satirique · Intentions de vote sourcées<br><button onclick="sources()">Sources des sondages</button><button onclick="jsonView()">Voir les données</button></div>
 <footer><button onclick="openTab(this,0)">Course</button><button onclick="openTab(this,1)">Écuries</button><button onclick="openTab(this,2)">Paddock</button><button onclick="openTab(this,3)">Pronos</button><button onclick="openTab(this,4)">Gazette</button></footer><dialog></dialog><script>const KEY='gp_elysee_bets_v1',original={
   "derniere_maj": "2026-12-22T00:13:49+00:00",
   "source_sondages": "Moyenne agrégée (Elabe / Ipsos / Ifop — déc. 2026, marge d'erreur ±2 à 3 pts)",
@@ -380,41 +412,33 @@ dialog select{max-width:100%;padding:10px;background:#2c2442;border-radius:5px;f
   ]
 }
 , $=s=>document.querySelector(s), A=$('.a'),B=$('.b'),C=$('.c'),D=$('dialog');
-let data=original,E=[],driver=2,votes={},base=original,sim=false,offline=location.protocol==='file:';
+let data=original,E=[],driver=2,votes={},base=original,offline=location.protocol==='file:';
 try{votes=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 const names=['Le Pen','Mélenchon','Lisnard','Glucksmann','Philippe','Attal','Retailleau','Zemmour'],shades=['#5688ff','#ff404b','#14cc92','#ff57b8','#4d90ff','#53d6ff','#789fff','#aaaec5'];
 let short=[],colors=[];
 const num=x=>x.toFixed(1).replace('.',','),pct=e=>num(e.score_sondage)+' %',pic=i=>'<img alt="" src="'+E[i].avatar+'">';
 function car(c){return '<svg viewBox="0 0 100 36"><path fill="'+c+'" d="M1 4h16v9l18 1 11-11h9l5 10 8 1 26 9h6v6H6z"/><path fill="white" d="M26 21l40-5 17 6-37-1-12 5H23z"/><path d="M8 29h90" stroke="#aaa"/>'+[21,79].map(x=>'<circle cx="'+x+'" cy="24" r="11" fill="#03050b" stroke="#939195"/><circle cx="'+x+'" cy="24" r="5" stroke="'+c+'" fill="#333"/>').join('')+'</svg>'}
-function row(e,i,race=false){return '<button class="row" onclick="detail(this,'+i+')"><span class="rank">'+(race?'P':'')+(i+1)+'</span>'+pic(i)+'<span class="name">'+e.nom+(race?'<div class="track" style="--c:'+colors[i]+';--w:'+e.score_sondage/35*100+'%">'+car(colors[i])+'</div>':'')+'</span><span class="stat"><strong>'+pct(e)+'</strong><small style="--d:'+(e.evolution<0?'#ff8b89':'#52e4be')+'">'+(e.evolution>0?'+':'')+num(e.evolution)+' pt</small></span></button>'}
+function row(e,i,race=false){return '<button class="row" onclick="detail(this,'+i+')"><span class="rank">'+(race?'P':'') +rank(i)+'</span>'+pic(i)+'<span class="name">'+e.nom+(race?'<div class="track" style="--c:'+colors[i]+';--w:'+e.score_sondage/35*100+'%">'+car(colors[i])+'</div>':'')+'</span><span class="stat"><strong>'+pct(e)+'</strong><small style="--d:#91dfdb">'+(rank(i)===7?'ex æquo':'')+'</small></span></button>'}
 function arcade(i){
-driver=i;let c=colors[i],blocks='';
-for(let j=0;j<35;j++){let h=12+(j*71%42);blocks+='<rect x="'+j*12+'" y="'+(128-h)+'" width="12" height="'+h+'" fill="#342057"/>';for(let k=0;k<h-6;k+=7)blocks+='<path stroke="'+(k%3?'#8f5aa5':'#ffd489')+'" stroke-width="2" d="M'+(j*12+3)+' '+(126-h+k)+'h4"/>'}
-C.innerHTML='<h1>GRAND PRIX<span>DE L’ÉLYSÉE</span></h1><div class="scene"><svg viewBox="0 0 400 267"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#2c1357"/><stop offset=".55" stop-color="#ce357f"/><stop offset="1" stop-color="#ffac59"/></linearGradient><pattern id="chk" width="16" height="16" patternUnits="userSpaceOnUse"><path fill="#fff2d6" d="M0 0h8v8H0zM8 8h8v8H8z"/></pattern></defs><rect width="400" height="130" fill="url(#sky)"/><circle cx="203" cy="88" r="67" fill="#ffdc68"/><path stroke="#f96970" stroke-width="4" d="M130 67h148m-148 12h148m-148 12h148m-148 12h148"/>'+blocks+'<path fill="#21153f" fill-rule="evenodd" d="M90 13h2l5 49 9 23 20 39H56l20-39 9-23zM74 122Q91 86 108 122zM86 81l5-25 5 25zM71 83h40v5H71zM81 61h20v4H81z"/><path fill="#291c46" d="M0 124h400v143H0z"/><path fill="#e945a3" d="M0 135l164-11L0 170zM400 135l-164-11 164 46z"/><path fill="#ffcfbc" d="M0 170l164-46L0 183zM400 170l-164-46 164 59z"/><path stroke="#84629e" stroke-width="2" d="M0 150h400M0 163h400M0 187h400M0 223h400M200 124L0 250M200 124l200 126M200 124L82 267M200 124l118 143"/><path fill="url(#chk)" d="M0 241h400v16H0z"/><ellipse cx="204" cy="223" rx="151" ry="15" fill="#130f2e"/><g stroke="#130e28" stroke-width="4" stroke-linejoin="round"><path fill="'+c+'" d="M103 136v-19h194v19h-21v25H123v-25Z"/><rect x="68" y="156" width="56" height="66" rx="12" fill="#121125"/><rect x="276" y="156" width="56" height="66" rx="12" fill="#121125"/><path stroke="#433556" stroke-width="6" d="M78 166v46m11-46v46m222-46v46m11-46v46"/><path fill="'+c+'" d="M118 160l82-21 82 21-16 38H134z"/><path fill="#fff1d2" d="M129 166l71 11 71-11-8 12-63 13-63-13z"/><image href="'+E[i].avatar+'" x="149" y="62" width="102" height="102"/><path fill="'+c+'" d="M48 204l122-11 12-35h36l12 35 122 11v17H48z"/><path fill="#fff5db" d="M192 162h16l8 49h-32z"/><path d="M49 212h123m56 0h123"/></g><text x="200" y="198" font-size="24" font-family="B" text-anchor="middle" fill="#15112c">'+(i+1)+'</text></svg><span class="hud">P'+(i+1)+' / '+short[i].toUpperCase()+'</span><button class="compact" onclick="openTab(this,1)">Pilotes →</button></div><h2>◂ &nbsp; Choisis ton pilote &nbsp; ▸</h2><div class="pilots">'+E.map((e,j)=>'<button aria-pressed="'+(i===j)+'" class="'+(i===j?'active':'')+'" onclick="arcade('+j+')">'+pic(j)+'<i>'+(j+1)+'</i>'+short[j]+'<small>'+pct(e)+'</small></button>').join('')+'</div><button class="cta" onclick="detail(this,driver)">Mon prono pour '+short[i]+' →</button><div class="hint">Pronostics sans argent réel</div>'
+ driver=i;
+ $('#garage').innerHTML='<h2>◂ &nbsp; Choisis ton pilote &nbsp; ▸</h2><div class="pilots">'+E.map((e,j)=>'<button aria-pressed="'+(i===j)+'" class="'+(i===j?'active':'')+'" onclick="arcade('+j+')">'+pic(j)+'<i>' +rank(j)+'</i>'+short[j]+'<small>'+pct(e)+'</small></button>').join('')+'</div><button class="cta" onclick="detail(this,driver)">Mon prono pour '+short[i]+' →</button><div class="hint">Pronostics sans argent réel</div>'
 }
-
 function render(){
- E=data.ecuries.slice().sort((a,b)=>b.score_sondage-a.score_sondage);
+ const chosen=E[driver]?.id; E=data.ecuries.slice().sort((a,b)=>b.score_sondage-a.score_sondage);
  const indexes=E.map(e=>original.ecuries.findIndex(o=>o.id===e.id));
  short=indexes.map(i=>names[i]);colors=indexes.map(i=>shades[i]);
  const when=new Date(data.derniere_maj).toLocaleDateString('fr-FR',{timeZone:'Europe/Paris',day:'numeric',month:'short',year:'numeric'});
- $('#stamp').textContent=(sim?'Simulation J+1':when)+' · Scores fictifs';
- arcade(driver);
- A.innerHTML='<header><h2>Classement</h2><span>'+(sim?'SIMULATION':'8 ÉCURIES')+'</span></header><div>'+E.map((e,i)=>row(e,i,true)).join('')+'</div><div class="radio"><b>▮▮▮ RADIO DES STANDS · PARODIE</b>Le pilote demande où se trouve le centre. Les stands répondent que ça dépend du prochain virage.</div>';
+ $('#stamp').textContent='1ᵉʳ tour · '+(16+race.day())+' déc. 2026';
+ if(chosen)driver=E.findIndex(e=>e.id===chosen); arcade(driver); syncTrack();
+ A.innerHTML='<header><h2>Classement</h2><span>'+('8 ÉCURIES')+'</span></header><div>'+E.map((e,i)=>row(e,i,true)).join('')+'</div><div class="radio"><b>▮▮▮ RADIO DES STANDS · PARODIE</b>Le pilote demande où se trouve le centre. Les stands répondent que ça dépend du prochain virage.</div>';
  let m=indexes.indexOf(1),l=indexes.indexOf(2);
  B.innerHTML='<header><span>LA GAZETTE</span><span>PARODIE</span></header><h2>À gauche, on double<br><em>par la droite ?</em></h2><div class="burst">'+[m,l].map(i=>'<button onclick="detail(this,'+i+')">'+pic(i)+'<span>'+short[i]+' · '+pct(E[i])+'</span></button>').join('')+'<i>VS</i></div><p>Lisnard met son clignotant. Mélenchon lui rappelle que pour doubler à gauche, il faut déjà se mettre d’accord sur la gauche.</p>';
  let news=articles();
  $('.press').innerHTML='<h2>Le paddock</h2>'+news.slice(0,2).map(a=>'<button onclick="openTab(this,2)"><small>'+esc(a.source)+' · '+date(a.date)+'</small>'+esc(a.titre)+'</button>').join('')+'<button onclick="openTab(this,2)">Tous les articles ('+news.length+') →</button>';
- $('#sim').textContent=sim?'Quitter la simulation':'Simuler J+1';
- $('#status').textContent=offline?'Version intégrée · ':'';$('#ticker').textContent=data.ticker?.[0]||'';
+ document.querySelector('.a header span').textContent=race.day()===5?'HARRIS · 21 DÉC.':'IFOP · 16 DÉC.';$('#status').textContent=offline?'Version intégrée · ':'';$('#ticker').textContent='Paddock et Gazette hors historique · Pronostics sans argent';
 }
-function simulate(){
- sim=!sim;data=JSON.parse(JSON.stringify(base));let id=E[driver].id;
- if(sim)for(let e of data.ecuries){let delta=Math.random()*2-1; e.score_sondage=+(e.score_sondage+delta).toFixed(1);e.evolution=+delta.toFixed(1)}
- render();arcade(E.findIndex(e=>e.id===id));window.scrollTo(0,0)
-}
-function show(html){D.innerHTML='<button class="close" aria-label="Fermer" onclick="D.close()">×</button>'+html;if(!D.open)D.showModal();D.scrollTop=0}
+function show(html){race.stopRun();D.innerHTML='<button class="close" aria-label="Fermer" onclick="D.close()">×</button>'+html;if(!D.open)D.showModal();D.scrollTop=0}
 function date(d){return esc(d).split('-').reverse().join('/')}
 function articles(i,source){let seen=new Set();return data.actualites.filter(a=>(i==null||a.ecurie_id===E[i].id)&&(!source||a.key===source)&&/^https?:[/][/]/i.test(a.url)&&!seen.has(a.url)&&seen.add(a.url))}
 function links(i,source){return articles(i,source).map(a=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(a.url)+'"><small>'+esc(a.source)+' · '+date(a.date)+' ↗</small>'+esc(a.titre)+'<p>'+esc(a.resume)+'</p></a>').join('')||'<p>Aucun article pour cette sélection.</p>'}
@@ -422,7 +446,7 @@ function vote(i){return '<div class="vote">'+['hausse','baisse'].map(t=>'<button
 function bet(el,i,t){let id=E[i].id;if(votes[id]===t)delete votes[id];else votes[id]=t;try{localStorage.setItem(KEY,JSON.stringify(votes))}catch{}el.parentNode.outerHTML=vote(i)}
 function detail(el,i){
  arcade(i);let e=E[i];
- show(pic(i)+'<h2>'+e.nom+' · '+pct(e)+'</h2><p>'+esc(e.parti)+' · P'+(i+1)+'</p><small>'+(sim?'Simulation J+1':'Score fictif')+' · Pronostic sans argent</small>'+vote(i)+'<h2>Radio des stands</h2><p>'+esc(e.radio)+'</p>'+(e.signal_faible?'<p>Signal faible · '+esc(e.signal_faible)+'</p>':'')+'<small>Texte de jeu · Stand de '+esc(e.lieutenant)+'</small><h2>Paddock</h2>'+links(i))
+ show(pic(i)+'<h2>'+e.nom+' · '+pct(e)+'</h2><p>'+esc(e.parti)+' · P' +rank(i)+'</p><small>'+(race.poll().label+' · '+date(race.poll().date))+' · Pronostic sans argent</small>'+vote(i)+'<h2>Radio des stands</h2><p>'+esc(e.radio)+'</p>'+(e.signal_faible?'<p>Signal faible · '+esc(e.signal_faible)+'</p>':'')+'<small>Texte de jeu · Stand de '+esc(e.lieutenant)+'</small><h2>Paddock</h2>'+links(i))
 }
 function filterNews(){let v=$('#team').value;$('#feed').innerHTML=links(v===''?null:+v,$('#source').value)}
 function openTab(el,i){
@@ -434,9 +458,84 @@ function openTab(el,i){
 }
 async function shareVotes(){let msg=E.filter(e=>votes[e.id]).map(e=>e.nom+' '+votes[e.id]).join(' · ');if(!msg)return alert('Choisis au moins un pronostic.');let text='Grand Prix de l’Élysée · Mes pronostics fictifs — '+msg+' '+location.href.split('?')[0];if(navigator.share){try{await navigator.share({text})}catch{}return}window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')}
 function jsonView(){show('<h2>Données de la course</h2><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(JSON.stringify(data,null,2))+'</pre>')}
-render();
+const race=(()=>{
+const E=original.ecuries;
+const polls=[
+ {date:'2026-12-16',label:'Ifop-Fiducial',scores:[31.5,19,17,11.5,6,3,2.5,2.5],url:'https://www.ifopgroup.com/wp-content/uploads/2026/12/123025-resultats-ensemble.pdf',note:'Vague 9, p. 6–7, offre élargie. Pour LCI, Le Figaro et Sud Radio. Terrain en ligne du 14 au 16 décembre, 1 605 inscrits. Quotas. Tableau des marges à 95 % p. 3.'},
+ {date:'2026-12-21',label:'Toluna Harris Interactive',scores:[31,19,17,10,6,5,3,3],url:'https://www.commission-des-sondages.fr/files/notices/2026/decembre/10442-pres-iv-toluna-harris-interactive-20-decembre.pdf#page=37',note:'P. 37, hypothèse Attal et Philippe. Pour M6, RTL et L’Express. Terrain en ligne du 15 au 17 décembre, 2 059 inscrits, dont 1 347 dans cette base exprimée. Quotas. Marges indiquées de ±1,4 à ±2,9 points.'}
+];
+let city='';
+for(let j=0;j<52;j++){let h=25+j*37%64;city+='<rect fill="#321b50" x="'+j*16+'" y="'+(162-h)+'" width="17" height="'+h+'"/>';for(let k=0;k<h-11;k+=10)city+='<path stroke="'+(k%4?'#fc8c97':'#865295')+'" stroke-width="4" d="M'+(j*16+5)+' '+(170-h+k)+'h6"/>'}
+$('#city').innerHTML=city;
+const lane=[3,2,1,0,0,1,2,3],offset=[[4,2],[6,1],[3,0],[4,0],[0,2],[7,1],[0,3],[1,1]];
+function car(e,i){
+const c=shades[i],y=lane[i]*115+147;
+return `<g transform="translate(0 ${y})"><g class="car" id="car${i}">
+<ellipse cx="108" cy="126" rx="111" ry="9" fill="#140b2e" opacity=".7"/>
+<path d="M-20 80H30M-36 93H42M-12 104h47" stroke="${c}" stroke-width="4"/>
+<g stroke="#130d29" stroke-width="4" stroke-linejoin="round"><path fill="${c}" d="M20 88L5 49h47l6 17-17 1 11 22z"/>
+<path d="M31 99L55 72 92 64 129 78 193 92 220 107 224 118H23Z" fill="${c}"/>
+<path d="M77 81Q87 44 117 64L137 86" fill="#1a1730"/>
+<path d="M41 94L91 86 145 94 136 101H36Z" fill="#fff7d9" stroke="none"/>
+<path d="M91 82L140 85 155 94 131 111 70 111z" fill="${c}"/>
+<path fill="#fff4dd" d="M196 104h31v13h-34z"/>
+<path fill="#170f2b" d="M46 111h125v7H46z"/></g>
+<use href="#tyre" x="48" y="103"/><use href="#tyre" transform="translate(174 105) scale(.91)"/>
+<clipPath id="crop${i}"><ellipse cx="94" cy="39" rx="41" ry="41"/></clipPath>
+<image x="${94-60+offset[i][0]}" y="${39-54+offset[i][1]}" width="120" height="120" href="${e.avatar}" clip-path="url(#crop${i})"/>
+<circle cx="94" cy="39" r="41" stroke="#160d2b" stroke-width="4" fill="none"/>
+<circle cx="94" cy="39" r="38" stroke="${c}" stroke-width="3" fill="none"/>
+<path fill="#17112d" d="M84 84h54l-7 24H77Z"/><text x="107" y="104" fill="#fff5c8" font-family="B" font-size="24" text-anchor="middle" id="rank${i}"></text>
+</g></g>`}
+$('#cars').innerHTML=[4,3,5,2,6,1,7,0].map(i=>car(E[i],i)).join('');
+let day=5,timer;
+function poll(){return polls[day===5?1:0]}
+function apply(){
+ const m=poll();data=JSON.parse(JSON.stringify(base));
+ data.source_sondages=m.label+' · '+m.date;data.rapport=m.url;data.jour_consulte='2026-12-'+(16+day);
+ for(let e of data.ecuries){
+  e.score_sondage=m.scores[E.findIndex(o=>o.id===e.id)];
+  e.ecart_leader=e.score_sondage-m.scores[0];e.evolution=null;e.tendance=null;
+ }
+}
+function stopRun(){
+ clearInterval(timer);timer=null;
+ $('#play').textContent=day===5?'▶ Revoir':'▶ Lecture';
+ $('#track').classList.add('stop')
+}
+function go(n){
+ day=Math.max(0,Math.min(5,n));apply();render();
+ if(day===5)stopRun()
+}
+function run(){
+ if(timer)return stopRun();
+ if(day===5)go(0);
+ $('#track').classList.remove('stop');$('#play').textContent='Ⅱ Pause';
+ timer=setInterval(()=>go(day+1),2200)
+}
+function seek(n){go(n);stopRun()}
+$('#play').onclick=run;$('#next').onclick=()=>seek(day+1);$('#back').onclick=()=>seek(day-1);$('#reset').onclick=()=>seek(0);
+$('#range').oninput=e=>seek(+e.target.value);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)stopRun();
+return {day:()=>day,seek,stopRun,poll,polls,apply};
+})();
+function rank(i){return E.findIndex(e=>e.score_sondage===E[i].score_sondage)+1}
+function sources(){show('<h2>16–21 décembre 2026</h2><p>Intentions de vote au premier tour. Huit candidats extraits de listes plus larges, sans recalcul des pourcentages. Les rangs sont ceux de cette sélection. Les deux septièmes sont ex æquo.</p><p>Repères par date de rapport. Du 17 au 20, aucune nouvelle mesure retenue ici. Le classement du 16 reste visible. Deux instituts, des listes différentes et des terrains qui se chevauchent. Aucun mouvement quotidien ne peut en être déduit. Les distances sur la piste sont schématiques.</p>'+race.polls.map(m=>'<a target="_blank" rel="noopener" href="'+m.url+'">'+m.label+' · '+date(m.date)+' ↗<p>'+m.note+'</p></a>').join('')+'<p>Les sondages ne prédisent pas le résultat. La Gazette et les radios sont satiriques. Les articles du Paddock gardent leur propre date.</p>')}
+function syncTrack(){
+ const n=race.day();$('#range').value=n;$('#day').textContent=(16+n)+' DÉC.';$('#call').textContent=n===5?'Toluna Harris · 21 déc.':n===0?'Ifop-Fiducial · 16 déc.':'Pas de nouveau relevé · base du 16';
+ $('#back').disabled=!n;$('#next').disabled=n===5;
+ E.forEach((e,r)=>{
+  const i=original.ecuries.findIndex(o=>o.id===e.id);
+  const el=$('#car'+i);
+  el.style.transform='translateX('+[561,501,441,381,148,30+e.score_sondage*20,20,20][r]+'px)';
+  $('#rank'+i).textContent='P'+rank(r);
+  el.onclick=()=>detail(el,r);
+ });
+}
+
+race.apply();C.classList.add('scrub');render();C.getBoundingClientRect();C.classList.remove('scrub');
 if(!offline)fetch('./data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(x=>{
  if(x.ecuries.length!==8||!original.ecuries.every(o=>x.ecuries.some(e=>e.id===o.id&&e.avatar===o.avatar&&e.nom===o.nom&&Number.isFinite(e.score_sondage)&&Number.isFinite(e.evolution)))||!Array.isArray(x.actualites))throw Error();
- base=x;if(!sim){data=x;render()}
-}).catch(()=>{offline=true;data=base=original;render()});
+ base=x;race.apply();render()
+}).catch(()=>{offline=true;base=original;race.apply();render()});
 </script></body></html>
