@@ -183,7 +183,12 @@ dialog select{max-width:100%;padding:10px;background:#2c2442;border-radius:5px;f
 #feedback{position:fixed;bottom:72px;max-width:min(360px,92vw);margin:auto;left:0;right:0;background:#fff2c2;color:#151126;border:0;border-radius:6px;text-align:center;padding:12px;pointer-events:none}
 #feedback:empty{display:none}.error{color:#ffb5ab}button[disabled]{opacity:.55}
 @media(max-width:1000px){.daily{margin:0;border-radius:0;padding:16px}.daily h2{font-size:22px}.daily .lead{font-size:24px}.daily p{font-size:15px}}
-@media(max-width:1000px){main #garage{display:none!important}}@media(min-width:1001px){#garage{margin-top:16px}} .daily .edition select{max-width:122px} .daily .lead{font-weight:400}</style><body><div class="top"><b><i class="flag"></i>PRÉSIDENTIELLE 2027</b><small id="stamp"></small></div>
+@media(max-width:1000px){main #garage{display:none!important}}@media(min-width:1001px){#garage{margin-top:16px}} .daily .edition select{max-width:122px} .daily .lead{font-weight:400}
+.top #stamp{white-space:nowrap;text-align:center;font:14px/1.1 B,Arial;color:#fff9de}
+#stamp strong{color:#ffdc48;font:18px/1.1 B,Arial}
+#stamp time{display:block}
+@media(max-width:370px){.top #stamp{font-size:13px}#stamp strong{font-size:16px}}
+</style><body><div class="top"><b><i class="flag"></i>PRÉSIDENTIELLE 2027</b><small id="stamp">1ᵉʳ tour <strong id="countdown"></strong><time datetime="2027-04-18">18 avril 2027</time></small></div>
 <main><div><section class="c"><h1>GRAND PRIX<span>DE L’ÉLYSÉE</span></h1><svg id="track" viewBox="0 0 800 655" role="img" aria-label="Huit monoplaces roulent vers la droite. Rangs selon le rapport sélectionné.">
 <defs>
 <linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#311459"/><stop offset=".45" stop-color="#a01a78"/><stop offset="1" stop-color="#ff9963"/></linearGradient>
@@ -444,12 +449,26 @@ function arcade(i){
  driver=i;
  $('#garage').innerHTML='<h2>◂ &nbsp; Choisis ton pilote &nbsp; ▸</h2><div class="pilots">'+E.map((e,j)=>'<button aria-pressed="'+(i===j)+'" class="'+(i===j?'active':'')+'" onclick="arcade('+j+')">'+pic(j)+short[j]+'<small>'+pct(e)+'</small></button>').join('')+'</div><button class="cta" onclick="detail(this,driver)">Mon prono pour '+short[i]+' →</button><div class="hint">Pronostics sans argent réel</div>'
 }
+(()=>{
+ const target=Date.parse($('#stamp time').dateTime);
+ const paris=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'});
+ let timer;
+ function update(){
+  const now=new Date();
+  const days=(target-Date.parse(paris.format(now)))/86400000;
+  $('#countdown').textContent=days>0?'J−'+days:days===0?'Jour J':'';
+  clearTimeout(timer);
+  timer=setTimeout(update,60000-now.getTime()%60000);
+ }
+ update();
+ document.addEventListener('visibilitychange',update);
+ window.addEventListener('pageshow',update);
+})();
 function render(){
  const chosen=E[driver]?.id; E=data.ecuries.slice().sort((a,b)=>b.score_sondage-a.score_sondage);
  const indexes=E.map(e=>original.ecuries.findIndex(o=>o.id===e.id));
  short=indexes.map(i=>names[i]);colors=indexes.map(i=>shades[i]);
  const when=new Date(data.derniere_maj).toLocaleDateString('fr-FR',{timeZone:'Europe/Paris',day:'numeric',month:'short',year:'numeric'});
- $('#stamp').textContent='1ᵉʳ tour · '+(16+race.day())+' déc. 2026';
  if(chosen)driver=E.findIndex(e=>e.id===chosen); arcade(driver); syncTrack();
  A.innerHTML='<header><h2>Classement</h2><span>'+('8 ÉCURIES')+'</span></header><div>'+E.map((e,i)=>row(e,i,true)).join('')+'</div><div class="radio"><b>▮▮▮ RADIO DES STANDS · PARODIE</b>Le pilote demande où se trouve le centre. Les stands répondent que ça dépend du prochain virage.</div>';
  let m=indexes.indexOf(1),l=indexes.indexOf(2);
