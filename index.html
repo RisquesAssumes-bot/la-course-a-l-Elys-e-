@@ -165,6 +165,13 @@ dialog select{max-width:100%;padding:10px;background:#2c2442;border-radius:5px;f
 @media(max-width:360px){.c .buttons button{font-size:14px}.c .panel output{font-size:14px}}
 .panel button.method{background:none;color:#9beede;display:block;font:13px Arial;padding:8px 0 0;min-height:26px;margin:auto}.c .panel output{font-size:15px}@media(max-width:1000px){footer .actu-long{display:none}}
 .daily{background:#1a182f;padding:17px 18px;border-top:4px solid #6af3d9;margin-top:16px;scroll-margin-top:8px}
+.archiveNav{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:9px 0;flex-wrap:wrap;font:17px B}
+.archiveNav button,.b .yesterday{border:1px solid currentColor;border-radius:5px;padding:6px 10px;min-height:44px;font:17px B;color:inherit}
+.daily .archiveNav{color:#ffdf46}.b .yesterday{width:100%;margin-top:12px}
+.b .drawing{display:block;width:100%;height:auto;border:2px solid}
+.b .credit{display:inline-block;color:#902417;font:bold 14px Arial;margin-top:14px}
+.b .punch{font-weight:bold;line-height:1.35}
+.b,.daily{scroll-margin-top:12px}
 .daily .edition{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .daily h2{color:#6af3d9;font:italic 24px B}
 .daily select{font:14px B;border:1px solid #746990;border-radius:4px;background:#282240;padding:6px;color:#fff4d8;max-width:100%}
@@ -474,6 +481,44 @@ function arcade(i){
  document.addEventListener('visibilitychange',update);
  window.addEventListener('pageshow',update);
 })();
+const gazettes=[{
+ date:'2026-12-22',title:'Marine Le Pen passe la marche arrière',
+ image:'2026-12-22.webp',alt:'Marine Le Pen passe la marche arrière en direction de l’Élysée. Son dossier de pourvoi s’envole.',
+ fact:'Marine Le Pen réfléchirait à retirer son pourvoi en cassation, quitte à rendre sa condamnation définitive, pour préserver ses chances de participer à la présidentielle.',
+ comment:'Après des années à réclamer une justice plus ferme, la voilà qui envisage d’accepter sa condamnation pour pouvoir gouverner.',
+ punch:'Comme quoi, le casier judiciaire, c’est surtout embêtant quand on cherche un emploi.',
+ source:'Le Monde · 22 décembre 2026',url:'https://www.lemonde.fr/politique/article/2026/12/22/marine-le-pen-confrontee-au-risque-d-ineligibilite-reflechit-au-retrait-de-son-pourvoi-synonyme-de-condamnation-definitive_6824560_823448.html'
+}];
+let gazIndex=0, gazDrivers=[], briefDate='';
+function dayBefore(d){return new Date(Date.parse(d)-86400000).toISOString().slice(0,10)}
+function archiveNav(list,i,fn,legacy=false){
+ const e=list[i],prev=list[i+1];
+ const back=prev?(prev.date===dayBefore(e.date)?'Veille':'Précédente'):legacy&&e?'Hors-série':'';
+ return '<div class="archiveNav">'+(back?'<button onclick="'+fn+'('+(i+1)+')">← '+back+'</button>':'')+
+ '<span aria-live="polite">'+(e?date(e.date):'Hors-série')+'</span>'+
+ (i?'<button onclick="'+fn+'('+(i-1)+')">'+(i===1?'Dernière':'Suivante')+' →</button>':'')+'</div>';
+}
+function gazGo(i){gazIndex=i;showGazette(...gazDrivers);B.scrollIntoView({block:'start'})}
+function showGazette(m,l){
+ gazDrivers=[m,l];
+ const g=gazettes[gazIndex],nav=archiveNav(gazettes,gazIndex,'gazGo',true);
+ if(!g){
+  B.innerHTML='<header><span>LA GAZETTE</span><span>PARODIE</span></header><h2>À gauche, on double<br><em>par la droite ?</em></h2><div class="burst">'+[m,l].map(i=>'<button onclick="detail(this,'+i+')">'+pic(i)+'<span>'+short[i]+' · '+pct(E[i])+'</span></button>').join('')+'<i>VS</i></div><p>Lisnard met son clignotant. Mélenchon lui rappelle que pour doubler à gauche, il faut déjà se mettre d’accord sur la gauche.</p>';
+ B.querySelector('header').insertAdjacentHTML('afterend',nav);return
+ }
+ B.innerHTML='<header><span>LA GAZETTE</span><span>PARODIE</span></header>'+nav+
+ '<h2>'+esc(g.title)+'</h2><a href="'+esc(g.image)+'" target="_blank" rel="noopener"><img class="drawing" src="'+esc(g.image)+'" alt="'+esc(g.alt)+'"></a>'+
+ '<p>'+esc(g.fact)+'</p><p>'+esc(g.comment)+'</p><p class="punch">'+esc(g.punch)+'</p>'+
+ '<a class="credit" target="_blank" rel="noopener noreferrer" href="'+esc(g.url)+'">'+esc(g.source)+' ↗</a>';
+ if(briefDate)linkYesterday();
+}
+function linkYesterday(){
+ B.querySelector('.yesterday')?.remove();
+ const g=gazettes[gazIndex];if(!g)return;
+ const i=editions.findIndex(e=>e.date===dayBefore(g.date));
+ if(i>=0)B.insertAdjacentHTML('beforeend','<button class="yesterday" onclick="briefGo('+i+')">← Actus de la veille · '+date(editions[i].date)+'</button>');
+}
+function briefGo(i){brief(i);daily.scrollIntoView({block:'start'})}
 function render(){
  const chosen=E[driver]?.id; E=data.ecuries.slice().sort((a,b)=>b.score_sondage-a.score_sondage);
  const indexes=E.map(e=>original.ecuries.findIndex(o=>o.id===e.id));
@@ -482,7 +527,7 @@ function render(){
  if(chosen)driver=E.findIndex(e=>e.id===chosen); arcade(driver); syncTrack();
  A.innerHTML='<header><h2>Classement</h2><span>'+('8 ÉCURIES')+'</span></header><div>'+E.map((e,i)=>row(e,i,true)).join('')+'</div><div class="radio"><b>▮▮▮ RADIO DES STANDS · PARODIE</b>Le pilote demande où se trouve le centre. Les stands répondent que ça dépend du prochain virage.</div>';
  let m=indexes.indexOf(1),l=indexes.indexOf(2);
- B.innerHTML='<header><span>LA GAZETTE</span><span>PARODIE</span></header><h2>À gauche, on double<br><em>par la droite ?</em></h2><div class="burst">'+[m,l].map(i=>'<button onclick="detail(this,'+i+')">'+pic(i)+'<span>'+short[i]+' · '+pct(E[i])+'</span></button>').join('')+'<i>VS</i></div><p>Lisnard met son clignotant. Mélenchon lui rappelle que pour doubler à gauche, il faut déjà se mettre d’accord sur la gauche.</p>';
+ showGazette(m,l);
  let news=articles();
  $('.press').innerHTML='<h2>L’actu des écuries</h2>'+news.slice(0,2).map(a=>'<button onclick="openTab(this,2)"><small>'+esc(a.source)+' · '+date(a.date)+'</small>'+esc(a.titre)+'</button>').join('')+'<button onclick="openTab(this,2)">Tous les articles ('+news.length+') →</button>';
  document.querySelector('.a header span').textContent=race.day()===5?'HARRIS · 21 DÉC.':'IFOP · 16 DÉC.';$('#status').textContent=offline?'Version intégrée · ':'';$('#ticker').textContent='La piste retrace les sondages du 16 au 21 décembre 2026. Le point quotidien suit sa propre date.';
@@ -706,13 +751,17 @@ let editions=[
 ]
 ;
 function brief(index=0){
- const e=editions[index];if(!e)return;
+ const e=editions[index];if(!e)return;briefDate=e.date;linkYesterday();
  const article=(a)=>'<article><h3>'+esc(a.titre)+'</h3><p>'+esc(a.texte)+'</p>'+a.sources.filter(v=>/^https:\/\//.test(v[1])).map(v=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(v[1])+'">'+esc(v[0])+' ↗</a>').join('')+'</article>';
- daily.innerHTML='<div class="edition"><h2>Le point sur la course</h2><select aria-label="Choisir une édition" onchange="brief(+this.value)">'+editions.map((d,i)=>'<option value="'+i+'" '+(index===i?'selected':'')+'>'+date(d.date)+'</option>').join('')+'</select></div><div class="lead">'+esc(e.titre)+'</div>'+article(e.points[0])+'<details><summary>Lire la suite · '+(e.points.length-1)+' autres infos</summary>'+e.points.slice(1).map(article).join('')+'<p class="after"><b>Et après ?</b> '+esc(e.suite)+'</p><p class="note">Synthèse assistée par IA · Liens vers les sources originales</p></details>';
+ daily.innerHTML='<div class="edition"><h2>Le point sur la course</h2><select aria-label="Choisir une édition" onchange="brief(+this.value)">'+editions.map((d,i)=>'<option value="'+i+'" '+(index===i?'selected':'')+'>'+date(d.date)+'</option>').join('')+'</select></div>'+archiveNav(editions,index,'briefGo')+'<div class="lead">'+esc(e.titre)+'</div>'+article(e.points[0])+'<details><summary>Lire la suite · '+(e.points.length-1)+' autres infos</summary>'+e.points.slice(1).map(article).join('')+'<p class="after"><b>Et après ?</b> '+esc(e.suite)+'</p><p class="note">Synthèse assistée par IA · Liens vers les sources originales</p></details>';
 }
 brief();
 if(!offline)fetch('./editions.json',{cache:'no-store'}).then(r=>r.json()).then(list=>{
- if(list.length&&list.every(x=>x.date&&x.points?.length&&x.points.every(a=>Array.isArray(a.sources)))){editions=list;if(!daily.querySelector('details').open)brief()}
+ if(list.length&&list.every(x=>x.date&&x.points?.length&&x.points.every(a=>Array.isArray(a.sources)))){const keep=briefDate!==editions[0].date||daily.querySelector('details').open;
+ const wasOpen=daily.querySelector('details').open;
+ editions=list.slice().sort((a,b)=>b.date.localeCompare(a.date));
+ brief(keep?Math.max(0,editions.findIndex(e=>e.date===briefDate)):0);
+ daily.querySelector('details').open=wasOpen}
 }).catch(()=>{});
 </script><script src="./gags-v3.js"></script><script>
 (()=>{
