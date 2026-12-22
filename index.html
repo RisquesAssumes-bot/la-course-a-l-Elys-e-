@@ -417,12 +417,12 @@ try{votes=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 const names=['Le Pen','Mélenchon','Lisnard','Glucksmann','Philippe','Attal','Retailleau','Zemmour'],shades=['#5688ff','#ff404b','#14cc92','#ff57b8','#4d90ff','#53d6ff','#789fff','#aaaec5'];
 let short=[],colors=[];
-const num=x=>x.toFixed(1).replace('.',','),pct=e=>num(e.score_sondage)+' %',pic=i=>'<img alt="" src="'+E[i].avatar+'">';
+const num=x=>x.toFixed(1).replace('.',','),pct=e=>num(e.score_sondage)+' %',pic=i=>'<img alt="" src="'+E[i].avatar+'?v=caricatures2">';
 function car(c){return '<svg viewBox="0 0 100 36"><path fill="'+c+'" d="M1 4h16v9l18 1 11-11h9l5 10 8 1 26 9h6v6H6z"/><path fill="white" d="M26 21l40-5 17 6-37-1-12 5H23z"/><path d="M8 29h90" stroke="#aaa"/>'+[21,79].map(x=>'<circle cx="'+x+'" cy="24" r="11" fill="#03050b" stroke="#939195"/><circle cx="'+x+'" cy="24" r="5" stroke="'+c+'" fill="#333"/>').join('')+'</svg>'}
 function row(e,i,race=false){return '<button class="row" onclick="detail(this,'+i+')"><span class="rank">'+(race?'P':'') +rank(i)+'</span>'+pic(i)+'<span class="name">'+e.nom+(race?'<div class="track" style="--c:'+colors[i]+';--w:'+e.score_sondage/35*100+'%">'+car(colors[i])+'</div>':'')+'</span><span class="stat"><strong>'+pct(e)+'</strong><small style="--d:#91dfdb">'+(rank(i)===7?'ex æquo':'')+'</small></span></button>'}
 function arcade(i){
  driver=i;
- $('#garage').innerHTML='<h2>◂ &nbsp; Choisis ton pilote &nbsp; ▸</h2><div class="pilots">'+E.map((e,j)=>'<button aria-pressed="'+(i===j)+'" class="'+(i===j?'active':'')+'" onclick="arcade('+j+')">'+pic(j)+'<i>' +rank(j)+'</i>'+short[j]+'<small>'+pct(e)+'</small></button>').join('')+'</div><button class="cta" onclick="detail(this,driver)">Mon prono pour '+short[i]+' →</button><div class="hint">Pronostics sans argent réel</div>'
+ $('#garage').innerHTML='<h2>◂ &nbsp; Choisis ton pilote &nbsp; ▸</h2><div class="pilots">'+E.map((e,j)=>'<button aria-pressed="'+(i===j)+'" class="'+(i===j?'active':'')+'" onclick="arcade('+j+')">'+pic(j)+short[j]+'<small>'+pct(e)+'</small></button>').join('')+'</div><button class="cta" onclick="detail(this,driver)">Mon prono pour '+short[i]+' →</button><div class="hint">Pronostics sans argent réel</div>'
 }
 function render(){
  const chosen=E[driver]?.id; E=data.ecuries.slice().sort((a,b)=>b.score_sondage-a.score_sondage);
@@ -467,7 +467,7 @@ const polls=[
 let city='';
 for(let j=0;j<52;j++){let h=25+j*37%64;city+='<rect fill="#321b50" x="'+j*16+'" y="'+(162-h)+'" width="17" height="'+h+'"/>';for(let k=0;k<h-11;k+=10)city+='<path stroke="'+(k%4?'#fc8c97':'#865295')+'" stroke-width="4" d="M'+(j*16+5)+' '+(170-h+k)+'h6"/>'}
 $('#city').innerHTML=city;
-const lane=[3,2,1,0,0,1,2,3],offset=[[4,2],[6,1],[3,0],[4,0],[0,2],[7,1],[0,3],[1,1]];
+const lane=[3,2,1,0,0,1,2,3],offset=[[0,0],[0,1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]];
 function car(e,i){
 const c=shades[i],y=lane[i]*115+147;
 return `<g transform="translate(0 ${y})"><g class="car" id="car${i}">
@@ -482,7 +482,7 @@ return `<g transform="translate(0 ${y})"><g class="car" id="car${i}">
 <path fill="#170f2b" d="M46 111h125v7H46z"/></g>
 <use href="#tyre" x="48" y="103"/><use href="#tyre" transform="translate(174 105) scale(.91)"/>
 <clipPath id="crop${i}"><ellipse cx="94" cy="39" rx="41" ry="41"/></clipPath>
-<image x="${94-60+offset[i][0]}" y="${39-54+offset[i][1]}" width="120" height="120" href="${e.avatar}" clip-path="url(#crop${i})"/>
+<image x="${94-47+offset[i][0]}" y="${39-47+offset[i][1]}" width="94" height="94" href="${e.avatar}?v=caricatures2" clip-path="url(#crop${i})"/>
 <circle cx="94" cy="39" r="41" stroke="#160d2b" stroke-width="4" fill="none"/>
 <circle cx="94" cy="39" r="38" stroke="${c}" stroke-width="3" fill="none"/>
 <path fill="#17112d" d="M84 84h54l-7 24H77Z"/><text x="107" y="104" fill="#fff5c8" font-family="B" font-size="24" text-anchor="middle" id="rank${i}"></text>
