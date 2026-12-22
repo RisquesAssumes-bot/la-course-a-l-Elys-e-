@@ -188,6 +188,16 @@ dialog select{max-width:100%;padding:10px;background:#2c2442;border-radius:5px;f
 #stamp strong{color:#ffdc48;font:18px/1.1 B,Arial}
 #stamp time{display:block}
 @media(max-width:370px){.top #stamp{font-size:13px}#stamp strong{font-size:16px}}
+.weekbox{background:#30244b;padding:12px;border-left:3px solid #ffdc48;margin:12px 0}
+.weekbox strong,#boards summary{color:#ffdc48;font:18px B}
+.weekbox small{display:block;line-height:1.45;margin:5px 0}
+.weekbox a,#boards a{display:inline;padding:0;border:0;color:#6af3d9;font-size:13px}
+#boards summary{cursor:pointer;padding:9px 0}
+#boards details{border-top:1px solid #ffffff30}
+#boards table{width:100%;font-size:14px;text-align:left;border-spacing:0 6px}
+#boards td:first-child{overflow-wrap:anywhere;max-width:120px}
+dialog .vote button{font-size:clamp(12px,3.55vw,15px)}
+dialog .vote{gap:5px}
 </style><body><div class="top"><b><i class="flag"></i>PRÉSIDENTIELLE 2027</b><small id="stamp">1ᵉʳ tour <strong id="countdown"></strong><time datetime="2027-04-18">18 avril 2027</time></small></div>
 <main><div><section class="c"><h1>GRAND PRIX<span>DE L’ÉLYSÉE</span></h1><svg id="track" viewBox="0 0 800 655" role="img" aria-label="Huit monoplaces roulent vers la droite. Rangs selon le rapport sélectionné.">
 <defs>
@@ -481,27 +491,55 @@ function show(html){race.stopRun();D.innerHTML='<button class="close" aria-label
 function date(d){return esc(d).split('-').reverse().join('/')}
 function articles(i,source){let seen=new Set();return data.actualites.filter(a=>(i==null||a.ecurie_id===E[i].id)&&(!source||a.key===source)&&/^https?:[/][/]/i.test(a.url)&&!seen.has(a.url)&&seen.add(a.url))}
 function links(i,source){return articles(i,source).map(a=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(a.url)+'"><small>'+esc(a.source)+' · '+date(a.date)+' ↗</small>'+esc(a.titre)+'<p>'+esc(a.resume)+'</p></a>').join('')||'<p>Aucun article pour cette sélection.</p>'}
-function vote(i){return '<div class="vote" data-pilot="'+i+'">'+['hausse','baisse'].map(t=>'<button aria-pressed="'+(votes[E[i].id]===t)+'" class="'+(votes[E[i].id]===t?'chosen':'')+'" onclick="bet(this,'+i+',this.value)" value="'+t+'">'+(t==='hausse'?'↗ Hausse':'↘ Baisse')+'</button>').join('')+'</div>'}
-const API='https://pronos-elysee-2027-ra.jazzyspool15.chatgpt.site/pronos', SESSION='gpe_pilote_v1',ROUND='harris-2026-12-21';
+function vote(i){return '<div class="vote" data-pilot="'+i+'">'+['hausse','stable','baisse'].map(t=>'<button '+(canVote()?'':'disabled')+' aria-pressed="'+(votes[E[i].id]===t)+'" class="'+(votes[E[i].id]===t?'chosen':'')+'" onclick="bet(this,'+i+',this.value)" value="'+t+'">'+(t==='hausse'?'↗ Hausse':t==='stable'?'→ Stable':'↘ Baisse')+'</button>').join('')+'</div>'}
+const API='https://pronos-elysee-2027-ra.jazzyspool15.chatgpt.site/pronos', SESSION='gpe_pilote_v1';
+let weekInfo,refreshTimer;votes={};
 let player={},busy=false,ranking=[],pending,noticeTimer;
 try{player=JSON.parse(localStorage.getItem(SESSION))||{}}catch{}
 const idBox=$('#identity');
 function notice(msg){let f=$('#feedback');if(D.open)D.append(f);else document.body.append(f);f.textContent=msg;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>f.textContent='',3200)}
-function lock(v){busy=v;document.querySelectorAll('.vote button,#account button,#identity .share').forEach(b=>b.disabled=v)}
+function lock(v){busy=v;document.querySelectorAll('.vote button,#account button,#identity .share').forEach(b=>b.disabled=v||(b.closest('.vote')&&!canVote()))}
 async function request(action,extra={}){
- let response=await fetch(API,{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:player.token,nick:player.nick,action,round:ROUND,...extra}),signal:AbortSignal.timeout(14000)});
+ let response=await fetch(API,{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:player.token,nick:player.nick,action,round:weekInfo?.round,...extra}),signal:AbortSignal.timeout(14000)});
  let r=await response.json();if(!response.ok)throw Error(r.error);return r
 }
 function remember(r){
- player.nick=r.nick;votes=r.votes;ranking=r.ranking||[];
- try{localStorage.setItem(SESSION,JSON.stringify(player));localStorage.setItem(KEY,JSON.stringify(votes))}catch{}
+ weekInfo=r;player.nick=r.nick;votes=r.votes;ranking=r.ranking||[];
+ try{if(player.token)localStorage.setItem(SESSION,JSON.stringify(player))}catch{}
  D.querySelectorAll('.vote').forEach(el=>{el.outerHTML=vote(+el.dataset.pilot)});
  account();
+ D.querySelectorAll('.refscore').forEach(el=>el.textContent=' · '+String(r.reference.scores[el.dataset.id]).replace('.',',')+' %');
+ const box=$('#period');if(box)box.innerHTML=period();
+ clearTimeout(refreshTimer);refreshTimer=setTimeout(refreshWeek,60000-Date.now()%60000);
 }
+function canVote(){return !!weekInfo?.open&&parisToday()<addDay(weekInfo.monday,2)&&parisToday()>=weekInfo.monday}
+function parisToday(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris'}).format(new Date())}
+function addDay(d,n){return new Date(Date.parse(d)+86400000*n).toISOString().slice(0,10)}
+function rangeLabel(m){return date(m)+' au '+date(addDay(m,6))}
+function refreshWeek(){
+ if(!D.open&&!idBox.open)return;
+ if(!weekInfo||weekInfo.open!==canVote()||parisToday()>weekInfo.end){restore();return}
+ refreshTimer=setTimeout(refreshWeek,60000-Date.now()%60000)
+}
+function period(){
+ if(!weekInfo)return '<p>Chargement de la manche…</p>';
+ const w=weekInfo;
+ return '<div class="weekbox"><strong>Du '+rangeLabel(w.monday)+'</strong><small>'+(canVote()?'Modifiable jusqu’au mardi '+date(addDay(w.monday,1))+' à 23 h 59 (Paris).':'Votes clos · Nouvelle manche lundi '+date(addDay(w.monday,7))+'.')+'</small><small>Hausse ≥ +1 point · Baisse ≤ −1 point<br>Stable si l’écart est inférieur à 1 point en valeur absolue.</small><a target="_blank" rel="noopener" href="'+esc(w.reference.url)+'">Référence Harris du '+date(w.reference.date)+' ↗</a></div>'
+}
+function board(list){
+ if(!list.length)return '<p>Pas encore de résultats.</p>';
+ return '<table><thead><tr><th>Pseudo</th><th>Points</th><th>Réussite</th></tr></thead><tbody>'+list.map((x,i)=>'<tr><td>'+(list.findIndex(y=>y.points===x.points)+1)+'. '+esc(x.nick)+'</td><td>'+x.points+' / '+x.total+'</td><td>'+Math.round(100*x.points/x.total)+' %</td></tr>').join('')+'</tbody></table>'
+}
+function boards(){
+ if(!weekInfo)return '';
+ return '<div id="boards"><details><summary>Classement général</summary>'+board(ranking)+'</details><details><summary>Résultats par semaine</summary>'+(weekInfo.weeks.map(x=>'<p>Du '+rangeLabel(x.monday)+' · '+x.status+'</p>'+(x.url?'<a target="_blank" rel="noopener" href="'+esc(x.base)+'">Départ ↗</a> · <a target="_blank" rel="noopener" href="'+esc(x.url)+'">Résultat ↗</a>'+board(x.ranking):'')).join('')||'<p>Premiers résultats après la fin de la manche.</p>')+'</details><details><summary>Mon historique</summary>'+(weekInfo.history.map(x=>'<p>'+date(x.monday)+' · '+esc(E.find(e=>e.id===x.candidate)?.nom)+' · '+esc(x.direction)+' · '+(x.outcome?'Résultat '+x.outcome+' ('+(x.outcome===x.direction?1:0)+' pt)':weekInfo.weeks.find(y=>y.monday===x.monday)?.status)+'</p>').join('')||'<p>Aucun pronostic passé.</p>')+'</details></div>'
+}
+
 function account(){
  let a=$('#account');if(!a)return;
  a.innerHTML=(player.nick?'<p>En piste · <b>'+esc(player.nick)+'</b></p><button onclick="clearData(false)">Effacer mes pronos</button><button onclick="clearData(true)">Supprimer mon profil</button>':'<p>Tu peux consulter tout le site sans jouer. Choisis une hausse ou une baisse pour commencer.</p>')+
- '<small>Prochaine enquête comparable à Toluna Harris du 21/12/2026, scénario Attal et Philippe. Un point par bon prono. Les scores stables ne comptent pas. Validation après contrôle du prochain rapport.</small><details><summary style="margin:12px 0;cursor:pointer;color:#ffdc48">Classement des joueurs</summary>'+(ranking.length?ranking.map(x=>'<p>'+esc(x.nick)+' · '+x.points+' / '+x.total+'</p>').join(''):'<small>Aucun résultat chargé pour cette manche. Il faut deux enquêtes comparables pour départager les joueurs.</small>')+'</details>'
+ '<small>1 point par bon choix. La dernière enquête Toluna Harris comparable publiée du mercredi au dimanche fait foi. Sans mesure comparable, la manche est neutralisée. Bilan le lundi à partir de 1 h.</small>'+boards();
+ const clear=a.querySelector('button');if(clear)clear.disabled=!canVote()
 }
 async function clearData(remove){
  if(busy||!confirm(remove?'Supprimer ton pseudo et tous tes pronostics du serveur ?':'Effacer tes pronostics de la manche ?'))return;
@@ -512,9 +550,9 @@ async function clearData(remove){
  }catch{notice('Suppression non confirmée. Réessaie.')}finally{lock(false)}
 }
 function bet(el,i,t){
- if(busy)return;
+ if(busy||!canVote())return;
  const candidate=E[i].id;
- pending={candidate,direction:votes[candidate]===t?null:t};
+ pending={round:weekInfo.round,candidate,direction:votes[candidate]===t?null:t};
  if(!player.nick){
   $('#aliasError').textContent='';idBox.showModal();return
  }
@@ -534,6 +572,7 @@ async function saveBet(){
   let r=await request('vote',pending);
   remember(r);if(idBox.open)idBox.close();notice(pending.direction?'Pronostic enregistré pour '+r.nick:'Pronostic annulé')
  }catch(err){
+ if(err.message==='closed'){idBox.close();notice('Manche close. Aucun changement.');setTimeout(restore,0);return}
  const msg=({taken:'Pseudo déjà pris, essaie une variante.',pseudo:'2 à 18 caractères, lettres, chiffres, tiret ou _',storage:'Active le stockage de ce navigateur pour jouer.'})[err.message]||'Enregistrement non confirmé. Réessaie.';
  if(idBox.open)$('#aliasError').textContent=msg;else notice(msg)
  }finally{lock(false)}
@@ -543,13 +582,13 @@ async function restore(){
  if(busy)return;
  lock(true);try{
  const result=await request('read',player.token?{}:{token:Array.from(crypto.getRandomValues(new Uint8Array(32))).map(b=>b.toString(16).padStart(2,'0')).join('')});
- if(player.token&&result.nick)remember(result);else{ranking=result.ranking||[];account()}
- }catch{if(player.nick)notice('Hors connexion · dernière copie de tes pronos')}finally{lock(false)}
+ remember(result)
+ }catch{weekInfo=null;votes={};if($('#period'))$('#period').innerHTML='Manche indisponible. <button onclick="restore()">Réessayer</button>';if($('#account'))account()}finally{lock(false)}
 }
-if(player.token)setTimeout(restore,0);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D.open)restore()});
 function detail(el,i){
  arcade(i);let e=E[i];
- show(pic(i)+'<h2>'+e.nom+' · '+pct(e)+'</h2><p>'+esc(e.parti)+' · P' +rank(i)+'</p><small>'+(race.poll().label+' · '+date(race.poll().date))+' · Pronostic sans argent</small>'+vote(i)+'<h2>Radio des stands</h2><p>'+esc(e.radio)+'</p>'+(e.signal_faible?'<p>Signal faible · '+esc(e.signal_faible)+'</p>':'')+'<small>Texte de jeu · Stand de '+esc(e.lieutenant)+'</small><h2>L’actu des écuries</h2>'+links(i))
+ show(pic(i)+'<h2>'+e.nom+' · '+pct(e)+'</h2><p>'+esc(e.parti)+' · P' +rank(i)+'</p><small>'+(race.poll().label+' · '+date(race.poll().date))+' · Pronostic sans argent</small><div id="period">'+period()+'</div>'+vote(i)+'<h2>Radio des stands</h2><p>'+esc(e.radio)+'</p>'+(e.signal_faible?'<p>Signal faible · '+esc(e.signal_faible)+'</p>':'')+'<small>Texte de jeu · Stand de '+esc(e.lieutenant)+'</small><h2>L’actu des écuries</h2>'+links(i));restore()
 }
 function filterNews(){let v=$('#team').value;$('#feed').innerHTML=links(v===''?null:+v,$('#source').value)}
 function openTab(el,i){
@@ -557,10 +596,10 @@ function openTab(el,i){
  if(!i){window.scrollTo(0,0);return}
  if(i===1)show('<h2>Choisis ton pilote</h2><div class="grid">'+E.map((e,j)=>'<button onclick="detail(this,'+j+')">'+pic(j)+e.nom+'</button>').join('')+'</div>')
  if(i===2)show('<h2>L’actu des écuries</h2><select id="team" aria-label="Écurie" onchange="filterNews()"><option value="">Toutes les écuries</option>'+E.map((e,j)=>'<option value="'+j+'">'+e.nom+'</option>').join('')+'</select> <select id="source" aria-label="Source" onchange="filterNews()"><option value="">Toutes les sources</option>'+[...new Set(data.actualites.map(a=>a.key))].map(k=>'<option value="'+esc(k)+'">'+esc(({franceinfo:'Franceinfo',nationale:'Presse nationale',locale:'Presse locale',afp:'AFP'})[k]||k)+'</option>').join('')+'</select><div id="feed">'+links()+'</div>')
- if(i===3){show('<h2>Mes pronostics</h2><div id="account"></div><small>Sans argent · Retouche ton choix pour l’annuler.</small><button class="share" onclick="shareVotes()">Partager mes pronos ↗</button>'+E.map((e,j)=>'<p>'+e.nom+'</p>'+vote(j)).join(''));account();if(!player.nick)restore()}
+ if(i===3){show('<h2>Mes pronostics</h2><div id="period">'+period()+'</div><div id="account"></div><small>Sans argent · Touche à nouveau ton choix pour l’annuler avant la clôture.</small><button class="share" onclick="shareVotes()">Partager mes pronos ↗</button>'+E.map((e,j)=>'<p>'+e.nom+' <small class="refscore" data-id="'+e.id+'"></small></p>'+vote(j)).join(''));account();restore()}
 
 }
-async function shareVotes(){let msg=E.filter(e=>votes[e.id]).map(e=>e.nom+' '+votes[e.id]).join(' · ');if(!msg)return alert('Choisis au moins un pronostic.');let text='Grand Prix de l’Élysée · Mes pronostics fictifs — '+msg+' '+location.href.split('?')[0];if(navigator.share){try{await navigator.share({text})}catch{}return}window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')}
+async function shareVotes(){let msg=E.filter(e=>votes[e.id]).map(e=>e.nom+' '+votes[e.id]).join(' · ');if(!weekInfo||!msg)return alert('Choisis au moins un pronostic.');let text='Grand Prix de l’Élysée · Mes pronostics du '+rangeLabel(weekInfo.monday)+' — '+msg+' '+location.href.split('?')[0];if(navigator.share){try{await navigator.share({text})}catch{}return}window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')}
 function jsonView(){show('<h2>Données de la course</h2><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(JSON.stringify(data,null,2))+'</pre>')}
 const race=(()=>{
 const E=original.ecuries;
