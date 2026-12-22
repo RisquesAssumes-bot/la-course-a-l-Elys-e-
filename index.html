@@ -656,4 +656,36 @@ brief();
 if(!offline)fetch('./editions.json',{cache:'no-store'}).then(r=>r.json()).then(list=>{
  if(list.length&&list.every(x=>x.date&&x.points?.length&&x.points.every(a=>Array.isArray(a.sources)))){editions=list;if(!daily.querySelector('details').open)brief()}
 }).catch(()=>{});
+</script><script>
+(()=>{
+ const music=new Audio(), button=document.createElement('button'), key='gp-mute';
+ music.loop=true; music.volume=.25;
+ try{music.muted=localStorage.getItem(key)==='1'}catch{}
+ button.type='button';
+ button.id='gp-sound';
+ button.style.cssText='flex:none;width:44px;height:44px;font:20px sans-serif;background:#302258;border-radius:50%';
+ function render(){
+  const silent=music.paused||music.muted;
+  button.textContent=silent?'🔇':'🔊';
+  button.title=silent?'Activer la musique':'Couper la musique';
+  button.setAttribute('aria-label',button.title);
+ }
+ function start(){if(!music.muted&&music.paused)music.play().catch(render)}
+ button.onclick=()=>{
+  music.muted=!music.paused&&!music.muted;
+  try{localStorage.setItem(key,music.muted?'1':'0')}catch{}
+  start();render();
+ };
+ function first(e){if(!button.contains(e.target))start()}
+ music.onplay=music.onpause=render;
+ music.oncanplay=()=>{
+  if(button.isConnected)return;
+  document.querySelector('.top').append(button);render();
+  document.addEventListener('click',first,{once:true});
+  start();
+ };
+ music.onerror=()=>{button.remove();document.removeEventListener('click',first)};
+ // Export audio de la version MIDI, une fois la diffusion autorisée.
+ music.src='./eye-of-the-tiger.mp3';
+})();
 </script></body></html>
