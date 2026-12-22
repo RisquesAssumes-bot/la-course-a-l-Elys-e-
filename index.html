@@ -216,7 +216,7 @@ dialog .vote{gap:5px}
 <rect y="161" width="800" height="490" fill="url(#road)"/>
 <g class="stripes"><rect y="160" width="980" height="16" fill="url(#kerb)"/><path d="M0 290H980M0 405H980M0 520H980" stroke="#b09ccd" stroke-width="4" stroke-dasharray="86 74" opacity=".5"/><rect y="640" width="980" height="15" fill="url(#kerb)"/></g>
 <path d="M0 181H800M0 634H800" stroke="#ca69bc" stroke-width="3"/>
-<g id="cars"></g></svg>
+<g id="under" pointer-events="none"></g><g id="cars"></g><g id="fx" pointer-events="none"></g></svg>
 <div class="panel"><div class="line"><span id="day"></span><output id="call"></output></div>
 <input type="range" min="0" max="5" value="0" step="1" aria-label="Jour consulté en décembre 2026" id="range">
 <div class="buttons"><button id="back">← J−1</button><button class="primary" id="play">▶ Revoir</button><button id="next">J+1 →</button><button id="reset">16 déc.</button></div><button class="method" onclick="sources()">Sources et méthode · 2 enquêtes sur 6 jours</button></div>
@@ -614,22 +614,22 @@ const lane=[3,2,1,0,0,1,2,3],offset=[[0,0],[0,1],[0,0],[0,0],[0,0],[0,0],[0,0],[
 function car(e,i){
 const c=shades[i],y=lane[i]*115+147;
 return `<g transform="translate(0 ${y})"><g class="car" id="car${i}">
-<ellipse cx="108" cy="126" rx="111" ry="9" fill="#140b2e" opacity=".7"/>
-<path d="M-20 80H30M-36 93H42M-12 104h47" stroke="${c}" stroke-width="4"/>
-<g stroke="#130d29" stroke-width="4" stroke-linejoin="round"><path fill="${c}" d="M20 88L5 49h47l6 17-17 1 11 22z"/>
+<g class="float"><ellipse cx="108" cy="126" rx="111" ry="9" fill="#140b2e" opacity=".7"/>
+<g class="ride"><path d="M-20 80H30M-36 93H42M-12 104h47" stroke="${c}" stroke-width="4"/>
+<g class="body"><g stroke="#130d29" stroke-width="4" stroke-linejoin="round"><path fill="${c}" d="M20 88L5 49h47l6 17-17 1 11 22z"/>
 <path d="M31 99L55 72 92 64 129 78 193 92 220 107 224 118H23Z" fill="${c}"/>
 <path d="M77 81Q87 44 117 64L137 86" fill="#1a1730"/>
 <path d="M41 94L91 86 145 94 136 101H36Z" fill="#fff7d9" stroke="none"/>
 <path d="M91 82L140 85 155 94 131 111 70 111z" fill="${c}"/>
 <path fill="#fff4dd" d="M196 104h31v13h-34z"/>
 <path fill="#170f2b" d="M46 111h125v7H46z"/></g>
-<use href="#tyre" x="48" y="103"/><use href="#tyre" transform="translate(174 105) scale(.91)"/>
+<g class="head">
 <clipPath id="crop${i}"><ellipse cx="94" cy="39" rx="41" ry="41"/></clipPath>
 <image x="${94-47+offset[i][0]}" y="${39-47+offset[i][1]}" width="94" height="94" href="${e.avatar}?v=caricatures2" clip-path="url(#crop${i})"/>
 <circle cx="94" cy="39" r="41" stroke="#160d2b" stroke-width="4" fill="none"/>
 <circle cx="94" cy="39" r="38" stroke="${c}" stroke-width="3" fill="none"/>
-<path fill="#17112d" d="M84 84h54l-7 24H77Z"/><text x="107" y="104" fill="#fff5c8" font-family="B" font-size="24" text-anchor="middle" id="rank${i}"></text>
-</g></g>`}
+</g><path fill="#17112d" d="M84 84h54l-7 24H77Z"/><text x="107" y="104" fill="#fff5c8" font-family="B" font-size="24" text-anchor="middle" id="rank${i}"></text></g><use href="#tyre" x="48" y="103"/><use href="#tyre" transform="translate(174 105) scale(.91)"/></g>
+</g></g></g>`}
 $('#cars').innerHTML=[4,3,5,2,6,1,7,0].map(i=>car(E[i],i)).join('');
 let day=5,timer;
 function poll(){return polls[day===5?1:0]}
@@ -660,7 +660,7 @@ function seek(n){go(n);stopRun()}
 $('#play').onclick=run;$('#next').onclick=()=>seek(day+1);$('#back').onclick=()=>seek(day-1);$('#reset').onclick=()=>seek(0);
 $('#range').oninput=e=>seek(+e.target.value);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)stopRun();
-return {day:()=>day,seek,stopRun,poll,polls,apply};
+return {lane,day:()=>day,seek,stopRun,poll,polls,apply};
 })();
 function rank(i){return E.findIndex(e=>e.score_sondage===E[i].score_sondage)+1}
 function sources(){show('<h2>16–21 décembre 2026</h2><p>Intentions de vote au premier tour. Huit candidats extraits de listes plus larges, sans recalcul des pourcentages. Les rangs sont ceux de cette sélection. Les deux septièmes sont ex æquo.</p><p>Repères par date de rapport. Du 17 au 20, aucune nouvelle mesure retenue ici. Le classement du 16 reste visible. Deux instituts, des listes différentes et des terrains qui se chevauchent. Aucun mouvement quotidien ne peut en être déduit. Les distances sur la piste sont schématiques.</p>'+race.polls.map(m=>'<a target="_blank" rel="noopener" href="'+m.url+'">'+m.label+' · '+date(m.date)+' ↗<p>'+m.note+'</p></a>').join('')+'<p>Les sondages ne prédisent pas le résultat. La Gazette et les radios sont satiriques. Chaque article de la rubrique « L’actu des écuries » conserve sa date de publication.</p>')}
@@ -714,9 +714,10 @@ brief();
 if(!offline)fetch('./editions.json',{cache:'no-store'}).then(r=>r.json()).then(list=>{
  if(list.length&&list.every(x=>x.date&&x.points?.length&&x.points.every(a=>Array.isArray(a.sources)))){editions=list;if(!daily.querySelector('details').open)brief()}
 }).catch(()=>{});
-</script><script>
+</script><script src="./gags-v3.js"></script><script>
 (()=>{
  const music=new Audio(), button=document.createElement('button'), key='gp-mute';
+ const effects=window.trackGags?.(music,race.lane);
  music.loop=true; music.volume=.25;
  try{music.muted=localStorage.getItem(key)==='1'}catch{}
  button.type='button';
@@ -725,17 +726,20 @@ if(!offline)fetch('./editions.json',{cache:'no-store'}).then(r=>r.json()).then(l
  function render(){
   const silent=music.paused||music.muted;
   button.textContent=silent?'🔇':'🔊';
-  button.title=silent?'Activer la musique':'Couper la musique';
+  button.title=silent?'Activer la musique et les bruitages':'Couper la musique et les bruitages';
   button.setAttribute('aria-label',button.title);
  }
- function start(){if(!music.muted&&music.paused)music.play().catch(render)}
+ function start(){
+  if(!music.muted&&music.paused)music.play().catch(render);
+  effects?.sync();
+ }
  button.onclick=()=>{
   music.muted=!music.paused&&!music.muted;
   try{localStorage.setItem(key,music.muted?'1':'0')}catch{}
   start();render();
  };
  function first(e){if(!button.contains(e.target))start()}
- music.onplay=music.onpause=render;
+ music.onplay=music.onpause=()=>{render();effects?.sync()};
  music.oncanplay=()=>{
   if(button.isConnected)return;
   document.querySelector('.top').append(button);render();
