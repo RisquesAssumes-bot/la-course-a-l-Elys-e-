@@ -1,0 +1,224 @@
+{
+  "derniere_maj": "2026-12-22T00:13:49+00:00",
+  "source_sondages": "Moyenne agrégée (Elabe / Ipsos / Ifop — déc. 2026, marge d'erreur ±2 à 3 pts)",
+  "ecuries": [
+    {
+      "id": "lepen",
+      "nom": "Marine Le Pen",
+      "parti": "RN",
+      "avatar": "avatars/lepen.png",
+      "score_sondage": 31.3,
+      "ecart_leader": 0.0,
+      "evolution": 0.4,
+      "tendance": "hausse",
+      "couleur": "#1E3A8A",
+      "lieutenant": "Jordan Bardella",
+      "radio": "Cap maintenu dans les fédérations du Nord et de l'Est.",
+      "signal_faible": null
+    },
+    {
+      "id": "melenchon",
+      "nom": "Jean-Luc Mélenchon",
+      "parti": "LFI / Les Écologistes",
+      "avatar": "avatars/melenchon.png",
+      "score_sondage": 17.4,
+      "ecart_leader": -13.9,
+      "evolution": 0.2,
+      "tendance": "stable",
+      "couleur": "#DC2626",
+      "lieutenant": "Mathilde Panot",
+      "radio": "Soutien des Écologistes consolidé, meetings universitaires en cours.",
+      "signal_faible": null
+    },
+    {
+      "id": "lisnard",
+      "nom": "David Lisnard",
+      "parti": "Nouvelle Énergie",
+      "avatar": "avatars/lisnard.png",
+      "score_sondage": 16.1,
+      "ecart_leader": -15.2,
+      "evolution": 1.8,
+      "tendance": "hausse",
+      "couleur": "#059669",
+      "lieutenant": "Équipe Nouvelle Énergie",
+      "radio": "Forte accélération dans la presse locale et sur les réseaux.",
+      "signal_faible": "Forte percée web & presse locale"
+    },
+    {
+      "id": "glucksmann",
+      "nom": "Raphaël Glucksmann",
+      "parti": "Place publique / PS",
+      "avatar": "avatars/glucksmann.png",
+      "score_sondage": 11.4,
+      "ecart_leader": -19.9,
+      "evolution": -0.3,
+      "tendance": "baisse",
+      "couleur": "#DB2777",
+      "lieutenant": "Olivier Faure",
+      "radio": "Ajustement de stratégie sur le bloc social-démocrate.",
+      "signal_faible": null
+    },
+    {
+      "id": "philippe",
+      "nom": "Édouard Philippe",
+      "parti": "Horizons",
+      "avatar": "avatars/philippe.png",
+      "score_sondage": 6.3,
+      "ecart_leader": -25.0,
+      "evolution": -0.2,
+      "tendance": "stable",
+      "couleur": "#2563EB",
+      "lieutenant": "Christophe Béchu",
+      "radio": "Ligne économique et ancrage municipal mis en avant.",
+      "signal_faible": null
+    },
+    {
+      "id": "attal",
+      "nom": "Gabriel Attal",
+      "parti": "Renaissance",
+      "avatar": "avatars/attal.png",
+      "score_sondage": 3.2,
+      "ecart_leader": -28.1,
+      "evolution": -0.5,
+      "tendance": "baisse",
+      "couleur": "#0EA5E9",
+      "lieutenant": "Prisca Thevenot",
+      "radio": "Maintien de la candidature après l'abandon de la primaire.",
+      "signal_faible": null
+    },
+    {
+      "id": "retailleau",
+      "nom": "Bruno Retailleau",
+      "parti": "Les Républicains",
+      "avatar": "avatars/retailleau.png",
+      "score_sondage": 3.0,
+      "ecart_leader": -28.3,
+      "evolution": -0.1,
+      "tendance": "stable",
+      "couleur": "#1D4ED8",
+      "lieutenant": "Laurent Wauquiez",
+      "radio": "Tournée de terrain dans l'Ouest axée sur le régalien.",
+      "signal_faible": null
+    },
+    {
+      "id": "zemmour",
+      "nom": "Éric Zemmour",
+      "parti": "Reconquête",
+      "avatar": "avatars/zemmour.png",
+      "score_sondage": 2.9,
+      "ecart_leader": -28.4,
+      "evolution": 0.0,
+      "tendance": "stable",
+      "couleur": "#334155",
+      "lieutenant": "Sarah Knafo",
+      "radio": "Prises de parole numériques ciblées sur le noyau militant.",
+      "signal_faible": null
+    }
+  ],
+  "actualites": [
+    {
+      "key": "nationale",
+      "source": "Politique : Toute l’actualité sur Le Monde.fr.",
+      "titre": "Présidentielle 2027 : Amine Kessaci se rapproche de Raphaël Glucksmann",
+      "date": "2026-12-21",
+      "ecurie_id": "glucksmann",
+      "url": "https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/21/presidentielle-2027-amine-kessaci-se-rapproche-de-raphael-glucksmann_6824095_6205049.html",
+      "resume": "L’élu écologiste marseillais, connu pour son combat contre les ravages du trafic de drogue, était très critique envers l’accord conclu entre La France insoumise et Les Ecologistes."
+    },
+    {
+      "key": "nationale",
+      "source": "Politique : Toute l’actualité sur Le Monde.fr.",
+      "titre": "Projet d’attentat : LFI accuse Laurent Nuñez de « minimiser » les menaces ; « des personnalités du RN » également visées, selon Marine Le Pen",
+      "date": "2026-12-21",
+      "ecurie_id": "lepen",
+      "url": "https://www.lemonde.fr/politique/article/2026/12/21/projet-d-attentat-lfi-accuse-laurent-nunez-de-minimiser-les-menaces-des-personnalites-du-rn-egalement-visees-selon-marine-le-pen_6824066_823449.html",
+      "resume": "Des membres de La France insoumise, dont le député Eric Coquerel, regrettent de ne pas avoir été prévenus par les autorités et d’avoir découvert le projet d’attentat dans la presse."
+    },
+    {
+      "key": "franceinfo",
+      "source": "franceinfo- Politique",
+      "titre": "Projet d'attentat terroriste visant notamment LFI : \"Il faut prendre ça au sérieux\", estime Éric Michoux, député UDR",
+      "date": "2026-12-21",
+      "ecurie_id": "philippe",
+      "url": "https://www.franceinfo.fr/politique/projet-d-attentat-terroriste-visant-notamment-lfi-il-faut-prendre-ca-au-serieux-estime-eric-michoux-depute-udr_8339090.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "Invités du \"Duel politique\" sur franceinfo ce lundi 21 décembre, le député UDR, Éric Michoux, et Grégory Allione, député européen et porte-parole d'Édouard Philippe, sont revenus sur la tentative déjouée d'attaque terroriste qui visait notamment le siège de La France Insoumise. \"C'est inacceptable\", a assuré l'élu proche d'Éric Ciotti."
+    },
+    {
+      "key": "franceinfo",
+      "source": "franceinfo- Politique",
+      "titre": "\"Je préfère renoncer à une fonction qu'à mes convictions\" : Amine Kessaci quitte ses fonctions de porte-parole des Ecologistes après l'accord avec La France insoumise",
+      "date": "2026-12-21",
+      "ecurie_id": "melenchon",
+      "url": "https://www.franceinfo.fr/elections/presidentielle/je-prefere-renoncer-a-une-fonction-qu-a-mes-convictions-amine-kessaci-quitte-ses-fonctions-de-porte-parole-des-ecologistes-apres-l-accord-avec-la-france-insoumise_8338907.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "\"Notre parti a fait le choix de rejoindre une coalition politique avec Jean-Luc Mélenchon et LFI. Je respecte cette décision collective, mais je ne peux ni la partager ni l'incarner\", explique le militant anti-narcotrafic."
+    },
+    {
+      "key": "franceinfo",
+      "source": "franceinfo- Politique",
+      "titre": "\"David Lisnard, c’est bizarre qu’il n'ait pas été élu Miss France\" s'interroge Julien Odoul",
+      "date": "2026-12-21",
+      "ecurie_id": "lepen",
+      "url": "https://www.franceinfo.fr/elections/david-lisnard-c-est-bizarre-qu-il-ait-pas-ete-elu-miss-france-s-interroge-julien-odoul_8338559.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "Le RN, par la voix de son porte-parole Julien Odoul dénonce le double-jeu de David Lisnard, potentiellement candidat à la présidentielle face à Marine Le Pen Qui, selon lui, pour être élu, ne pourra pas se passer des voix macronistes."
+    },
+    {
+      "key": "franceinfo",
+      "source": "franceinfo- Politique",
+      "titre": "\"David Lisnard, c’est bizarre qu’il n'ait pas été élu Miss France\" s'interroge Julien Odoul",
+      "date": "2026-12-21",
+      "ecurie_id": "lisnard",
+      "url": "https://www.franceinfo.fr/elections/david-lisnard-c-est-bizarre-qu-il-ait-pas-ete-elu-miss-france-s-interroge-julien-odoul_8338559.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "Le RN, par la voix de son porte-parole Julien Odoul dénonce le double-jeu de David Lisnard, potentiellement candidat à la présidentielle face à Marine Le Pen Qui, selon lui, pour être élu, ne pourra pas se passer des voix macronistes."
+    },
+    {
+      "key": "franceinfo",
+      "source": "franceinfo- Politique",
+      "titre": "ÉDITO. Marine Le Pen veut-elle un traitement de faveur judiciaire ?",
+      "date": "2026-12-21",
+      "ecurie_id": "lepen",
+      "url": "https://www.franceinfo.fr/politique/marine-le-pen/edito-marine-le-pen-veut-elle-un-traitement-de-faveur-judiciaire_8338508.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "Après le rejet de ses questions prioritaires de constitutionnalité la semaine dernière, la candidate du RN veut maintenant que la Cour de cassation dévoile son jeu."
+    },
+    {
+      "key": "franceinfo",
+      "source": "franceinfo- Politique",
+      "titre": "Projet d'attaque terroriste déjoué : \"Les larmes de crocodile de M. Mélenchon ne vont émouvoir personne\", affirme le député RN Julien Odoul",
+      "date": "2026-12-21",
+      "ecurie_id": "melenchon",
+      "url": "https://www.franceinfo.fr/politique/la-france-insoumise/projet-d-attaque-terroriste-dejoue-les-larmes-de-crocodile-de-m-melenchon-ne-vont-emouvoir-personne-affirme-le-depute-rn-julien-odoul_8338293.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "Selon le député du parti d'extrême droite, invité sur franceinfo lundi, la France insoumise \"fait de la violence son carburant\", alors que le parti de Jean-Luc Mélenchon a été la cible d'un projet d'attaque terroriste."
+    },
+    {
+      "key": "franceinfo",
+      "source": "franceinfo- Politique",
+      "titre": "Projet d'attentat déjoué : \"Jean-Luc Mélenchon devrait être plutôt reconnaissant envers ceux qui l'ont protégé\", estime la ministre Éléonore Caroit",
+      "date": "2026-12-21",
+      "ecurie_id": "melenchon",
+      "url": "https://www.franceinfo.fr/replay-magazine/franceinfo/l-invite-politique/le-7-40-franceinfo-du-lundi-21-decembre-2026_8307786.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "Interrogée ce lundi 21 décembre sur les révélations concernant un attentat déjoué contre des cibles politiques, dont le siège de LFI, la ministre déléguée auprès du ministre de l'Europe et des Affaires étrangères déplore \"un climat délétère\", et une \"violence verbale qui va inéluctablement à des formes de violence physique.\""
+    },
+    {
+      "key": "franceinfo",
+      "source": "franceinfo- Politique",
+      "titre": "Attaque terroriste déjouée, pourvoi en cassation de Marine Le Pen, David Lisnard... \"Le 8h30 franceinfo\" de Julien Odoul",
+      "date": "2026-12-21",
+      "ecurie_id": "lepen",
+      "url": "https://www.franceinfo.fr/replay-radio/8h30-fauvelle-dely/attaque-terroriste-dejouee-pourvoi-en-cassation-de-marine-le-pen-david-lisnard-le-8h30-franceinfo-de-julien-odoul_8314641.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "Julien Odoul, député RN de l'Yonne, porte-parole du RN, est l'invité du \"8h30 franceinfo\", le 21 décembre 2026."
+    },
+    {
+      "key": "franceinfo",
+      "source": "franceinfo- Politique",
+      "titre": "Attaque terroriste déjouée, pourvoi en cassation de Marine Le Pen, David Lisnard... \"Le 8h30 franceinfo\" de Julien Odoul",
+      "date": "2026-12-21",
+      "ecurie_id": "lisnard",
+      "url": "https://www.franceinfo.fr/replay-radio/8h30-fauvelle-dely/attaque-terroriste-dejouee-pourvoi-en-cassation-de-marine-le-pen-david-lisnard-le-8h30-franceinfo-de-julien-odoul_8314641.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "Julien Odoul, député RN de l'Yonne, porte-parole du RN, est l'invité du \"8h30 franceinfo\", le 21 décembre 2026."
+    }
+  ],
+  "ticker": [
+    "Veille du 22 déc. 2026 — Le peloton du Top 8 entre dans la dernière ligne droite de l'année.",
+    "Signal faible : David Lisnard (Nouvelle Énergie) poursuit sa progression sur le web et en presse locale.",
+    "Rappel : les scores de sondage affichés conservent une marge d'erreur de ±2 à 3 points."
+  ]
+}

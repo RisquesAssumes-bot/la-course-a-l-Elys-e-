@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Grand Prix de l'Élysée — Télémétrie 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            f1bg: '#0B0F19',
+            f1card: '#111827',
+            f1border: '#1F2937',
+          },
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #0B0F19; color: #F1F5F9; font-family: 'Inter', sans-serif; }
+    .dark-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .dark-scroll::-webkit-scrollbar-track { background: #0B0F19; }
+    .dark-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    .kerb-top, .kerb-bottom {
+      height: 8px;
+      background-image: repeating-linear-gradient(90deg, #DC2626 0 24px, #F8FAFC 24px 48px);
+    }
+    .asphalt {
+      background-color: #161C28;
+      background-image: linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 20% 100%;
+    }
+    .finish-line {
+      background-image: repeating-conic-gradient(#F8FAFC 0% 25%, #0F172A 0% 50%);
+      background-size: 12px 12px;
+    }
+    @keyframes ticker {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker 38s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+  </style>
+</head>
+<body class="min-h-screen pb-14">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-30 bg-f1bg/95 backdrop-blur border-b border-f1border">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-red-600 flex items-center justify-center font-display font-extrabold text-xl text-white tracking-wider shadow-lg shadow-red-600/30">
+          GP
+        </div>
+        <div>
+          <h1 class="font-display font-extrabold uppercase text-2xl sm:text-3xl tracking-wide text-white leading-none">
+            Le Grand Prix de l'Élysée
+          </h1>
+          <p class="text-[11px] text-slate-400 mt-0.5 flex items-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+            <span id="header-source">Chargement des données...</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="simulateNextDay()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 hover:bg-amber-500/30 text-xs font-semibold transition cursor-pointer">
+          ⏩ Simuler J+1
+        </button>
+        <button type="button" onclick="openJsonModal()" class="px-3 py-1.5 rounded-lg bg-f1card border border-f1border text-slate-300 hover:text-white text-xs font-semibold transition cursor-pointer">
+          { } Voir data.json
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="text-center text-xs p-2 text-amber-300">Tableau satirique · Scores fournis à titre illustratif, non vérifiés · Pronostics sans argent</div>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- TOP GRID: TRACK + DETAIL PANEL -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+
+      <!-- F1 TRACK -->
+      <section class="lg:col-span-2 bg-f1card border border-f1border rounded-xl overflow-hidden shadow-xl flex flex-col">
+        <div class="px-4 py-3 border-b border-f1border flex items-center justify-between">
+          <div>
+            <h2 class="font-display font-bold uppercase text-lg tracking-wider text-white">
+              La Piste de Course — Sondages Live
+            </h2>
+            <p class="text-[11px] text-slate-400">Cliquez sur une écurie pour ouvrir ses actualités, résumés d'articles et parier</p>
+          </div>
+          <span id="last-update-badge" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono"></span>
+        </div>
+
+        <!-- Scale -->
+        <div class="px-4 py-1.5 bg-f1bg border-b border-f1border flex items-center text-[10px] font-mono text-slate-400">
+          <div class="w-40 sm:w-48 shrink-0">ÉCURIE</div>
+          <div class="flex-1 flex justify-between pr-3">
+            <span>0%</span>
+            <span>10%</span>
+            <span>20%</span>
+            <span>30%</span>
+            <span class="text-red-400 font-bold">35% 🏁</span>
+          </div>
+        </div>
+
+        <div class="kerb-top"></div>
+        <div class="relative asphalt flex-1">
+          <!-- Finish Line -->
+          <div class="finish-line absolute top-0 bottom-0 right-2 w-3 opacity-80 pointer-events-none z-0"></div>
+          <div id="track-list" class="relative z-10 divide-y divide-dashed divide-slate-600/60"></div>
+        </div>
+        <div class="kerb-bottom"></div>
+      </section>
+
+      <!-- DETAIL / DOSSIER CANDIDAT + PARIS HAUSSE/BAISSE + ACTUALITES -->
+      <aside id="detail-panel" class="bg-f1card border-2 border-f1border rounded-xl p-4 shadow-2xl flex flex-col gap-4 lg:sticky lg:top-20">
+        <div id="detail-header"></div>
+        <div id="detail-betting"></div>
+        <div id="detail-body" class="space-y-3 text-sm"></div>
+        <div id="detail-news" class="space-y-2.5 pt-2 border-t border-f1border"></div>
+      </aside>
+
+    </div>
+
+    <!-- BOTTOM GRID: NEWS FEED + PRONOSTICS -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- NEWS FEED -->
+      <section class="lg:col-span-2 bg-f1card border border-f1border rounded-xl overflow-hidden shadow-xl">
+        <div class="px-4 py-3 border-b border-f1border space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display font-bold uppercase text-lg tracking-wider text-white">
+              Fil de Veille &amp; Signaux Faibles
+            </h2>
+            <span id="news-count" class="text-xs text-slate-400 font-mono"></span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5" id="source-filters"></div>
+            <select id="team-filter" onchange="renderNews()" class="bg-f1bg border border-f1border text-slate-200 text-xs font-semibold rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-sky-500 cursor-pointer">
+              <option value="all">Toutes les écuries</option>
+            </select>
+          </div>
+        </div>
+        <div id="news-feed" class="divide-y divide-f1border max-h-[540px] overflow-y-auto dark-scroll"></div>
+      </section>
+
+      <!-- MES PARIS HAUSSE/BAISSE + COIN PRONOSTICS -->
+      <section class="bg-f1card border border-f1border rounded-xl p-4 shadow-xl flex flex-col gap-4">
+        <div>
+          <h2 class="font-display font-bold uppercase text-lg tracking-wider text-amber-400">
+            Mes Paris (Hausse / Baisse)
+          </h2>
+          <p class="text-[11px] text-slate-400">Sauvegardé en local dans votre navigateur</p>
+        </div>
+
+        <div id="bets-summary" class="space-y-2 max-h-48 overflow-y-auto dark-scroll"></div>
+
+        <div class="border-t border-f1border pt-3 space-y-2.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-300">Partager mes pronos</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="resetAllBets()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition cursor-pointer">
+              🗑️ Tout effacer
+            </button>
+            <button type="button" onclick="copyPronoWhatsApp()" class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition cursor-pointer">
+              📲 Copier WhatsApp
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- TICKER -->
+  <footer class="fixed bottom-0 inset-x-0 z-30 bg-red-700 text-white border-t border-red-500/60 overflow-hidden h-9 flex items-center">
+    <div class="bg-slate-950 px-3 h-full flex items-center font-display font-extrabold uppercase text-xs tracking-widest shrink-0 z-10 border-r border-red-500/50">
+      LIVE
+    </div>
+    <div class="overflow-hidden flex-1">
+      <div id="ticker-content" class="ticker-track text-xs font-medium tracking-wide whitespace-nowrap"></div>
+    </div>
+  </footer>
+
+  <!-- JSON MODAL -->
+  <div id="json-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-f1card border border-f1border rounded-xl max-w-3xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 border-b border-f1border flex items-center justify-between">
+        <h3 class="font-display font-bold uppercase text-lg text-white">Aperçu data.json</h3>
+        <button type="button" onclick="closeJsonModal()" class="text-slate-400 hover:text-white text-sm font-bold px-2 py-1 cursor-pointer">✕ Fermer</button>
+      </div>
+      <pre id="json-preview" class="p-4 text-xs font-mono text-emerald-300 overflow-auto dark-scroll flex-1"></pre>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed top-16 right-4 z-50 hidden bg-slate-900 border border-emerald-500/50 text-emerald-300 text-xs font-semibold px-4 py-2.5 rounded-lg shadow-xl"></div>
+
+  <script>
+    var BETS_KEY = "gp_elysee_bets_v1";
+    var selectedEcurieId = "lepen";
+    var currentSourceFilter = "all";
+    var userBets = {};
+
+    var DATA_JSON = {
+      derniere_maj: "2026-12-22T07:30:00+01:00",
+      source_sondages: "Moyenne agrégée (Elabe / Ipsos / Ifop — déc. 2026, marge d'erreur ±2 à 3 pts)",
+      ecuries: [
+        {
+          id: "lepen",
+          nom: "Marine Le Pen",
+          parti: "RN",
+          avatar: "avatars/lepen.png",
+          score_sondage: 31.3,
+          ecart_leader: 0.0,
+          evolution: 0.4,
+          tendance: "hausse",
+          couleur: "#1E3A8A",
+          lieutenant: "Jordan Bardella",
+          radio: "Cap maintenu dans les fédérations du Nord et de l'Est.",
+          signal_faible: null
+        },
+        {
+          id: "melenchon",
+          nom: "Jean-Luc Mélenchon",
+          parti: "LFI / Les Écologistes",
+          avatar: "avatars/melenchon.png",
+          score_sondage: 17.4,
+          ecart_leader: -13.9,
+          evolution: 0.2,
+          tendance: "stable",
+          couleur: "#DC2626",
+          lieutenant: "Mathilde Panot",
+          radio: "Soutien des Écologistes consolidé, meetings universitaires en cours.",
+          signal_faible: null
+        },
+        {
+          id: "lisnard",
+          nom: "David Lisnard",
+          parti: "Nouvelle Énergie",
+          avatar: "avatars/lisnard.png",
+          score_sondage: 16.1,
+          ecart_leader: -15.2,
+          evolution: 1.8,
+          tendance: "hausse",
+          couleur: "#059669",
+          lieutenant: "Équipe Nouvelle Énergie",
+          radio: "Forte accélération dans la presse locale et sur les réseaux.",
+          signal_faible: "Forte percée web & presse locale"
+        },
+        {
+          id: "glucksmann",
+          nom: "Raphaël Glucksmann",
+          parti: "Place publique / PS",
+          avatar: "avatars/glucksmann.png",
+          score_sondage: 11.4,
+          ecart_leader: -19.9,
+          evolution: -0.3,
+          tendance: "baisse",
+          couleur: "#DB2777",
+          lieutenant: "Olivier Faure",
+          radio: "Ajustement de stratégie sur le bloc social-démocrate.",
+          signal_faible: null
+        },
+        {
+          id: "philippe",
+          nom: "Édouard Philippe",
+          parti: "Horizons",
+          avatar: "avatars/philippe.png",
+          score_sondage: 6.3,
+          ecart_leader: -25.0,
+          evolution: -0.2,
+          tendance: "stable",
+          couleur: "#2563EB",
+          lieutenant: "Christophe Béchu",
+          radio: "Ligne économique et ancrage municipal mis en avant.",
+          signal_faible: null
+        },
+        {
+          id: "attal",
+          nom: "Gabriel Attal",
+          parti: "Renaissance",
+          avatar: "avatars/attal.png",
+          score_sondage: 3.2,
+          ecart_leader: -28.1,
+          evolution: -0.5,
+          tendance: "baisse",
+          couleur: "#0EA5E9",
+          lieutenant: "Prisca Thevenot",
+          radio: "Maintien de la candidature après l'abandon de la primaire.",
+          signal_faible: null
+        },
+        {
+          id: "retailleau",
+          nom: "Bruno Retailleau",
+          parti: "Les Républicains",
+          avatar: "avatars/retailleau.png",
+          score_sondage: 3.0,
+          ecart_leader: -28.3,
+          evolution: -0.1,
+          tendance: "stable",
+          couleur: "#1D4ED8",
+          lieutenant: "Laurent Wauquiez",
+          radio: "Tournée de terrain dans l'Ouest axée sur le régalien.",
+          signal_faible: null
+        },
+        {
+          id: "zemmour",
+          nom: "Éric Zemmour",
+          parti: "Reconquête",
+          avatar: "avatars/zemmour.png",
+          score_sondage: 2.9,
+          ecart_leader: -28.4,
+          evolution: 0.0,
+          tendance: "stable",
+          couleur: "#334155",
+          lieutenant: "Sarah Knafo",
+          radio: "Prises de parole numériques ciblées sur le noyau militant.",
+          signal_faible: null
+        }
+      ],
+      actualites: [
+        {
+          date: "2026-12-22",
+          source: "Presse nationale",
+          key: "nationale",
+          ecurie_id: "lisnard",
+          titre: "David Lisnard confirme sa percée dans les intentions de vote et talonne Jean-Luc Mélenchon.",
+          resume: "Le président de Nouvelle Énergie enregistre une progression marquée dans les derniers relevés, portée par une visibilité accrue dans la presse régionale et un discours axé sur la baisse de la dépense publique.",
+          url: "https://www.google.com/search?q=David+Lisnard+sondage+2027&tbm=nws"
+        },
+        {
+          date: "2026-12-21",
+          source: "AFP",
+          key: "afp",
+          ecurie_id: "attal",
+          titre: "Gabriel Attal réaffirme le maintien de sa candidature pour 2027 sans primaire du bloc central.",
+          resume: "Malgré l'érosion de son score dans les enquêtes d'opinion, l'ancien Premier ministre exclut tout ralliement anticipé et mise sur le renouvellement de sa base militante pour remonter la pente.",
+          url: "https://www.google.com/search?q=Gabriel+Attal+presidentielle+2027&tbm=nws"
+        },
+        {
+          date: "2026-12-21",
+          source: "Presse locale",
+          key: "locale",
+          ecurie_id: "lepen",
+          titre: "Déplacements et réunions publiques du RN signalés dans plusieurs départements du Nord.",
+          resume: "Marine Le Pen et Jordan Bardella multiplient les déplacements de proximité afin de consolider leur avance dans les bastions industriels et ruraux du nord de la France.",
+          url: "https://www.google.com/search?q=Marine+Le+Pen+actualites+2027&tbm=nws"
+        },
+        {
+          date: "2026-12-20",
+          source: "Réseaux sociaux",
+          key: "reseaux",
+          ecurie_id: "melenchon",
+          titre: "Forte activité des équipes numériques de LFI autour des rassemblements de fin d'année.",
+          resume: "La campagne numérique des Insoumis mise sur des formats courts et des extraits de meetings pour mobiliser les jeunes électeurs et conserver l'avantage face à la dynamique de droite.",
+          url: "https://www.google.com/search?q=Jean-Luc+Melenchon+2027&tbm=nws"
+        },
+        {
+          date: "2026-12-19",
+          source: "Presse nationale",
+          key: "nationale",
+          ecurie_id: "glucksmann",
+          titre: "Raphaël Glucksmann tente de relancer la dynamique social-démocrate face au duel de tête.",
+          resume: "En léger recul sur la semaine, l'eurodéputé prépare une série de propositions économiques et européennes pour mieux se différencier du bloc central et de LFI.",
+          url: "https://www.google.com/search?q=Raphael+Glucksmann+2027&tbm=nws"
+        },
+        {
+          date: "2026-12-18",
+          source: "Presse locale",
+          key: "locale",
+          ecurie_id: "philippe",
+          titre: "Édouard Philippe défend son ancrage municipal et un cap budgétaire de long terme.",
+          resume: "Le maire du Havre mise sur son image de gestionnaire expérimenté et le soutien de son réseau d'élus locaux pour reprendre des points d'ici le printemps.",
+          url: "https://www.google.com/search?q=Edouard+Philippe+2027&tbm=nws"
+        },
+        {
+          date: "2026-12-18",
+          source: "AFP",
+          key: "afp",
+          ecurie_id: "retailleau",
+          titre: "Bruno Retailleau poursuit sa tournée de terrain dans l'Ouest sur les thèmes régaliens.",
+          resume: "Face à la concurrence directe de David Lisnard à droite, le leader de LR cherche à remobiliser son électorat traditionnel autour de la sécurité et de l'autorité de l'État.",
+          url: "https://www.google.com/search?q=Bruno+Retailleau+2027&tbm=nws"
+        },
+        {
+          date: "2026-12-17",
+          source: "Réseaux sociaux",
+          key: "reseaux",
+          ecurie_id: "zemmour",
+          titre: "Éric Zemmour cible son noyau militant avec une série de prises de parole en ligne.",
+          resume: "Reconquête maintient une présence numérique constante pour tenter d'exister dans le débat médiatique malgré un socle électoral stable en bas de peloton.",
+          url: "https://www.google.com/search?q=Eric+Zemmour+2027&tbm=nws"
+        }
+      ],
+      ticker: [
+        "Veille du 22 déc. 2026 — Cliquez sur un pilote pour voir ses articles et parier à la hausse ou à la baisse.",
+        "Signal faible : David Lisnard (Nouvelle Énergie) poursuit sa progression sur le web et en presse locale.",
+        "Rappel : les scores de sondage affichés conservent une marge d'erreur de ±2 à 3 points."
+      ]
+    };
+
+    function loadBets() {
+      try {
+        var raw = localStorage.getItem(BETS_KEY);
+        if (raw) userBets = JSON.parse(raw) || {};
+      } catch (e) { userBets = {}; }
+    }
+
+    function saveBets() {
+      try { localStorage.setItem(BETS_KEY, JSON.stringify(userBets)); } catch (e) {}
+    }
+
+    function placeBet(ecurieId, direction) {
+      if (userBets[ecurieId] === direction) {
+        delete userBets[ecurieId];
+        showToast("Pari retiré.");
+      } else {
+        userBets[ecurieId] = direction;
+        var ec = DATA_JSON.ecuries.find(function (e) { return e.id === ecurieId; });
+        var label = direction === "hausse" ? "📈 HAUSSE" : "📉 BAISSE";
+        showToast("Pari enregistré : " + (ec ? ec.nom : ecurieId) + " → " + label);
+      }
+      saveBets();
+      renderTrack();
+      renderDetailPanel();
+      renderBetsSummary();
+    }
+
+    function resetAllBets() {
+      userBets = {};
+      saveBets();
+      renderTrack();
+      renderDetailPanel();
+      renderBetsSummary();
+      showToast("Tous les paris ont été effacés.");
+    }
+
+    function getMoodEmoji(tendance) {
+      if (tendance === "hausse") return "😄";
+      if (tendance === "baisse") return "😬";
+      return "😐";
+    }
+
+    function getInitials(nom) {
+      if (!nom) return "?";
+      var parts = nom.trim().split(/\s+/);
+      if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function getAvatarHTML(ecurie, sizeClass) {
+      var initials = getInitials(ecurie.nom);
+      var avatarSrc = ecurie.avatar || ("avatars/" + ecurie.id + ".png");
+      return '<div class="relative shrink-0 ' + sizeClass + ' rounded-full border-2 overflow-hidden flex items-center justify-center font-display font-bold text-white shadow" style="border-color:' + ecurie.couleur + ';background-color:' + ecurie.couleur + ';">' +
+        '<span class="text-xs sm:text-sm tracking-wider select-none">' + initials + '</span>' +
+        '<img src="' + avatarSrc + '" alt="' + ecurie.nom + '" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display=\'none\';" />' +
+      '</div>';
+    }
+
+    function getCarSVG(color, isRising) {
+      var flames = isRising
+        ? '<path d="M-8 14L2 11L0 17L-8 14Z" fill="#F59E0B" opacity="0.9"/><path d="M-4 14L3 12L2 16L-4 14Z" fill="#FEF08A"/>'
+        : '';
+      return '<svg class="w-12 h-6 shrink-0 drop-shadow-md" viewBox="-10 0 74 28" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+        flames +
+        '<rect x="6" y="13" width="46" height="8" rx="3" fill="' + color + '"/>' +
+        '<path d="M18 13L25 7H39L46 13H18Z" fill="' + color + '" opacity="0.95"/>' +
+        '<rect x="2" y="9" width="5" height="10" rx="1" fill="#F8FAFC"/>' +
+        '<rect x="51" y="14" width="7" height="5" rx="1" fill="#CBD5E1"/>' +
+        '<circle cx="17" cy="21" r="4.8" fill="#0F172A" stroke="#94A3B8" stroke-width="1.6"/>' +
+        '<circle cx="44" cy="21" r="4.8" fill="#0F172A" stroke="#94A3B8" stroke-width="1.6"/>' +
+      '</svg>';
+    }
+
+    function escapeText(value) {
+      return String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
+    }
+
+    function getArticleUrl(article, ecurieNom) {
+      if (article.url && /^https?:\/\//.test(article.url)) return article.url;
+      var q = encodeURIComponent((article.titre || ecurieNom || "") + " " + (ecurieNom || ""));
+      return "https://www.google.com/search?q=" + q + "&tbm=nws";
+    }
+
+    function selectEcurie(id) {
+      selectedEcurieId = id;
+      renderTrack();
+      renderDetailPanel();
+      var teamSelect = document.getElementById("team-filter");
+      if (teamSelect) {
+        teamSelect.value = id;
+        renderNews();
+      }
+      var panel = document.getElementById("detail-panel");
+      if (panel && window.innerWidth < 1024) {
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function renderTrack() {
+      var list = document.getElementById("track-list");
+      if (!list) return;
+
+      var sorted = DATA_JSON.ecuries.slice().sort(function (a, b) {
+        return b.score_sondage - a.score_sondage;
+      });
+      var leaderScore = sorted.length ? sorted[0].score_sondage : 0;
+
+      list.innerHTML = sorted.map(function (ecurie, idx) {
+        var isSelected = ecurie.id === selectedEcurieId;
+        var isLeader = idx === 0;
+        var ecart = (ecurie.score_sondage - leaderScore).toFixed(1);
+        var ecartLabel = isLeader ? "LEADER" : ecart + " pt";
+        var evoColor = ecurie.evolution > 0 ? "text-emerald-400" : (ecurie.evolution < 0 ? "text-red-400" : "text-slate-400");
+        var evoLabel = (ecurie.evolution > 0 ? "+" : "") + ecurie.evolution.toFixed(1);
+        var pctPos = Math.min(92, Math.max(4, (ecurie.score_sondage / 35) * 100));
+        var bet = userBets[ecurie.id];
+        var betBadge = bet === "hausse"
+          ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 font-bold" title="Votre pari : Hausse">📈</span>'
+          : (bet === "baisse"
+              ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-red-500/20 text-red-300 border border-red-500/50 font-bold" title="Votre pari : Baisse">📉</span>'
+              : '');
+
+        return '<div onclick="selectEcurie(\'' + ecurie.id + '\')" class="px-4 py-2.5 transition cursor-pointer flex items-center gap-2 ' +
+          (isSelected ? 'bg-slate-800/90 ring-1 ring-inset ring-white/20' : 'hover:bg-slate-800/40') + '">' +
+          '<div class="w-40 sm:w-48 shrink-0 flex items-center gap-2.5 min-w-0">' +
+            getAvatarHTML(ecurie, "w-9 h-9") +
+            '<div class="min-w-0">' +
+              '<div class="flex items-center gap-1.5">' +
+                '<span class="font-bold text-xs sm:text-sm text-white truncate">' + ecurie.nom + '</span>' +
+                betBadge +
+              '</div>' +
+              '<div class="flex items-center gap-1.5 text-[10px] font-mono">' +
+                '<span class="text-white font-bold">' + ecurie.score_sondage.toFixed(1) + '%</span>' +
+                '<span class="' + evoColor + '">' + evoLabel + '</span>' +
+                '<span class="text-slate-400 hidden sm:inline">' + ecartLabel + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="relative flex-1 h-11 flex items-center pr-3">' +
+            '<div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-1 rounded-full" style="width:' + pctPos + '%;background:linear-gradient(90deg, ' + ecurie.couleur + '22, ' + ecurie.couleur + '88);"></div>' +
+            '<div class="relative transition-all duration-700 flex items-center gap-1" style="margin-left:calc(' + pctPos + '% - 40px);">' +
+              getCarSVG(ecurie.couleur, ecurie.tendance === "hausse") +
+              (ecurie.signal_faible ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-semibold whitespace-nowrap hidden md:inline">⚡</span>' : '') +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
+
+    function renderDetailPanel() {
+      var panel = document.getElementById("detail-panel");
+      var header = document.getElementById("detail-header");
+      var betting = document.getElementById("detail-betting");
+      var body = document.getElementById("detail-body");
+      var newsBox = document.getElementById("detail-news");
+      if (!header || !body || !betting || !newsBox) return;
+
+      var ecurie = DATA_JSON.ecuries.find(function (e) { return e.id === selectedEcurieId; }) || DATA_JSON.ecuries[0];
+      if (panel) panel.style.borderColor = ecurie.couleur;
+
+      var evoColor = ecurie.evolution > 0 ? "text-emerald-400" : (ecurie.evolution < 0 ? "text-red-400" : "text-slate-400");
+      var evoLabel = (ecurie.evolution > 0 ? "+" : "") + ecurie.evolution.toFixed(1) + " pt";
+
+      header.innerHTML =
+        '<div class="flex items-start justify-between gap-2">' +
+          '<div class="flex items-center gap-3">' +
+            getAvatarHTML(ecurie, "w-14 h-14") +
+            '<div>' +
+              '<div class="text-[11px] uppercase font-bold tracking-wider" style="color:#CBD5E1;">' + ecurie.parti + '</div>' +
+              '<h3 class="font-display font-bold uppercase text-2xl text-white mt-0.5 flex items-center gap-2 leading-none">' +
+                '<span>' + ecurie.nom + '</span>' +
+                '<span class="text-lg" title="Tendance : ' + ecurie.tendance + '">' + getMoodEmoji(ecurie.tendance) + '</span>' +
+              '</h3>' +
+            '</div>' +
+          '</div>' +
+          '<div class="text-right shrink-0">' +
+            '<div class="font-display font-extrabold text-3xl text-white leading-none">' + ecurie.score_sondage.toFixed(1) + '%</div>' +
+            '<div class="text-[11px] font-mono mt-1 font-bold ' + evoColor + '">' + evoLabel + '</div>' +
+          '</div>' +
+        '</div>';
+
+      var currentBet = userBets[ecurie.id];
+      var hausseClass = currentBet === "hausse"
+        ? "bg-emerald-500 text-slate-950 border-emerald-400 shadow-lg shadow-emerald-500/30"
+        : "bg-emerald-500/15 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/25";
+      var baisseClass = currentBet === "baisse"
+        ? "bg-red-500 text-white border-red-400 shadow-lg shadow-red-500/30"
+        : "bg-red-500/15 text-red-300 border-red-500/40 hover:bg-red-500/25";
+
+      betting.innerHTML =
+        '<div class="p-3 rounded-xl bg-f1bg border border-f1border space-y-2">' +
+          '<div class="flex items-center justify-between text-[11px]">' +
+            '<span class="uppercase tracking-wider font-bold text-amber-400">🎯 Votre pari sur ' + ecurie.nom.split(" ")[0] + '</span>' +
+            (currentBet ? '<span class="text-slate-400 font-mono">Actif</span>' : '<span class="text-slate-500">Aucun pari</span>') +
+          '</div>' +
+          '<div class="grid grid-cols-2 gap-2">' +
+            '<button type="button" onclick="placeBet(\'' + ecurie.id + '\', \'hausse\')" class="py-2.5 px-2 rounded-lg border font-bold text-xs transition cursor-pointer flex items-center justify-center gap-1.5 ' + hausseClass + '">' +
+              '<span>📈</span><span>À la hausse</span>' +
+            '</button>' +
+            '<button type="button" onclick="placeBet(\'' + ecurie.id + '\', \'baisse\')" class="py-2.5 px-2 rounded-lg border font-bold text-xs transition cursor-pointer flex items-center justify-center gap-1.5 ' + baisseClass + '">' +
+              '<span>📉</span><span>À la baisse</span>' +
+            '</button>' +
+          '</div>' +
+        '</div>';
+
+      body.innerHTML =
+        '<div class="p-3 rounded-lg bg-f1bg border border-f1border">' +
+          '<div class="text-[11px] uppercase tracking-wider font-bold text-slate-400 mb-1">🎙️ Radio de Stand — ' + (ecurie.lieutenant || "Équipe") + '</div>' +
+          '<p class="text-slate-200 leading-relaxed">« ' + escapeText(ecurie.radio) + ' »</p>' +
+        '</div>' +
+        (ecurie.signal_faible
+          ? '<div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/40">' +
+              '<div class="text-[11px] uppercase tracking-wider font-bold text-amber-300 mb-0.5">⚡ Signal faible détecté</div>' +
+              '<p class="text-amber-100 text-xs">' + escapeText(ecurie.signal_faible) + '</p>' +
+            '</div>'
+          : '');
+
+      var relatedNews = DATA_JSON.actualites.filter(function (n) { return n.ecurie_id === ecurie.id; });
+      var searchAllUrl = "https://www.google.com/search?q=" + encodeURIComponent(ecurie.nom + " présidentielle 2027") + "&tbm=nws";
+
+      newsBox.innerHTML =
+        '<div class="flex items-center justify-between gap-2">' +
+          '<h4 class="font-display font-bold uppercase text-base tracking-wider text-white">📰 Actualités (' + relatedNews.length + ')</h4>' +
+          '<a href="' + searchAllUrl + '" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-sky-400 hover:text-sky-300 underline">Toute l\'actu ↗</a>' +
+        '</div>' +
+        (relatedNews.length
+          ? '<div class="space-y-2.5 max-h-[340px] overflow-y-auto dark-scroll pr-1">' +
+              relatedNews.map(function (n) {
+                var articleUrl = getArticleUrl(n, ecurie.nom);
+                var resume = n.resume || "Brève de démonstration sans lien direct.";
+                return '<article class="p-3 rounded-lg bg-f1bg border border-f1border hover:border-slate-500 transition flex flex-col gap-1.5">' +
+                  '<div class="flex items-center justify-between text-[10px] text-slate-400">' +
+                    '<span class="font-semibold text-slate-300">' + escapeText(n.source) + '</span>' +
+                    '<span class="font-mono">' + escapeText(n.date) + '</span>' +
+                  '</div>' +
+                  '<h5 class="text-xs font-bold text-white leading-snug">' + escapeText(n.titre) + '</h5>' +
+                  '<p class="text-[11px] text-slate-300 leading-relaxed">' + escapeText(resume) + '</p>' +
+                  '<a href="' + escapeText(articleUrl) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-semibold text-sky-400 hover:text-sky-300 mt-0.5">' +
+                    '<span>' + (/^https?:[/][/](www[.])?google[.]com[/]search/.test(articleUrl) ? "Rechercher dans la presse" : "Lire l’article") + '</span><span>↗</span>' +
+                  '</a>' +
+                '</article>';
+              }).join("") +
+            '</div>'
+          : '<div class="p-3 rounded-lg bg-f1bg border border-f1border text-xs text-slate-400">Aucune brève enregistrée dans data.json pour le moment. <a href="' + searchAllUrl + '" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline">Rechercher sur Google Actualités ↗</a></div>');
+    }
+
+    function renderBetsSummary() {
+      var box = document.getElementById("bets-summary");
+      if (!box) return;
+      var keys = Object.keys(userBets);
+      if (!keys.length) {
+        box.innerHTML = '<div class="p-3 rounded-lg bg-f1bg border border-f1border text-xs text-slate-400">Cliquez sur un candidat sur la piste puis sur <strong>À la hausse</strong> ou <strong>À la baisse</strong> pour enregistrer vos paris.</div>';
+        return;
+      }
+      box.innerHTML = keys.map(function (id) {
+        var ec = DATA_JSON.ecuries.find(function (e) { return e.id === id; });
+        var dir = userBets[id];
+        var isUp = dir === "hausse";
+        return '<div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-f1bg border border-f1border">' +
+          '<div class="flex items-center gap-2 min-w-0">' +
+            (ec ? getAvatarHTML(ec, "w-7 h-7") : '') +
+            '<span class="text-xs font-bold text-white truncate">' + (ec ? ec.nom : id) + '</span>' +
+          '</div>' +
+          '<div class="flex items-center gap-2 shrink-0">' +
+            '<span class="text-[11px] font-bold px-2 py-0.5 rounded ' + (isUp ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-red-500/20 text-red-300 border border-red-500/40') + '">' +
+              (isUp ? '📈 Hausse' : '📉 Baisse') +
+            '</span>' +
+            '<button type="button" onclick="placeBet(\'' + id + '\', \'' + dir + '\')" class="text-slate-500 hover:text-red-400 text-xs font-bold cursor-pointer" title="Retirer">✕</button>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
+
+    function renderFilters() {
+      var container = document.getElementById("source-filters");
+      if (!container) return;
+
+      var filters = [
+        { key: "all", label: "Toutes" },
+        { key: "afp", label: "AFP" },
+        { key: "franceinfo", label: "franceinfo" },
+        { key: "nationale", label: "Presse nat." },
+        { key: "locale", label: "Presse locale" },
+        { key: "reseaux", label: "Réseaux" }
+      ];
+
+      container.innerHTML = filters.map(function (f) {
+        var active = currentSourceFilter === f.key;
+        return '<button type="button" onclick="setSourceFilter(\'' + f.key + '\')" class="px-2.5 py-1 rounded text-xs font-semibold transition cursor-pointer ' +
+          (active ? 'bg-red-600 text-white' : 'bg-f1bg text-slate-400 border border-f1border hover:text-white') + '">' +
+          f.label + '</button>';
+      }).join("");
+
+      var teamSelect = document.getElementById("team-filter");
+      if (teamSelect) {
+        var prev = teamSelect.value || "all";
+        teamSelect.innerHTML = '<option value="all">Toutes les écuries</option>' +
+          DATA_JSON.ecuries.map(function (e) {
+            return '<option value="' + e.id + '">' + e.nom + '</option>';
+          }).join("");
+        teamSelect.value = prev;
+      }
+    }
+
+    function setSourceFilter(key) {
+      currentSourceFilter = key;
+      renderFilters();
+      renderNews();
+    }
+
+    function renderNews() {
+      var feed = document.getElementById("news-feed");
+      var countEl = document.getElementById("news-count");
+      var teamSelect = document.getElementById("team-filter");
+      var teamFilter = teamSelect ? teamSelect.value : "all";
+      if (!feed) return;
+
+      var filtered = DATA_JSON.actualites.filter(function (n) {
+        var matchSource = currentSourceFilter === "all" || n.key === currentSourceFilter;
+        var matchTeam = teamFilter === "all" || n.ecurie_id === teamFilter;
+        return matchSource && matchTeam;
+      });
+
+      if (countEl) countEl.textContent = filtered.length + " article(s)";
+
+      if (!filtered.length) {
+        feed.innerHTML = '<div class="p-6 text-center text-sm text-slate-400">Aucun article pour ce filtre.</div>';
+        return;
+      }
+
+      feed.innerHTML = filtered.map(function (n) {
+        var ecurie = DATA_JSON.ecuries.find(function (e) { return e.id === n.ecurie_id; });
+        var badgeColor = ecurie ? ecurie.couleur : "#475569";
+        var badgeName = ecurie ? ecurie.nom : n.ecurie_id;
+        var articleUrl = getArticleUrl(n, badgeName);
+        var resume = n.resume || "Brève de démonstration sans lien direct.";
+        return '<article class="p-4 hover:bg-slate-800/30 transition flex flex-col gap-2">' +
+          '<div class="flex items-center justify-between gap-2 text-[11px]">' +
+            '<div class="flex items-center gap-2">' +
+              '<button type="button" onclick="selectEcurie(\'' + n.ecurie_id + '\')" class="px-2 py-0.5 rounded font-semibold text-white cursor-pointer hover:opacity-90" style="background-color:' + badgeColor + ';">' + badgeName + '</button>' +
+              '<span class="text-slate-400 font-medium">' + escapeText(n.source) + '</span>' +
+            '</div>' +
+            '<span class="text-slate-500 font-mono">' + escapeText(n.date) + '</span>' +
+          '</div>' +
+          '<h3 class="text-sm font-bold text-white leading-snug">' + escapeText(n.titre) + '</h3>' +
+          '<p class="text-xs text-slate-300 leading-relaxed">' + escapeText(resume) + '</p>' +
+          '<div>' +
+            '<a href="' + escapeText(articleUrl) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 underline">' +
+              '<span>' + (/^https?:[/][/](www[.])?google[.]com[/]search/.test(articleUrl) ? "Rechercher dans la presse" : "Lire l’article") + '</span><span>↗</span>' +
+            '</a>' +
+          '</div>' +
+        '</article>';
+      }).join("");
+    }
+
+    function renderTicker() {
+      var el = document.getElementById("ticker-content");
+      if (!el) return;
+      var items = (DATA_JSON.ticker || []).map(function (t) {
+        return '<span class="mx-6">• ' + escapeText(t) + '</span>';
+      }).join("");
+      el.innerHTML = items + items;
+    }
+
+    function renderHeaderMeta() {
+      var src = document.getElementById("header-source");
+      var badge = document.getElementById("last-update-badge");
+      if (src) src.textContent = DATA_JSON.source_sondages || "";
+      if (badge && DATA_JSON.derniere_maj) {
+        badge.textContent = "MAJ : " + DATA_JSON.derniere_maj.substring(0, 10);
+      }
+    }
+
+    function copyPronoWhatsApp() {
+      var keys = Object.keys(userBets);
+      if (!keys.length) {
+        showToast("Aucun pari enregistré à copier !");
+        return;
+      }
+      var lines = ["🏁 Mes paris — Le Grand Prix de l'Élysée (22 déc. 2026)"];
+      keys.forEach(function (id) {
+        var ec = DATA_JSON.ecuries.find(function (e) { return e.id === id; });
+        var dir = userBets[id] === "hausse" ? "📈 HAUSSE" : "📉 BAISSE";
+        lines.push("• " + (ec ? ec.nom : id) + " : " + dir);
+      });
+      var txt = lines.join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () {
+          showToast("Paris copiés ! Prêt à coller sur WhatsApp.");
+        });
+      } else {
+        showToast("Copie non supportée sur ce navigateur.");
+      }
+    }
+
+    function simulateNextDay() {
+      DATA_JSON.ecuries.forEach(function (e) {
+        var delta = (Math.random() - 0.45) * 1.2;
+        e.evolution = Number(delta.toFixed(1));
+        e.score_sondage = Number(Math.max(0.5, Math.min(34.5, e.score_sondage + delta)).toFixed(1));
+        e.tendance = delta > 0.2 ? "hausse" : (delta < -0.2 ? "baisse" : "stable");
+      });
+      renderTrack();
+      renderDetailPanel();
+      showToast("Simulation J+1 effectuée (données locales temporaires)");
+    }
+
+    function openJsonModal() {
+      var modal = document.getElementById("json-modal");
+      var preview = document.getElementById("json-preview");
+      if (preview) preview.textContent = JSON.stringify(DATA_JSON, null, 2);
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    }
+
+    function closeJsonModal() {
+      var modal = document.getElementById("json-modal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function showToast(msg) {
+      var toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(function () { toast.classList.add("hidden"); }, 2600);
+    }
+
+    function renderAll() {
+      renderHeaderMeta();
+      renderTrack();
+      renderDetailPanel();
+      renderBetsSummary();
+      renderFilters();
+      renderNews();
+      renderTicker();
+    }
+
+    function initApp() {
+      loadBets();
+      renderAll();
+      if (window.location.protocol !== "file:") {
+        fetch("./data.json?t=" + Date.now())
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (remote) {
+            if (remote && remote.ecuries && remote.ecuries.length) {
+              DATA_JSON = remote;
+              renderAll();
+            }
+          })
+          .catch(function () {});
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
