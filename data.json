@@ -1,5 +1,5 @@
 {
-  "derniere_maj": "2026-12-22T15:30:13+01:00",
+  "derniere_maj": "2026-12-23T15:13:37+01:00",
   "source_sondages": "Moyenne agrégée (Elabe / Ipsos / Ifop — déc. 2026, marge d'erreur ±2 à 3 pts)",
   "ecuries": [
     {
@@ -119,11 +119,38 @@
     {
       "key": "nationale",
       "source": "Politique : Toute l’actualité sur Le Monde.fr.",
-      "titre": "Présidentielle 2027 : « Le tour de passe-passe de Marine Le Pen sur l’usage du référendum n’admet aucun échec : ni le non du peuple ni celui du juge »",
+      "titre": "Edouard Philippe, rattrapé par un conflit social au Havre, tente de reprendre la main",
+      "date": "2026-12-23",
+      "ecurie_id": "philippe",
+      "url": "https://www.lemonde.fr/politique/article/2026/12/23/edouard-philippe-rattrappe-par-un-conflit-social-au-havre-tente-de-reprendre-la-main_6824851_823448.html",
+      "resume": "Le candidat Horizons à l’élection présidentielle avait confié à ses équipes la gestion de la grève des fonctionnaires territoriaux, qui réclament une augmentation des salaires depuis plus d’un mois et ont cessé la collecte des ordures pendant dix jours. Il a finalement rencontré les syndicats vendredi et mis une proposition sur la table."
+    },
+    {
+      "key": "nationale",
+      "source": "Politique : Toute l’actualité sur Le Monde.fr.",
+      "titre": "Présidentielle 2027 : à Marseille, Raphaël Glucksmann acte le ralliement d’Amine Kessaci pour lutter contre le narcotrafic",
+      "date": "2026-12-22",
+      "ecurie_id": "glucksmann",
+      "url": "https://www.lemonde.fr/politique/article/2026/12/22/a-marseille-raphael-glucksmann-acte-le-ralliement-d-amine-kessaci-pour-lutter-contre-le-narcotrafic_6824570_823448.html",
+      "resume": "Le militant de 23 ans, adjoint au maire de Marseille, a quitté Les Ecologistes pour rejoindre la campagne du candidat social-démocrate. Il devrait superviser un plan de lutte contre le narcotrafic, attendu en janvier 2027."
+    },
+    {
+      "key": "nationale",
+      "source": "Politique : Toute l’actualité sur Le Monde.fr.",
+      "titre": "Présidentielle 2027 : Bruno Le Maire flatte David Lisnard, mais se garde de le soutenir",
+      "date": "2026-12-22",
+      "ecurie_id": "lisnard",
+      "url": "https://www.lemonde.fr/politique/article/2026/12/22/presidentielle-2027-bruno-le-maire-flatte-david-lisnard-mais-se-garde-de-le-soutenir_6824567_823448.html",
+      "resume": "L’ancien ministre de l’économie, qui a renoncé à se présenter, estime que seul un projet « radical » peut l’emporter en 2027 et se félicite de la montée en puissance du maire de Cannes. Néanmoins, il formule un certain nombre de critiques quant à ses propositions."
+    },
+    {
+      "key": "nationale",
+      "source": "Politique : Toute l’actualité sur Le Monde.fr.",
+      "titre": "Marine Le Pen réfléchit au retrait de son pourvoi en cassation, synonyme de condamnation définitive, pour éviter l’inéligibilité",
       "date": "2026-12-22",
       "ecurie_id": "lepen",
-      "url": "https://www.lemonde.fr/idees/article/2026/12/22/presidentielle-2027-le-tour-de-passe-passe-de-marine-le-pen-sur-l-usage-du-referendum-n-admet-aucun-echec-ni-le-non-du-peuple-ni-celui-du-juge_6824507_3232.html",
-      "resume": "La candidate du RN se réclame du général de Gaulle, mais elle omet la moitié de son héritage en oubliant que quand celui-ci sollicitait le peuple, il engageait sa responsabilité, estime le juriste Pierre Brunet, dans une tribune au « Monde »."
+      "url": "https://www.lemonde.fr/politique/article/2026/12/22/marine-le-pen-confrontee-au-risque-d-ineligibilite-reflechit-au-retrait-de-son-pourvoi-synonyme-de-condamnation-definitive_6824560_823448.html",
+      "resume": "La candidate du RN à l’élection présidentielle attend un signe de la Cour de cassation, qui la rassurerait sur les conséquences d’une cassation de l’arrêt de la cour d’appel qui l’a condamnée dans l’affaire des assistants parlementaires européens du Front national. Elle construit déjà le récit du retrait de son pourvoi, au risque d’un passage devant le juge de l’application des peines avant le premier tour."
     },
     {
       "key": "nationale",
@@ -131,8 +158,8 @@
       "titre": "Présidentielle 2027 : Amine Kessaci annonce son soutien à Raphaël Glucksmann et quitte Les Ecologistes",
       "date": "2026-12-22",
       "ecurie_id": "melenchon",
-      "url": "https://www.lemonde.fr/politique/article/2026/12/22/amine-kessaci-quitte-les-ecologistes-a-marseille-refusant-l-alliance-avec-la-france-insoumise-et-jean-luc-melenchon_6824485_823448.html",
-      "resume": "A Marseille, le médiatique militant contre le narcotrafic a justifié mardi sa décision en raison de l’alliance avec La France insoumise, ajoutant qu’il ne pourra « jamais » militer pour son candidat, Jean-Luc Mélenchon."
+      "url": "https://www.lemonde.fr/politique/article/2026/12/22/presidentielle-2027-amine-kessaci-annonce-son-soutien-a-raphael-glucksmann-et-quitte-les-ecologistes_6824485_823449.html",
+      "resume": "A Marseille mardi, le médiatique militant contre le narcotrafic a justifié sa décision en raison de l’alliance de son parti avec La France insoumise, ajoutant qu’il ne pourrait « jamais » militer pour son candidat, Jean-Luc Mélenchon."
     },
     {
       "key": "nationale",
@@ -140,98 +167,107 @@
       "titre": "Présidentielle 2027 : Amine Kessaci annonce son soutien à Raphaël Glucksmann et quitte Les Ecologistes",
       "date": "2026-12-22",
       "ecurie_id": "glucksmann",
-      "url": "https://www.lemonde.fr/politique/article/2026/12/22/amine-kessaci-quitte-les-ecologistes-a-marseille-refusant-l-alliance-avec-la-france-insoumise-et-jean-luc-melenchon_6824485_823448.html",
-      "resume": "A Marseille, le médiatique militant contre le narcotrafic a justifié mardi sa décision en raison de l’alliance avec La France insoumise, ajoutant qu’il ne pourra « jamais » militer pour son candidat, Jean-Luc Mélenchon."
-    },
-    {
-      "key": "nationale",
-      "source": "Politique : Toute l’actualité sur Le Monde.fr.",
-      "titre": "Garry Kasparov : « Marine Le Pen et Jean-Luc Mélenchon sont les deux finalistes favoris de Poutine pour la présidentielle, j’en suis convaincu »",
-      "date": "2026-12-22",
-      "ecurie_id": "lepen",
-      "url": "https://www.lemonde.fr/idees/article/2026/12/22/garry-kasparov-marine-le-pen-et-jean-luc-melenchon-sont-les-deux-finalistes-favoris-de-poutine-pour-la-presidentielle-j-en-suis-convaincu_6824406_3232.html",
-      "resume": "L’analyse des votes et des déclarations du Rassemblement national et de La France insoumise à l’Assemblée nationale et au Parlement européen depuis l’invasion de l’Ukraine ne peut que ravir le chef du Kremlin, observe l’ancien champion du monde d’échecs et opposant russe en exil, dans une tribune au « Monde »."
-    },
-    {
-      "key": "nationale",
-      "source": "Politique : Toute l’actualité sur Le Monde.fr.",
-      "titre": "Garry Kasparov : « Marine Le Pen et Jean-Luc Mélenchon sont les deux finalistes favoris de Poutine pour la présidentielle, j’en suis convaincu »",
-      "date": "2026-12-22",
-      "ecurie_id": "melenchon",
-      "url": "https://www.lemonde.fr/idees/article/2026/12/22/garry-kasparov-marine-le-pen-et-jean-luc-melenchon-sont-les-deux-finalistes-favoris-de-poutine-pour-la-presidentielle-j-en-suis-convaincu_6824406_3232.html",
-      "resume": "L’analyse des votes et des déclarations du Rassemblement national et de La France insoumise à l’Assemblée nationale et au Parlement européen depuis l’invasion de l’Ukraine ne peut que ravir le chef du Kremlin, observe l’ancien champion du monde d’échecs et opposant russe en exil, dans une tribune au « Monde »."
-    },
-    {
-      "key": "nationale",
-      "source": "Politique : Toute l’actualité sur Le Monde.fr.",
-      "titre": "LFI et la police : une guerre des mots et un programme de réforme « de la cave au grenier » pour l’élection présidentielle de 2027",
-      "date": "2026-12-22",
-      "ecurie_id": "melenchon",
-      "url": "https://www.lemonde.fr/societe/article/2026/12/22/lfi-et-la-police-une-guerre-des-mots-et-un-programme-de-reforme-de-la-cave-au-grenier-pour-l-election-presidentielle-de-2027_6824404_3224.html",
-      "resume": "Jean-Luc Mélenchon a haussé le ton lors de la mobilisation des lycéens, dénonçant par exemple la « sauvagerie policière », au risque de créer une rupture avec les troupes, syndicats en tête. Les « insoumis » veulent en finir avec le cycle de politique sécuritaire amorcé par Nicolas Sarkozy."
-    },
-    {
-      "key": "nationale",
-      "source": "Politique : Toute l’actualité sur Le Monde.fr.",
-      "titre": "Présidentielle 2027 : Amine Kessaci se rapproche de Raphaël Glucksmann",
-      "date": "2026-12-21",
-      "ecurie_id": "glucksmann",
-      "url": "https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/21/presidentielle-2027-amine-kessaci-se-rapproche-de-raphael-glucksmann_6824095_6205049.html",
-      "resume": "L’élu écologiste marseillais, connu pour son combat contre les ravages du trafic de drogue, était très critique envers l’accord conclu entre La France insoumise et Les Ecologistes."
+      "url": "https://www.lemonde.fr/politique/article/2026/12/22/presidentielle-2027-amine-kessaci-annonce-son-soutien-a-raphael-glucksmann-et-quitte-les-ecologistes_6824485_823449.html",
+      "resume": "A Marseille mardi, le médiatique militant contre le narcotrafic a justifié sa décision en raison de l’alliance de son parti avec La France insoumise, ajoutant qu’il ne pourrait « jamais » militer pour son candidat, Jean-Luc Mélenchon."
     },
     {
       "key": "locale",
       "source": "Ouest France.fr - L'actualité en direct, en continu et en images",
-      "titre": "Présidentielle 2027. « Ce n’est pas possible » : Amine Kessaci quitte les Écologistes après l’accord avec LFI et soutient Raphaël Glucksmann",
-      "date": "2026-12-22",
-      "ecurie_id": "glucksmann",
-      "url": "https://www.ouest-france.fr/elections/presidentielle/presidentielle-2027-ce-nest-pas-possible-amine-kessaci-quitte-les-ecologistes-apres-laccord-du-parti-avec-la-france-insoumise-8655054a-fd5c-11f1-ac39-07ca3283b1bc?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
-      "resume": "Le militant anti-narcotrafic marseillais Amine Kessaci, qui avait annoncé abandonner ses fonctions de porte-parole du parti Les Écologistes, lundi, en raison de l’accord conclu entre Marine Tondelier et La France insoumise pour la présidentielle, quitte le parti. Après une rencontre avec le candidat social-démocrate Raphaël Glucksmann, ce mardi, à Marseille, il a annoncé désormais qu’il le soutenait."
+      "titre": "À Mayotte, le recensement de la population une nouvelle fois attaqué par Marine Le Pen et des élus locaux",
+      "date": "2026-12-23",
+      "ecurie_id": "lepen",
+      "url": "https://www.ouest-france.fr/elections/presidentielle/a-mayotte-le-recensement-de-la-population-une-nouvelle-fois-attaque-par-marine-le-pen-et-des-elus-locaux-6d539dc6-fa1f-11f1-bbd0-6bb8f0abefa4?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
+      "resume": "À Mayotte, l’Insee s’est attiré de nouvelles critiques en livrant ses données détaillées sur l’évolution de la population de l’archipel fixée à 323 200 habitants au 1er janvier, dont 48 % d’étrangers. Plusieurs élus, tout comme Marine Le Pen, en campagne sur place, estiment plutôt que Mayotte compte plus de 500 000 habitants."
     },
     {
       "key": "franceinfo",
       "source": "franceinfo- Politique",
-      "titre": "DIRECT. Présidentielle 2027 : le militant marseillais anti-narcotrafic Amine Kessaci apporte son soutien à Raphaël Glucksmann",
-      "date": "2026-12-22",
-      "ecurie_id": "glucksmann",
-      "url": "https://www.franceinfo.fr/elections/direct-presidentielle-2027-amine-kessaci-quitte-le-parti-des-ecologistes-apres-l-accord-avec-la-france-insoumise_8339774.html#xtor=RSS-3-%5Bpolitique%5D",
-      "resume": "Le jeune militant anti-narcotrafic avait annoncé un peu plus tôt mardi quitter Les Ecologistes en raison de l'alliance nouée avec La France insoumise."
-    },
-    {
-      "key": "franceinfo",
-      "source": "franceinfo- Politique",
-      "titre": "Narcotrafic, prix des carburants, dates de la présidentielle, David Lisnard... Le \"8h30 franceinfo\" de Mathieu Lefèvre",
-      "date": "2026-12-22",
+      "titre": "ÉDITO. David Lisnard : le casting de ses soutiens",
+      "date": "2026-12-23",
       "ecurie_id": "lisnard",
-      "url": "https://www.franceinfo.fr/replay-radio/8h30-fauvelle-dely/narcotrafic-prix-des-carburants-dates-de-la-presidentielle-david-lisnard-le-8h30-franceinfo-de-mathieu-lefevre_8314638.html#xtor=RSS-3-%5Bpolitique%5D",
-      "resume": "Mathieu Lefèvre, porte-parole du gouvernement et ministre délégué chargé de la Transition écologique, est l'invité du \"8h30 franceinfo\", le 22 décembre 2026."
+      "url": "https://www.franceinfo.fr/politique/david-lisnard/edito-david-lisnard-le-casting-de-ses-soutiens_8341337.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "Entre piliers du macronisme, Sarah Knafo ou encore Patrick Sébastien... Le maire de Cannes et candidat à la présidentielle David Lisnard attire des profils pour le moins hétéroclites."
     },
     {
       "key": "franceinfo",
       "source": "franceinfo- Politique",
-      "titre": "Bruno Le Maire renonce à se présenter à la présidentielle et salue certaines positions de David Lisnard",
-      "date": "2026-12-22",
+      "titre": "Budget, calendrier présidentiel, David Lisnard... Le \"8h30 franceinfo\" d''Agnès Pannier-Runacher",
+      "date": "2026-12-23",
       "ecurie_id": "lisnard",
-      "url": "https://www.franceinfo.fr/elections/bruno-le-maire-renonce-a-la-presidentielle-et-defend-les-positions-de-david-lisnard_8339750.html#xtor=RSS-3-%5Bpolitique%5D",
-      "resume": "L'ancien ministre de l'Economie n'a pas pour autant apporté son soutien au candidat de Nouvelle Energie et lui adresse quelques critiques, estimant notamment qu'il ne peut y avoir \"aucune ambiguïté par rapport à l'extrême droite\"."
+      "url": "https://www.franceinfo.fr/replay-radio/8h30-fauvelle-dely/budget-calendrier-presidentiel-david-lisnard-le-8h30-franceinfo-d-agnes-pannier-runacher_8314635.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "Agnès Pannier-Runacher, députée EPR du Pas-de-Calais, est l'invitée du \"8h30 franceinfo\", le 23 décembre 2026."
     },
     {
       "key": "franceinfo",
       "source": "franceinfo- Politique",
-      "titre": "Projet d'attentat terroriste visant notamment LFI : \"Il faut prendre ça au sérieux\", estime Éric Michoux, député UDR",
-      "date": "2026-12-21",
-      "ecurie_id": "philippe",
-      "url": "https://www.franceinfo.fr/politique/projet-d-attentat-terroriste-visant-notamment-lfi-il-faut-prendre-ca-au-serieux-estime-eric-michoux-depute-udr_8339090.html#xtor=RSS-3-%5Bpolitique%5D",
-      "resume": "Invités du \"Duel politique\" sur franceinfo ce lundi 21 décembre, le député UDR, Éric Michoux, et Grégory Allione, député européen et porte-parole d'Édouard Philippe, sont revenus sur la tentative déjouée d'attaque terroriste qui visait notamment le siège de La France Insoumise. \"C'est inacceptable\", a assuré l'élu proche d'Éric Ciotti."
+      "titre": "EDITO. David Lisnard n'en finit pas d'engranger les soutiens pour la présidentielle",
+      "date": "2026-12-23",
+      "ecurie_id": "lisnard",
+      "url": "https://www.franceinfo.fr/replay-radio/l-edito-politique/edito-david-lisnard-n-en-finit-pas-d-engranger-les-soutiens-pour-la-presidentielle_8314695.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "Entre piliers du macronisme, Sarah Knafo, Patrick Sébastien ou un magnat du porno... Le maire de Cannes attire des profils pour le moins hétéroclites."
     },
     {
       "key": "franceinfo",
       "source": "franceinfo- Politique",
-      "titre": "\"Je préfère renoncer à une fonction qu'à mes convictions\" : Amine Kessaci quitte ses fonctions de porte-parole des Ecologistes après l'accord avec La France insoumise",
+      "titre": "\"La dynamique est de notre côté\" : la campagne de Raphaël Glucksmann peut-elle décoller après les ralliements d'Amine Kessaci et Bernard Cazeneuve ?",
+      "date": "2026-12-23",
+      "ecurie_id": "melenchon",
+      "url": "https://www.franceinfo.fr/elections/la-dynamique-est-de-notre-cote-la-campagne-de-raphael-glucksmann-peut-elle-decoller-apres-les-ralliements-d-amine-kessaci-et-bernard-cazeneuve_8340086.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "Malgré le soutien des Ecologistes à Jean-Luc Mélenchon, le candidat de Place publique a enregistré plusieurs soutiens de poids en décembre. Dès la rentrée, l'essayiste veut réduire l'écart face aux favoris des sondages, ce qu'il n'avait pas réussi à faire après la primaire."
+    },
+    {
+      "key": "franceinfo",
+      "source": "franceinfo- Politique",
+      "titre": "\"La dynamique est de notre côté\" : la campagne de Raphaël Glucksmann peut-elle décoller après les ralliements d'Amine Kessaci et Bernard Cazeneuve ?",
+      "date": "2026-12-23",
+      "ecurie_id": "glucksmann",
+      "url": "https://www.franceinfo.fr/elections/la-dynamique-est-de-notre-cote-la-campagne-de-raphael-glucksmann-peut-elle-decoller-apres-les-ralliements-d-amine-kessaci-et-bernard-cazeneuve_8340086.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "Malgré le soutien des Ecologistes à Jean-Luc Mélenchon, le candidat de Place publique a enregistré plusieurs soutiens de poids en décembre. Dès la rentrée, l'essayiste veut réduire l'écart face aux favoris des sondages, ce qu'il n'avait pas réussi à faire après la primaire."
+    },
+    {
+      "key": "franceinfo",
+      "source": "franceinfo- Politique",
+      "titre": "Le directeur général de Reporters sans frontières estime que Jean-Luc Mélenchon a \"déclaré la guerre aux médias\"",
       "date": "2026-12-22",
       "ecurie_id": "melenchon",
-      "url": "https://www.franceinfo.fr/elections/presidentielle/je-prefere-renoncer-a-une-fonction-qu-a-mes-convictions-amine-kessaci-quitte-ses-fonctions-de-porte-parole-des-ecologistes-apres-l-accord-avec-la-france-insoumise_8338907.html#xtor=RSS-3-%5Bpolitique%5D",
-      "resume": "\"Notre parti a fait le choix de rejoindre une coalition politique avec Jean-Luc Mélenchon et LFI. Je respecte cette décision collective, mais je ne peux ni la partager ni l'incarner\", explique le militant anti-narcotrafic."
+      "url": "https://www.franceinfo.fr/politique/melenchon/le-directeur-general-de-reporters-sans-frontieres-estime-que-jean-luc-melenchon-a-declare-la-guerre-aux-medias_8340686.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "Le dirigeant de l'ONG de défense de la liberté de la presse s'alarme mardi des nombreux messages et déclarations hostiles aux journalistes du candidat à la présidentielle de La France insoumise."
+    },
+    {
+      "key": "franceinfo",
+      "source": "franceinfo- Politique",
+      "titre": "Ralliement d'Amine Kessaci à Raphaël Glucksmann : \"Avec quelqu'un comme Kessaci, qui a subi ce qu'il a subi, on ne ment pas\", assure François Kalfon, eurodéputé PS",
+      "date": "2026-12-22",
+      "ecurie_id": "melenchon",
+      "url": "https://www.franceinfo.fr/politique/raphael-glucksmann/ralliement-d-amine-kessaci-a-raphael-glucksmann-avec-quelqu-un-comme-kessaci-qui-a-subi-ce-qu-il-a-subi-on-ne-ment-pas-assure-francois-kalfon-eurodepute-ps_8340623.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "Invité du \"Duel\" politique d'\"Avant le 20h\" face à Olivier Becht, député apparenté EPR et candidat \"Sans étiquette\" à la présidentielle, François Kalfon est revenu sur le soutien du militant anti-narcotrafic Amine Kessaci au candidat Raphaël Glucksmann, en réaction à l'alliance entre Marine Tondelier et Jean-Luc Mélenchon."
+    },
+    {
+      "key": "franceinfo",
+      "source": "franceinfo- Politique",
+      "titre": "Ralliement d'Amine Kessaci à Raphaël Glucksmann : \"Avec quelqu'un comme Kessaci, qui a subi ce qu'il a subi, on ne ment pas\", assure François Kalfon, eurodéputé PS",
+      "date": "2026-12-22",
+      "ecurie_id": "glucksmann",
+      "url": "https://www.franceinfo.fr/politique/raphael-glucksmann/ralliement-d-amine-kessaci-a-raphael-glucksmann-avec-quelqu-un-comme-kessaci-qui-a-subi-ce-qu-il-a-subi-on-ne-ment-pas-assure-francois-kalfon-eurodepute-ps_8340623.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "Invité du \"Duel\" politique d'\"Avant le 20h\" face à Olivier Becht, député apparenté EPR et candidat \"Sans étiquette\" à la présidentielle, François Kalfon est revenu sur le soutien du militant anti-narcotrafic Amine Kessaci au candidat Raphaël Glucksmann, en réaction à l'alliance entre Marine Tondelier et Jean-Luc Mélenchon."
+    },
+    {
+      "key": "franceinfo",
+      "source": "franceinfo- Politique",
+      "titre": "Amine Kessaci annonce son soutien à Raphaël Glucksmann",
+      "date": "2026-12-22",
+      "ecurie_id": "glucksmann",
+      "url": "https://www.franceinfo.fr/politique/raphael-glucksmann/amine-kessaci-annonce-son-soutien-a-raphael-glucksmann_8340566.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "Le militant anti-narcotrafic marseillais a annoncé mardi 22 décembre son soutien à Raphaël Glucksmann, candidat à la présidentielle pour le PS et Place publique."
+    },
+    {
+      "key": "franceinfo",
+      "source": "franceinfo- Politique",
+      "titre": "VIDEO. Le militant marseillais anti-narcotrafic Amine Kessaci apporte son soutien à Raphaël Glucksmann et quitte Les Ecologistes",
+      "date": "2026-12-22",
+      "ecurie_id": "glucksmann",
+      "url": "https://www.franceinfo.fr/elections/video-le-militant-marseillais-anti-narcotrafic-amine-kessaci-apporte-son-soutien-a-raphael-glucksmann-et-quitte-les-ecologistes_8340191.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "Le jeune militant anti-narcotrafic avait annoncé un peu plus tôt mardi quitter Les Ecologistes en raison de l'alliance que le parti a nouée avec La France insoumise."
     }
   ],
   "ticker": [
