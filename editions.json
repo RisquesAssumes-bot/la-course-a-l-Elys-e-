@@ -1,5 +1,58 @@
 [
   {
+    "date": "2026-12-23",
+    "titre": "Présidentielle 2027 : les deux tours avancés aux 11 et 25 avril",
+    "points": [
+      {
+        "titre": "Le vote aura lieu une semaine plus tôt",
+        "texte": "Après une nouvelle consultation des partis, l’Élysée a annoncé mercredi que le premier tour aurait lieu le dimanche 11 avril et le second le dimanche 25 avril. Les dates initiales étaient le 18 avril et le 2 mai. Le second tour ne tombera donc plus le lendemain des manifestations du 1er Mai.",
+        "sources": [
+          [
+            "Élysée · 23 décembre",
+            "https://www.elysee.fr/emmanuel-macron/2026/12/23/communique-de-presse-1"
+          ],
+          [
+            "Élysée · calendrier initial",
+            "https://www.elysee.fr/emmanuel-macron/2026/07/01/compte-rendu-du-conseil-des-ministres-du-mercredi-1er-juillet-2026"
+          ],
+          [
+            "Ouest-France",
+            "https://www.ouest-france.fr/elections/presidentielle/presidentielle-2027-lelysee-a-avance-les-dates-du-scrutin-aux-11-et-25-avril-jean-luc-melenchon-denonce-une-situation-insupportable-8393151d-a7db-45e3-9e4b-7c72cbc202e8"
+          ]
+        ]
+      },
+      {
+        "titre": "Les vacances scolaires coïncident avec les deux tours en zone A",
+        "texte": "À Lyon et à Clermont-Ferrand, par exemple, les élèves seront en vacances de printemps les deux dimanches. En zone C, qui comprend Paris et Toulouse, seul le premier tour tombe pendant les congés. En zone B, notamment à Marseille et à Lille, ce sera le second.",
+        "sources": [
+          [
+            "Éducation nationale · calendrier scolaire",
+            "https://www.education.gouv.fr/calendrier-scolaire-toutes-les-dates-des-cours-et-des-vacances-100148?annee=58&zone=0"
+          ],
+          [
+            "Le Parisien",
+            "https://www.leparisien.fr/elections/presidentielle/direct-presidentielle-2027-les-dates-de-lelection-presidentielle-avancees-dune-semaine-annonce-lelysee-23-12-2026-Q33SCV2WBFFNTHBIRM4WQM3AP4.php"
+          ]
+        ]
+      },
+      {
+        "titre": "Les équipes de campagne doivent revoir leurs réservations",
+        "texte": "Bruno Retailleau et les équipes d’Édouard Philippe et de Raphaël Glucksmann ont salué le changement. Marine Tondelier alerte sur les réservations de salles déjà faites. La France insoumise demande de relever le montant maximal que les candidats peuvent dépenser pour couvrir les frais supplémentaires. Cette hausse reste une demande.",
+        "sources": [
+          [
+            "Ouest-France",
+            "https://www.ouest-france.fr/elections/presidentielle/presidentielle-2027-lelysee-a-avance-les-dates-du-scrutin-aux-11-et-25-avril-jean-luc-melenchon-denonce-une-situation-insupportable-8393151d-a7db-45e3-9e4b-7c72cbc202e8"
+          ],
+          [
+            "Le Parisien",
+            "https://www.leparisien.fr/elections/presidentielle/direct-presidentielle-2027-les-dates-de-lelection-presidentielle-avancees-dune-semaine-annonce-lelysee-23-12-2026-Q33SCV2WBFFNTHBIRM4WQM3AP4.php"
+          ]
+        ]
+      }
+    ],
+    "suite": "Prochaine étape fin janvier 2027. L’Élysée prévoit alors la publication du décret qui convoquera les électeurs. Les élus pourront officiellement parrainer les candidats à partir du lendemain de cette publication."
+  },
+  {
     "date": "2026-12-22",
     "titre": "À Marseille, Amine Kessaci rejoint Raphaël Glucksmann. Bruno Le Maire confirme qu’il ne sera pas candidat",
     "points": [
