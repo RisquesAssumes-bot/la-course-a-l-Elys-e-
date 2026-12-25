@@ -1,5 +1,64 @@
 [
   {
+    "date": "2026-12-24",
+    "titre": "Les candidats évaluent le coût du nouveau calendrier, Delphine Batho poursuit sa campagne",
+    "points": [
+      {
+        "titre": "Le calendrier électoral pose la question des dépenses",
+        "texte": "Sur France 2 jeudi, Andréa Kotarac, porte-parole de Marine Le Pen, demande que l’État couvre les frais liés aux changements de dates des meetings. De son côté, La France insoumise estime auprès de France Télévisions que la modification du calendrier pourrait lui coûter entre 1,4 et 2 millions d’euros. Ce montant est une estimation du parti, pas un coût confirmé.",
+        "sources": [
+          [
+            "La Dépêche",
+            "https://www.ladepeche.fr/2026/12/24/direct-presidentielle-2027-le-changement-de-date-du-scrutin-satisfait-les-candidats-sauf-lfi-et-les-ecologistes-13717438.php"
+          ],
+          [
+            "Le Parisien",
+            "https://www.leparisien.fr/elections/presidentielle/direct-presidentielle-2027-les-dates-du-scrutin-avancees-jean-luc-melenchon-fustige-une-situation-insupportable-24-12-2026-US73XZLUMNGTZL65KZVNF37YU4.php"
+          ]
+        ]
+      },
+      {
+        "titre": "Delphine Batho défend une candidature écologiste indépendante",
+        "texte": "Sur Sud Radio, la candidate de Génération Écologie dit progresser dans sa recherche de soutiens d’élus, sans préciser combien elle en a obtenus. Elle souhaite notamment réorienter les dépenses publiques vers des objectifs de santé et d’environnement plutôt que de les fonder sur la croissance économique.",
+        "sources": [
+          [
+            "Sud Radio · entretien du 24 décembre",
+            "https://www.sudradio.fr/sud-radio/delphine-batho-lecologie-politique-est-en-train-dorganiser-sa-disparition"
+          ],
+          [
+            "La Dépêche",
+            "https://www.ladepeche.fr/2026/12/24/direct-presidentielle-2027-le-changement-de-date-du-scrutin-satisfait-les-candidats-sauf-lfi-et-les-ecologistes-13717438.php"
+          ]
+        ]
+      },
+      {
+        "titre": "Glucksmann dénonce des attaques en ligne contre Amine Kessaci",
+        "texte": "Deux jours après le ralliement du militant marseillais à sa campagne, Raphaël Glucksmann a réagi jeudi à des messages menaçants visant Amine Kessaci sur le réseau X. Il demande que leurs auteurs soient sanctionnés. Cette réaction remet la protection des personnes engagées dans la campagne au cœur du débat.",
+        "sources": [
+          [
+            "Le Parisien",
+            "https://www.leparisien.fr/elections/presidentielle/direct-presidentielle-2027-les-dates-du-scrutin-avancees-jean-luc-melenchon-fustige-une-situation-insupportable-24-12-2026-US73XZLUMNGTZL65KZVNF37YU4.php"
+          ]
+        ]
+      },
+      {
+        "titre": "Teddy Riner prépare son premier meeting",
+        "texte": "Le judoka et candidat à la présidentielle a annoncé une réunion publique le 26 décembre en Guadeloupe. Elle doit se tenir au Gosier à 19 heures, heure locale, selon le programme publié le 23 décembre.",
+        "sources": [
+          [
+            "Le Parisien · 24 décembre",
+            "https://www.leparisien.fr/elections/presidentielle/presidentielle-2027-teddy-riner-tiendra-son-premier-meeting-de-campagne-en-guadeloupe-samedi-24-12-2026-CYDBZUW7BBBMFGDUNK4NOKFOWA.php"
+          ],
+          [
+            "La Dépêche",
+            "https://www.ladepeche.fr/2026/12/24/direct-presidentielle-2027-le-changement-de-date-du-scrutin-satisfait-les-candidats-sauf-lfi-et-les-ecologistes-13717438.php"
+          ]
+        ]
+      }
+    ],
+    "suite": "À suivre samedi 26 décembre, le premier meeting de Teddy Riner en Guadeloupe et les propositions qu’il y présentera."
+  },
+  {
     "date": "2026-12-23",
     "titre": "Présidentielle 2027 : les deux tours avancés aux 11 et 25 avril",
     "points": [
