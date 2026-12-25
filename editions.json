@@ -1,5 +1,58 @@
 [
   {
+    "date": "2026-12-25",
+    "titre": "Noël en campagne : Mélenchon mobilise ses soutiens, Bercy veut éclairer le débat budgétaire",
+    "points": [
+      {
+        "titre": "Mélenchon annonce 550 000 soutiens citoyens",
+        "texte": "Jean-Luc Mélenchon affirme vendredi avoir recueilli 550 000 soutiens à sa candidature sur son site de campagne. Ce chiffre est annoncé par le candidat. Ces soutiens citoyens ne remplacent pas les 500 signatures d’élus nécessaires pour figurer sur les bulletins de vote.",
+        "sources": [
+          [
+            "La Dépêche · 25 décembre",
+            "https://www.ladepeche.fr/2026/12/25/direct-presidentielle-2027-lfi-evalue-le-surcout-pour-sa-campagne-du-changement-de-dates-entre-14-et-2-millions-deuros-13719647.php"
+          ],
+          [
+            "Ministère de l’Intérieur · conditions de candidature",
+            "https://www.elections.interieur.gouv.fr/comprendre-elections/foire-aux-questions/faq-election-presidentielle"
+          ],
+          [
+            "Site de campagne de Jean-Luc Mélenchon",
+            "https://melenchon2027.fr/"
+          ]
+        ]
+      },
+      {
+        "titre": "François Hollande entretient le suspense",
+        "texte": "La vidéo de vœux réalisée avec l’intelligence artificielle et mise en ligne le 24 décembre a été relayée par l’ancien président. Elle le met en scène rencontrant son double de 2017 pour évoquer la situation politique. Les médias du 25 décembre y voient un possible signal pour 2027, mais François Hollande n’y annonce pas sa candidature.",
+        "sources": [
+          [
+            "Le Parisien",
+            "https://www.leparisien.fr/elections/presidentielle/retour-vers-un-meilleur-futur-bolide-argente-et-faille-spatiotemporelle-la-drole-de-video-de-voeux-conquerante-de-francois-hollande-25-12-2026-YAT7Q4RZ5JG7VAVQHTR2KNZYSE.php"
+          ],
+          [
+            "La Dépêche · 25 décembre",
+            "https://www.ladepeche.fr/2026/12/25/direct-presidentielle-2027-lfi-evalue-le-surcout-pour-sa-campagne-du-changement-de-dates-entre-14-et-2-millions-deuros-13719647.php"
+          ]
+        ]
+      },
+      {
+        "titre": "Quatre économistes chargés de proposer des mesures sur le déficit",
+        "texte": "Le Figaro et Le Monde révèlent vendredi que les ministres Roland Lescure et David Amiel ont confié à quatre économistes un rapport sur les moyens de rééquilibrer les finances publiques. Les experts étudieront notamment des réformes menées dans d’autres pays. Leurs propositions, attendues pour le 15 février, pourront alimenter les programmes des candidats.",
+        "sources": [
+          [
+            "Le Figaro",
+            "https://www.lefigaro.fr/economie/dette-deficit-bercy-missionne-quatre-economistes-pour-sortir-la-france-du-piege-budgetaire-20261225"
+          ],
+          [
+            "Le Monde",
+            "https://www.lemonde.fr/politique/article/2026/12/25/jean-luc-tavernier-xavier-jaravel-natacha-valla-xavier-ragot-bercy-missionne-quatre-economistes-pour-faire-des-propositions-concretes-afin-de-reduire-le-deficit_6825301_823448.html"
+          ]
+        ]
+      }
+    ],
+    "suite": "Samedi 26 décembre, Teddy Riner doit tenir son premier meeting de campagne au Gosier, en Guadeloupe, à 19 heures, heure locale, selon le programme rappelé vendredi par La Dépêche."
+  },
+  {
     "date": "2026-12-24",
     "titre": "Les candidats évaluent le coût du nouveau calendrier, Delphine Batho poursuit sa campagne",
     "points": [
