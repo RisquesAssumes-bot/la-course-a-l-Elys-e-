@@ -1,5 +1,5 @@
 {
-  "derniere_maj": "2026-12-24T15:15:58+01:00",
+  "derniere_maj": "2026-12-25T15:12:35+01:00",
   "source_sondages": "Moyenne agrégée (Elabe / Ipsos / Ifop — déc. 2026, marge d'erreur ±2 à 3 pts)",
   "ecuries": [
     {
@@ -117,76 +117,22 @@
   ],
   "actualites": [
     {
-      "key": "nationale",
-      "source": "Politique : Toute l’actualité sur Le Monde.fr.",
-      "titre": "Sécurité sociale : « Les grands perdants de la tronçonneuse Lisnard seraient les assurés et les grands gagnants, les compagnies d’assurances »",
-      "date": "2026-12-24",
+      "key": "locale",
+      "source": "Ouest France.fr - L'actualité en direct, en continu et en images",
+      "titre": "Proposition polémique de David Lisnard sur la Bretagne : « Ce découpage va tout à fait dans le sens des attentes des Bretons »",
+      "date": "2026-12-25",
       "ecurie_id": "lisnard",
-      "url": "https://www.lemonde.fr/idees/article/2026/12/24/securite-sociale-les-grands-perdants-de-la-tronconneuse-lisnard-seraient-les-assures-et-les-grands-gagnants-les-compagnies-d-assurances_6825074_3232.html",
-      "resume": "Quatre médecins, dont André Grimaldi et Mady Denantes, expliquent, dans une tribune au « Monde », pourquoi la proposition de David Lisnard, candidat (Nouvelle Energie) à la présidentielle, de mettre la « Sécu » en concurrence avec les assurances privées conduirait à la fin de son principe fondateur."
+      "url": "https://www.ouest-france.fr/politique/david-lisnard/proposition-polemique-de-david-lisnard-sur-la-bretagne-ce-decoupage-va-tout-a-fait-dans-le-sens-des-attentes-des-bretons-a86a1204-febc-11f1-941a-fad2d65d6924?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
+      "resume": "Courrier des lectrices et des lecteurs. « Le redécoupage des régions et des départements proposé par le candidat à la présidentielle David Lisnard vise à redonner une réelle liberté aux collectivités territoriales, tout en rationalisant leur organisation. »"
     },
     {
-      "key": "nationale",
-      "source": "Politique : Toute l’actualité sur Le Monde.fr.",
-      "titre": "Pour passer à la VIᵉ République, Jean-Luc Mélenchon assume le recours contesté à l’article 11 de la Constitution",
+      "key": "franceinfo",
+      "source": "franceinfo- Politique",
+      "titre": "La France insoumise estime que la modification des dates de la présidentielle engendrera un surcoût de \"1,4 à 2 millions d'euros\" pour la campagne de Jean-Luc Mélenchon",
       "date": "2026-12-24",
       "ecurie_id": "melenchon",
-      "url": "https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/24/pour-passer-a-la-vi-republique-jean-luc-melenchon-assume-de-passer-outre-l-avis-du-conseil-constitutionnel_6825048_6205049.html",
-      "resume": "S’il est élu président, le candidat insoumis envisage de convoquer un référendum via cet article du texte fondamental. Une voie de passage contestée par une large majorité des constitutionnalistes interrogés par « Le Monde », et par le Conseil constitutionnel lui-même."
-    },
-    {
-      "key": "nationale",
-      "source": "Politique : Toute l’actualité sur Le Monde.fr.",
-      "titre": "Présidentielle 2027 : à quatre mois de l’élection, les « modérés » cherchent toujours leur candidat",
-      "date": "2026-12-24",
-      "ecurie_id": "attal",
-      "url": "https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/24/presidentielle-2027-a-quatre-mois-de-l-election-les-moderes-cherchent-toujours-leur-candidat_6825038_6205049.html",
-      "resume": "Alors qu’Edouard Philippe et Gabriel Attal ont, jusqu’à présent, mené campagne à droite, le MoDem et de nombreux macronistes sont persuadés que la clé de l’élection à venir se trouve auprès des électeurs de droite et de gauche captés par Emmanuel Macron en 2017 et 2022."
-    },
-    {
-      "key": "nationale",
-      "source": "Politique : Toute l’actualité sur Le Monde.fr.",
-      "titre": "« Avec le chèque éducation, le risque est de passer du libre choix de l’établissement par les parents au libre choix des élèves par l’établissement »",
-      "date": "2026-12-23",
-      "ecurie_id": "lisnard",
-      "url": "https://www.lemonde.fr/idees/article/2026/12/23/avec-le-cheque-education-le-risque-est-de-passer-du-libre-choix-de-l-etablissement-par-les-parents-au-libre-choix-des-eleves-par-l-etablissement_6824899_3232.html",
-      "resume": "L’historien de l’éducation Sylvain Charat analyse, dans une tribune au « Monde », la proposition du candidat à l’élection présidentielle David Lisnard d’instaurer un chèque éducation. Il estime que la mise en concurrence n’est pas une priorité de l’éducation nationale."
-    },
-    {
-      "key": "franceinfo",
-      "source": "franceinfo- Politique",
-      "titre": "Présidentielle 2027 : \"On a un dilemme qui est assez grave\", estime Andréa Kotarac, porte-parole de la campagne de Marine Le Pen",
-      "date": "2026-12-24",
-      "ecurie_id": "lepen",
-      "url": "https://www.franceinfo.fr/politique/presidentielle-2027-on-a-un-dilemme-qui-est-assez-grave-estime-andrea-kotarac-porte-parole-de-la-campagne-de-marine-le-pen_8342552.html#xtor=RSS-3-%5Bpolitique%5D",
-      "resume": "Invité des \"4 Vérités\" jeudi 24 décembre, Andréa Kotarac, porte-parole de la campagne de Marine Le Pen, est revenu sur la possibilité pour la candidate du RN de renoncer à son pourvoi en cassation à l'approche de l'élection présidentielle."
-    },
-    {
-      "key": "franceinfo",
-      "source": "franceinfo- Politique",
-      "titre": "Les adhésions à la Ligue des droits de l'homme explosent depuis qu'elle a été critiquée par Marine Le Pen",
-      "date": "2026-12-24",
-      "ecurie_id": "lepen",
-      "url": "https://www.franceinfo.fr/politique/marine-le-pen/les-adhesions-a-la-ligue-des-droits-de-l-homme-explosent-depuis-qu-elle-a-ete-critiquee-par-marine-le-pen_8342513.html#xtor=RSS-3-%5Bpolitique%5D",
-      "resume": "Depuis l'annonce de Marine Le Pen de vouloir couper les subventions des \"associations politisées\", la Ligue des droits de l'homme a obtenu un peu plus de 1 500 nouvelles adhésions, apprend France Culture jeudi."
-    },
-    {
-      "key": "franceinfo",
-      "source": "franceinfo- Politique",
-      "titre": "Budget : \"peut-être aurait-on pu résister au RN sur les retraites\", déclare Agnès Pannier-Runacher",
-      "date": "2026-12-23",
-      "ecurie_id": "attal",
-      "url": "https://www.franceinfo.fr/politique/budget-peut-etre-aurait-on-pu-resister-au-rn-sur-les-retraites-declare-agnes-pannier-runacher_8341826.html#xtor=RSS-3-%5Bpolitique%5D",
-      "resume": "Agnès Pannier-Runacher, députée du Pas-de-Calais, ancienne ministre de la Transition écologique, liste trois mesures du budget 2027, qu’elle qualifie de \"très mauvais\" : indemnités de licenciement taxées, contrats photovoltaïques stoppés, retraites indexées. Cette dernière mesure prouvant que le gouvernement a cédé au Rassemblement national. Elle a co-participé au programme du candidat Gabriel Attal."
-    },
-    {
-      "key": "franceinfo",
-      "source": "franceinfo- Politique",
-      "titre": "Les dates de l'élection présidentielle avancées d'une semaine, le scrutin aura lieu les 11 et 25 avril, annonce l'Elysée",
-      "date": "2026-12-23",
-      "ecurie_id": "melenchon",
-      "url": "https://www.franceinfo.fr/elections/les-dates-de-l-election-presidentielle-avancees-d-une-semaine-le-scrutin-aura-lieu-les-11-et-25-avril-annonce-l-elysee_8341496.html#xtor=RSS-3-%5Bpolitique%5D",
-      "resume": "A l'exception de Jean-Luc Mélenchon, les candidats à la présidentielle plaidaient pour un changement des dates afin d'éviter que le second tour n'intervienne au lendemain du 1er-Mai et des manifestations. Après plusieurs semaines de tergiversations, l'exécutif a finalement fait droit à leur demande."
+      "url": "https://www.franceinfo.fr/elections/presidentielle/la-france-insoumise-estime-que-la-modification-des-dates-de-la-presidentielle-engendra-un-surcout-de-1-4-a-2-millions-d-euros-pour-la-campagne-de-jean-luc-melenchon_8343149.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "Le candidat insoumis avait dénoncé une situation \"insupportable\" mercredi après la décision de l'Elysée d'avancer les dates du scrutin aux 11 et 25 avril 2027."
     }
   ],
   "ticker": [
