@@ -1,5 +1,48 @@
 [
   {
+    "date": "2026-12-26",
+    "titre": "Teddy Riner en Guadeloupe, désaccords socialistes autour de Raphaël Glucksmann",
+    "points": [
+      {
+        "titre": "Teddy Riner commence sa tournée des Antilles",
+        "texte": "Le candidat à la présidentielle est arrivé en Guadeloupe samedi. Son programme prévoit des échanges avec les élus locaux et un premier grand meeting en soirée, à l’heure guadeloupéenne. Ce rassemblement est annoncé après minuit à Paris, le 27 décembre. Le déplacement est aussi l’occasion de rechercher des parrainages, nécessaires pour pouvoir se présenter à l’élection.",
+        "sources": [
+          [
+            "Agenda officiel de Teddy Riner",
+            "https://www.riner2027.fr/evenement/rencontre-elus-guadeloupe"
+          ],
+          [
+            "La Dépêche du Midi",
+            "https://www.ladepeche.fr/2026/12/26/direct-presidentielle-2027-je-suis-le-candidat-du-peuple-assure-teddy-riner-avant-son-premier-meeting-de-campagne-ce-soir-en-guadeloupe-13718878.php"
+          ],
+          [
+            "Euronews / AFP",
+            "https://fr.euronews.com/2026/12/26/presidentielle-francaise-teddy-riner-veut-relancer-sa-campagne-a-6-000-kilometres-de-paris"
+          ],
+          [
+            "Entrevue – programme annoncé",
+            "https://entrevue.fr/presidentielle-2027/teddy-riner-en-guadeloupe-meeting-vie-chere-et-acces-a-leau-au-programme/"
+          ]
+        ]
+      },
+      {
+        "titre": "Des militants socialistes contestent la stratégie de Glucksmann",
+        "texte": "Dans une tribune publiée samedi par Libération, 140 militants socialistes reprochent au candidat de Place publique d’avoir rapproché LFI et le Rassemblement national lors de son meeting du 6 décembre. Ils craignent que cette stratégie complique le rassemblement futur de la gauche. Manuel Bompard, coordinateur de LFI, a salué leur texte. Cette prise de position des signataires ne constitue pas un changement de ligne officiel du Parti socialiste.",
+        "sources": [
+          [
+            "Le Parisien",
+            "https://www.leparisien.fr/elections/presidentielle/une-faute-morale-raphael-glucksmann-critique-par-des-militants-socialistes-apres-avoir-mis-un-signe-egal-entre-lfi-et-lextreme-droite-26-12-2026-EPD6UFZDRFGBRMTQA2LEFJFPLY.php"
+          ],
+          [
+            "La Dépêche du Midi",
+            "https://www.ladepeche.fr/2026/12/26/direct-presidentielle-2027-je-suis-le-candidat-du-peuple-assure-teddy-riner-avant-son-premier-meeting-de-campagne-ce-soir-en-guadeloupe-13718878.php"
+          ]
+        ]
+      }
+    ],
+    "suite": "Dimanche 27 décembre, Teddy Riner doit poursuivre ses rencontres en Guadeloupe, notamment sur le coût de la vie et les difficultés d’accès à l’eau. Les propositions concrètes et la tenue effective des rendez-vous restent à vérifier."
+  },
+  {
     "date": "2026-12-25",
     "titre": "Noël en campagne : Mélenchon mobilise ses soutiens, Bercy veut éclairer le débat budgétaire",
     "points": [
