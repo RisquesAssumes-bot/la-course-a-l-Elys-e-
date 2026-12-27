@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-27",
+    "titre": "Riner propose un plan pour l’eau, des soutiens de Villepin sollicitent les maires et Hollande réserve sa décision",
+    "points": [
+      {
+        "titre": "En Guadeloupe, Teddy Riner présente ses propositions sur l’eau et les prix",
+        "texte": "Lors de son premier meeting, samedi soir en Guadeloupe, déjà dimanche à Paris, Teddy Riner a promis de lancer s’il est élu un plan de cinq ans pour l’eau. Face aux coupures répétées, il veut associer les pouvoirs publics et des entreprises privées. Pour limiter le coût des courses en outre-mer, il propose que les associations de consommateurs choisissent dix produits essentiels. Les préfets négocieraient ensuite un prix maximal avec les distributeurs pour chacun de ces produits.",
+        "sources": [
+          [
+            "RCI Guadeloupe",
+            "https://rci.fm/deuxiles/infos/Politique/Presidentielle-2027-en-Guadeloupe-Teddy-Riner-promet-un-plan-pour-leau-et-des-prix"
+          ],
+          [
+            "La Dépêche du Midi",
+            "https://www.ladepeche.fr/2026/12/27/presidentielle-2027-est-ce-que-je-dois-mexcuser-detre-noir-sportif-et-davoir-reussi-en-guadeloupe-teddy-riner-defend-la-legitimite-de-sa-candidature-a-13721464.php"
+          ],
+          [
+            "Agenda de campagne de Teddy Riner",
+            "https://www.riner2027.fr/evenement/rencontre-teddyriner-guadeloupe"
+          ]
+        ]
+      },
+      {
+        "titre": "120 personnalités appellent les maires à parrainer Dominique de Villepin",
+        "texte": "Dans un texte publié dimanche par La Tribune Dimanche, 63 élus et responsables politiques et 57 membres de la société civile soutiennent l’ancien Premier ministre. Ils demandent aux maires de l’aider à se présenter au premier tour. Les 120 signatures au bas de la tribune ne comptent pas comme des parrainages officiels.",
+        "sources": [
+          [
+            "La Dépêche du Midi",
+            "https://www.ladepeche.fr/2026/12/27/presidentielle-2027-un-double-medaille-olympique-un-petit-neveu-de-charles-de-gaulle-120-personnalites-publient-une-tribune-en-soutien-a-dominique-de-13721596.php"
+          ],
+          [
+            "Entrevue",
+            "https://entrevue.fr/presidentielle-2027/presidentielle-2027-120-personnalites-appellent-a-la-victoire-de-dominique/"
+          ]
+        ]
+      },
+      {
+        "titre": "François Hollande laisse ouverte la question de sa candidature",
+        "texte": "Dans un entretien au podcast Contrechamp de Paris Match relayé dimanche par La Dépêche du Midi, l’ancien président a dit vouloir prendre part à la campagne. Il n’a pas précisé sous quelle forme. Il estime notamment que Raphaël Glucksmann doit encore démontrer sa capacité à atteindre le second tour.",
+        "sources": [
+          [
+            "La Dépêche du Midi – entretien rapporté à 22 h 11",
+            "https://www.ladepeche.fr/2026/12/27/direct-presidentielle-2027-teddy-riner-defend-la-legitimite-de-sa-candidature-au-cours-dun-premier-meeting-de-campagne-en-guadeloupe-13720915.php"
+          ]
+        ]
+      }
+    ],
+    "suite": "À suivre fin janvier ou début février 2027. C’est la période évoquée par François Hollande pour préciser son engagement. Il n’a pas fixé de date exacte."
+  },
+  {
     "date": "2026-12-26",
     "titre": "Teddy Riner en Guadeloupe, désaccords socialistes autour de Raphaël Glucksmann",
     "points": [
