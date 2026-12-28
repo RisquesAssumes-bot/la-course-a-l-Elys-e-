@@ -1,5 +1,58 @@
 [
   {
+    "date": "2026-12-28",
+    "titre": "Glucksmann annonce des promesses de parrainages, Lisnard défend le septennat et les candidats réagissent aux frappes sur Cuba",
+    "points": [
+      {
+        "titre": "Glucksmann dit disposer de plus de 1 000 promesses de parrainages",
+        "texte": "Selon son équipe, interrogée par Le Parisien lundi, le candidat soutenu par le Parti socialiste a dépassé le millier de promesses de signatures d’élus. Pour être officiellement candidat, il faut au moins 500 parrainages valides. Les intentions de signature annoncées par son équipe restent à concrétiser et à faire valider par le Conseil constitutionnel.",
+        "sources": [
+          [
+            "Le Parisien – entretien avec le responsable des parrainages",
+            "https://www.leparisien.fr/elections/presidentielle/presidentielle-2027-raphael-glucksmann-depasse-les-1-000-promesses-de-parrainages-delus-28-12-2026-BOW4ICOSTZAU7BE5XHQACYSOTE.php"
+          ],
+          [
+            "La Dépêche du Midi",
+            "https://www.ladepeche.fr/2026/12/28/direct-presidentielle-2027-emmanuel-macron-va-presenter-ses-derniers-voeux-aux-francais-en-tant-que-president-ce-jeudi-31-decembre-13722366.php"
+          ]
+        ]
+      },
+      {
+        "titre": "David Lisnard propose un mandat présidentiel de sept ans",
+        "texte": "Dans un entretien publié lundi par Le Grand Continent, le maire de Cannes propose de remplacer le mandat présidentiel de cinq ans par un mandat de sept ans, renouvelable une fois. Il se dit également favorable à un recours important aux ordonnances pour réformer rapidement. Le changement de durée du mandat nécessiterait une révision de la Constitution.",
+        "sources": [
+          [
+            "Le Grand Continent – entretien intégral",
+            "https://legrandcontinent.eu/fr/2026/12/28/comment-david-lisnard-veut-presider-la-france-entretien-exclusif/"
+          ],
+          [
+            "La Dépêche du Midi",
+            "https://www.ladepeche.fr/2026/12/28/direct-presidentielle-2027-emmanuel-macron-va-presenter-ses-derniers-voeux-aux-francais-en-tant-que-president-ce-jeudi-31-decembre-13722366.php"
+          ]
+        ]
+      },
+      {
+        "titre": "Plusieurs candidats condamnent les frappes américaines sur Cuba",
+        "texte": "Jean-Luc Mélenchon, Raphaël Glucksmann, Édouard Philippe et Marine Le Pen ont tous critiqué lundi l’intervention militaire américaine. Mélenchon et Philippe ont notamment demandé une action à l’ONU. Cette convergence sur la condamnation des frappes ne signifie pas que leurs positions de politique étrangère soient identiques.",
+        "sources": [
+          [
+            "Euronews",
+            "https://fr.euronews.com/2026/12/28/glucksmann-bompard-loiseau-premieres-reactions-francaises-a-la-frappe-americaine-sur-cuba"
+          ],
+          [
+            "Mediapart",
+            "https://www.mediapart.fr/journal/fil-dactualites/281226/cuba-l-attaque-americaine-unanimement-condamnee-de-melenchon-le-pen"
+          ],
+          [
+            "La Dépêche du Midi",
+            "https://www.ladepeche.fr/2026/12/28/direct-presidentielle-2027-emmanuel-macron-va-presenter-ses-derniers-voeux-aux-francais-en-tant-que-president-ce-jeudi-31-decembre-13722366.php"
+          ]
+        ]
+      }
+    ],
+    "suite": "Jeudi 31 décembre à 20 h, Emmanuel Macron doit prononcer ses derniers vœux de Nouvel An en tant que président, selon Le Parisien. Cette allocution sera à suivre pour les annonces concernant la fin de son mandat."
+  },
+  {
     "date": "2026-12-27",
     "titre": "Riner propose un plan pour l’eau, des soutiens de Villepin sollicitent les maires et Hollande réserve sa décision",
     "points": [
