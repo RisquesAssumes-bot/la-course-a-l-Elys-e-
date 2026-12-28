@@ -1,5 +1,5 @@
 {
-  "derniere_maj": "2026-12-26T14:37:25+01:00",
+  "derniere_maj": "2026-12-28T18:09:17+01:00",
   "source_sondages": "Moyenne agrégée (Elabe / Ipsos / Ifop — déc. 2026, marge d'erreur ±2 à 3 pts)",
   "ecuries": [
     {
@@ -119,20 +119,29 @@
     {
       "key": "nationale",
       "source": "Politique : Toute l’actualité sur Le Monde.fr.",
-      "titre": "Présidentielle 2027 : l’avenir incertain d’Ambroise de Rancourt, artisan de la « normalisation » de Marine Le Pen",
-      "date": "2026-12-26",
+      "titre": "Présidentielle 2027 : la conversion de Marine Le Pen à la retraite par capitalisation laisse toujours des questions en suspens",
+      "date": "2026-12-28",
       "ecurie_id": "lepen",
-      "url": "https://www.lemonde.fr/politique/article/2026/12/26/presidentielle-2027-l-avenir-incertain-d-ambroise-de-rancourt-artisan-de-la-normalisation-de-marine-le-pen_6825464_823448.html",
-      "resume": "L’énarque passé par la gauche radicale est dépossédé de son rôle de coordinateur du programme du RN depuis la condamnation en appel de Marine Le Pen. Mis à l’écart, il a aussi été ciblé et perquisitionné dans l’enquête sur les fuites en provenance du ministère de l’intérieur."
+      "url": "https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/28/presidentielle-2027-la-conversion-de-marine-le-pen-a-la-retraite-par-capitalisation-laisse-toujours-des-questions-en-suspens_6825988_6205049.html",
+      "resume": "Le projet porté par le Rassemblement national pour compléter le régime par répartition inquiète les professionnels du logement et de la formation professionnelle, dont les fonds seront mis à contribution."
     },
     {
       "key": "franceinfo",
       "source": "franceinfo- Politique",
-      "titre": "Premier cercle cannois, famille libérale et figures médiatiques : on vous présente la galaxie David Lisnard pour la présidentielle",
-      "date": "2026-12-26",
-      "ecurie_id": "lisnard",
-      "url": "https://www.franceinfo.fr/elections/premier-cercle-cannois-famille-liberale-et-figures-mediatiques-on-vous-presente-la-galaxie-david-lisnard-pour-la-presidentielle_8338409.html#xtor=RSS-3-%5Bpolitique%5D",
-      "resume": "Au fur et à mesure de sa vie publique, le candidat libéral à l'Elysée s'est constitué un réseau d'amis solide et dévoué, qui va devoir s'ouvrir aux récents soutiens, parmi lesquels on trouve, en dehors de la sphère politique, Patrick Sébastien."
+      "titre": "La course à la présidentielle des petits candidats",
+      "date": "2026-12-28",
+      "ecurie_id": "retailleau",
+      "url": "https://www.franceinfo.fr/elections/la-course-a-la-presidentielle-des-petits-candidats_8347433.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "L’élection présidentielle approche à grands pas, et avec elle la course aux parrainages des petits candidats. Teddy Riner, Bruno Retailleau, Natacha Polony… Pour chacun d’entre eux, il faut être crédible, installer sa candidature dans le paysage avant qu’il ne soit trop tard."
+    },
+    {
+      "key": "franceinfo",
+      "source": "franceinfo- Politique",
+      "titre": "Dire que \"la France pourrait continuer à maintenir ses aides financières à destination de l'Ukraine, c'est tout simplement mentir\" affirme Gaëtan Dussausaye, porte-parole de la campagne du RN",
+      "date": "2026-12-28",
+      "ecurie_id": "lepen",
+      "url": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/dire-que-la-france-pourrait-continuer-a-maintenir-ses-aides-financieres-a-destination-de-l-ukraine-c-est-tout-simplement-mentir-affirme-gaetan-dussausaye-porte-parole-de-la-campagne-du-rn_8346875.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "Si Marine Le Pen est élue présidente, la France soutiendra Kiev \"par d'autres voies qui existent : les voies diplomatiques, les voies de formation militaire, les voies de logistique\", assure le député RN des Vosges, lundi sur France Inter."
     }
   ],
   "ticker": [
