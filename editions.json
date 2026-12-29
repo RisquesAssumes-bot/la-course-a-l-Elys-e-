@@ -1,5 +1,58 @@
 [
   {
+    "date": "2026-12-29",
+    "titre": "Les congés parentaux au programme de LFI, un rapprochement Lisnard-Knafo contesté et de nouvelles réactions sur Cuba",
+    "points": [
+      {
+        "titre": "LFI réaffirme son projet de congé de vingt semaines pour chaque parent",
+        "texte": "Clémence Guetté, responsable du programme de La France insoumise, a rappelé mardi une mesure du plan pour l’enfance présenté en novembre. En cas de victoire de Jean-Luc Mélenchon, elle prévoit de remplacer les congés de maternité et de paternité par un congé obligatoire de vingt semaines pour chacun des deux parents. Le montant des indemnités et le coût de la mesure restent à préciser.",
+        "sources": [
+          [
+            "Plan pour l’enfance de Jean-Luc Mélenchon, novembre 2026",
+            "https://melenchon2027.fr/wp-content/uploads/2026/11/PLAN-ENFANCE_ST.pdf#page=25"
+          ],
+          [
+            "La Dépêche du Midi – déclaration du 29 décembre",
+            "https://www.ladepeche.fr/2026/12/29/presidentielle-2027-jean-luc-melenchon-veut-remplacer-les-conges-paternite-et-maternite-par-un-conge-daccueil-de-lenfant-dune-duree-de-20-semaines-et-13724138.php"
+          ]
+        ]
+      },
+      {
+        "titre": "Un soutien de David Lisnard pose des conditions à un rapprochement avec Sarah Knafo",
+        "texte": "Guillaume Kasbarian, ancien ministre et soutien du candidat de Nouvelle Énergie, a expliqué sur RTL qu’un rapprochement était difficile compte tenu des alliances de l’eurodéputée Reconquête, notamment avec les élus du parti allemand d’extrême droite AfD au Parlement européen. Il reconnaît des points communs sur l’économie. Aucun accord de ralliement n’a été annoncé dans cet entretien.",
+        "sources": [
+          [
+            "RTL – entretien avec Guillaume Kasbarian",
+            "https://www.rtl.fr/actu/politique/il-y-a-une-ligne-rouge-l-ancien-minstre-guillaume-kasbarian-soutien-de-david-lisnard-estime-sur-rtl-que-l-alliance-europeenne-de-sarah-knafo-empeche-tout-rapprochement-pour-2027-7900711404"
+          ],
+          [
+            "BFMTV",
+            "https://www.bfmtv.com/politique/elections/presidentielle/une-ligne-rouge-soutien-de-david-lisnard-guillaume-kasbarian-exclut-un-rapprochement-avec-sarah-knafo-en-raison-de-son-alliance-avec-l-afd-au-parlement-europeen_AV-202612290177.html"
+          ]
+        ]
+      },
+      {
+        "titre": "Dominique de Villepin et Teddy Riner condamnent à leur tour les frappes sur Cuba",
+        "texte": "Après les réactions de plusieurs candidats lundi, Dominique de Villepin a critiqué sur LCI l’intervention américaine, qu’il considère comme une menace pour l’ordre international. Teddy Riner a lui aussi dénoncé les frappes mardi sur X et demandé à la France d’agir au Conseil de sécurité de l’ONU. Ces déclarations précisent leurs positions sur le rôle de la France face à cette crise.",
+        "sources": [
+          [
+            "Le Parisien – Dominique de Villepin",
+            "https://www.leparisien.fr/elections/presidentielle/presidentielle-2027-dominique-de-villepin-accuse-washington-de-destabiliser-lordre-mondial-apres-les-frappes-a-cuba-29-12-2026-UVXARBZBOJDXRDTQKS2R76WMLU.php"
+          ],
+          [
+            "Le Parisien – Teddy Riner",
+            "https://www.leparisien.fr/elections/presidentielle/presidentielle-2027-une-ligne-rouge-a-ete-franchie-fustige-teddy-riner-apres-les-frappes-americaines-sur-cuba-29-12-2026-AQRDROWGIFE4BDVGD76AXBX2MY.php"
+          ],
+          [
+            "La Dépêche du Midi",
+            "https://www.ladepeche.fr/2026/12/29/direct-presidentielle-2027-emmanuel-macron-sapprete-a-faire-son-bilan-devant-les-francais-pour-ses-derniers-voeux-je-serai-jusqua-la-derniere-seconde-13723634.php"
+          ]
+        ]
+      }
+    ],
+    "suite": "Jeudi 31 décembre à 20 h, Emmanuel Macron doit présenter ses derniers vœux de Nouvel An comme président. Il faudra distinguer les annonces effectives de cette allocution des intentions qui lui sont prêtées avant sa prise de parole."
+  },
+  {
     "date": "2026-12-28",
     "titre": "Glucksmann annonce des promesses de parrainages, Lisnard défend le septennat et les candidats réagissent aux frappes sur Cuba",
     "points": [
