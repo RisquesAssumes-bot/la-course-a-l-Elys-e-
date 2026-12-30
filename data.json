@@ -1,5 +1,5 @@
 {
-  "derniere_maj": "2026-12-29T16:21:46+01:00",
+  "derniere_maj": "2026-12-30T15:39:10+01:00",
   "source_sondages": "Moyenne agrégée (Elabe / Ipsos / Ifop — déc. 2026, marge d'erreur ±2 à 3 pts)",
   "ecuries": [
     {
@@ -117,31 +117,40 @@
   ],
   "actualites": [
     {
-      "key": "locale",
-      "source": "Ouest France.fr - L'actualité en direct, en continu et en images",
-      "titre": "Présidentielle 2027 : l’équipe de campagne de Raphaël Glucksmann annonce avoir dépassé les 1 000 promesses de parrainage d’élus",
-      "date": "2026-12-29",
-      "ecurie_id": "glucksmann",
-      "url": "https://www.ouest-france.fr/elections/presidentielle/presidentielle-2027-lequipe-de-campagne-de-raphael-glucksmann-annonce-avoir-depasse-les-1-000-promesses-de-parrainage-delus-b7154d28-038f-11f2-9efb-48a3d252f214?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
-      "resume": "La course aux parrainages à la présidentielle bat son plein. Le candidat du Parti socialiste et de Place publique, Raphaël Glucksmann, a déjà enregistré plus de 1 000 intentions de parrainage, selon son équipe de campagne. Soit le double du minimum requis pour pouvoir se présenter au mois d’avril prochain. Reste à convertir ces promesses en signatures valides avant la date limite du 5 mars 2027."
+      "key": "nationale",
+      "source": "Politique : Toute l’actualité sur Le Monde.fr.",
+      "titre": "Présidentielle 2027 : l’inquiétante offensive contre la Constitution et le Conseil constitutionnel",
+      "date": "2026-12-30",
+      "ecurie_id": "lepen",
+      "url": "https://www.lemonde.fr/idees/article/2026/12/30/presidentielle-2027-l-inquietante-offensive-contre-la-constitution-et-le-conseil-constitutionnel_6826577_3232.html",
+      "resume": "Marine Le Pen et David Lisnard – et, dans une moindre mesure, Jean-Luc Mélenchon – multiplient les propositions pour passer outre le texte de 1958 et contestent le travail des juges constitutionnels. Un combat qui signe une régression démocratique."
+    },
+    {
+      "key": "nationale",
+      "source": "Politique : Toute l’actualité sur Le Monde.fr.",
+      "titre": "Présidentielle 2027 : l’inquiétante offensive contre la Constitution et le Conseil constitutionnel",
+      "date": "2026-12-30",
+      "ecurie_id": "melenchon",
+      "url": "https://www.lemonde.fr/idees/article/2026/12/30/presidentielle-2027-l-inquietante-offensive-contre-la-constitution-et-le-conseil-constitutionnel_6826577_3232.html",
+      "resume": "Marine Le Pen et David Lisnard – et, dans une moindre mesure, Jean-Luc Mélenchon – multiplient les propositions pour passer outre le texte de 1958 et contestent le travail des juges constitutionnels. Un combat qui signe une régression démocratique."
+    },
+    {
+      "key": "nationale",
+      "source": "Politique : Toute l’actualité sur Le Monde.fr.",
+      "titre": "Présidentielle 2027 : l’inquiétante offensive contre la Constitution et le Conseil constitutionnel",
+      "date": "2026-12-30",
+      "ecurie_id": "lisnard",
+      "url": "https://www.lemonde.fr/idees/article/2026/12/30/presidentielle-2027-l-inquietante-offensive-contre-la-constitution-et-le-conseil-constitutionnel_6826577_3232.html",
+      "resume": "Marine Le Pen et David Lisnard – et, dans une moindre mesure, Jean-Luc Mélenchon – multiplient les propositions pour passer outre le texte de 1958 et contestent le travail des juges constitutionnels. Un combat qui signe une régression démocratique."
     },
     {
       "key": "franceinfo",
       "source": "franceinfo- Politique",
-      "titre": "L'équipe de campagne de Raphaël Glucksmann annonce avoir \"enregistré 1 000 intentions de parrainage\" en vue de la présidentielle",
-      "date": "2026-12-29",
-      "ecurie_id": "glucksmann",
-      "url": "https://www.franceinfo.fr/elections/presidentielle/candidats/l-equipe-de-campagne-de-raphael-glucksmann-annonce-avoir-enregistre-1-000-intentions-de-parrainage-en-vue-de-la-presidentielle_8348381.html#xtor=RSS-3-%5Bpolitique%5D",
-      "resume": "La date limite de dépôt des parrainages a été avancée d'une semaine, après le décalage des dates de l'élection présidentielle. Elle est désormais fixée au 5 mars 2027."
-    },
-    {
-      "key": "franceinfo",
-      "source": "franceinfo- Politique",
-      "titre": "La course à la présidentielle des petits candidats",
-      "date": "2026-12-28",
-      "ecurie_id": "retailleau",
-      "url": "https://www.franceinfo.fr/elections/la-course-a-la-presidentielle-des-petits-candidats_8347433.html#xtor=RSS-3-%5Bpolitique%5D",
-      "resume": "L’élection présidentielle approche à grands pas, et avec elle la course aux parrainages des petits candidats. Teddy Riner, Bruno Retailleau, Natacha Polony… Pour chacun d’entre eux, il faut être crédible, installer sa candidature dans le paysage avant qu’il ne soit trop tard."
+      "titre": "Mesures floues, revirements et ambiguïtés idéologiques… La mauvaise passe médiatique de David Lisnard",
+      "date": "2026-12-30",
+      "ecurie_id": "lisnard",
+      "url": "https://www.franceinfo.fr/elections/mesures-floues-revirements-et-convergences-avec-sarah-knafo-la-mauvaise-passe-mediatique-de-david-lisnard_8349041.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "En tête des sondages dans son camp, David Lisnard traverse pourtant une zone de turbulences. Entre ses explications confuses sur les retraites, son flou sur l'interdiction du voile et ses éloges envers Sarah Knafo, le maire de Cannes peine à clarifier sa politique."
     }
   ],
   "ticker": [
