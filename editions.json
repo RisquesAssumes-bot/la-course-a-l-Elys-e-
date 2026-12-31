@@ -1,5 +1,58 @@
 [
   {
+    "date": "2026-12-30",
+    "titre": "Les budgets 2027 validés, LFI réaffirme son projet ferroviaire et le calendrier électoral se précise",
+    "points": [
+      {
+        "titre": "Les budgets de l’État et de la Sécurité sociale franchissent le contrôle constitutionnel",
+        "texte": "Le Conseil constitutionnel a validé mercredi l’essentiel des deux budgets pour 2027. Il a toutefois écarté la pénalité prévue pour les rendez-vous médicaux non honorés, faute d’un encadrement suffisant. Le Premier ministre Sébastien Lecornu demande désormais aux candidats à la présidentielle de préciser les modifications budgétaires qu’ils souhaitent apporter après l’élection et leur financement.",
+        "sources": [
+          [
+            "LCP",
+            "https://lcp.fr/actualites/budgets-de-l-etat-et-de-la-secu-le-conseil-constitutionnel-valide-l-essentiel-des-deux"
+          ],
+          [
+            "TF1 Info",
+            "https://www.tf1info.fr/economie/l-essentiel-des-budgets-de-l-etat-et-de-la-securite-sociale-pour-2027-valide-par-le-conseil-constitutionnel-2485647.html"
+          ]
+        ]
+      },
+      {
+        "titre": "La France insoumise réaffirme son projet pour le rail",
+        "texte": "Clémence Guetté, responsable du programme de LFI, a rappelé mercredi que Jean-Luc Mélenchon souhaite renforcer le caractère public de la SNCF et mettre fin à la concurrence entre opérateurs sur les lignes ferroviaires. Cette orientation figure déjà dans le programme du mouvement. La SNCF appartient actuellement à l’État. Le projet concerne donc aussi l’organisation du marché ferroviaire, qui devrait être modifiée en cas de mise en œuvre.",
+        "sources": [
+          [
+            "La Dépêche du Midi – déclaration de Clémence Guetté",
+            "https://www.ladepeche.fr/2026/12/30/direct-presidentielle-2027-emmanuel-macron-va-faire-le-bilan-de-ses-deux-mandats-ce-jeudi-13724893.php"
+          ],
+          [
+            "L’Avenir en commun – chapitre transports",
+            "https://programme.lafranceinsoumise.fr/wp-content/uploads/2025/avenir_en_commun_2025.pdf#page=49"
+          ]
+        ]
+      },
+      {
+        "titre": "Présidentielle avancée : les échéances électorales à retenir",
+        "texte": "Dans un article publié mercredi, Le Monde détaille les conséquences des dates annoncées le 23 décembre : les tours auront lieu les 11 et 25 avril 2027. Les délais de préparation du scrutin sont donc raccourcis. Pour les personnes qui ne sont pas encore inscrites sur les listes électorales, la date limite générale est le 5 mars, avec des exceptions prévues pour certaines situations, notamment les jeunes majeurs et les déménagements récents.",
+        "sources": [
+          [
+            "Le Monde – analyse du 30 décembre",
+            "https://www.lemonde.fr/politique/article/2026/12/30/presidentielle-2027-les-contraintes-que-creent-les-nouvelles-dates-du-scrutin_6826549_823448.html"
+          ],
+          [
+            "Élysée – communiqué du 23 décembre",
+            "https://www.elysee.fr/emmanuel-macron/2026/12/23/communique-de-presse-1"
+          ],
+          [
+            "Service Public – dates d’inscription",
+            "https://www.service-public.gouv.fr/particuliers/vosdroits/F34240?wpmobileexternal=true"
+          ]
+        ]
+      }
+    ],
+    "suite": "Ce jeudi 31 décembre à 20 h, Emmanuel Macron prononcera ses derniers vœux de Nouvel An comme président. Les éventuelles annonces sur la fin du mandat et les prochaines échéances électorales seront à distinguer du bilan présenté."
+  },
+  {
     "date": "2026-12-29",
     "titre": "Les congés parentaux au programme de LFI, un rapprochement Lisnard-Knafo contesté et de nouvelles réactions sur Cuba",
     "points": [
