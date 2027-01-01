@@ -1,5 +1,5 @@
 {
-  "derniere_maj": "2026-12-31T15:50:22+01:00",
+  "derniere_maj": "2027-01-01T16:16:48+01:00",
   "source_sondages": "Moyenne agrégée (Elabe / Ipsos / Ifop — déc. 2026, marge d'erreur ±2 à 3 pts)",
   "ecuries": [
     {
@@ -117,40 +117,13 @@
   ],
   "actualites": [
     {
-      "key": "nationale",
-      "source": "Politique : Toute l’actualité sur Le Monde.fr.",
-      "titre": "Présidentielle 2027 : Marine Le Pen n’a toujours pas décroché d’emprunt bancaire pour financer sa campagne",
+      "key": "franceinfo",
+      "source": "franceinfo- Politique",
+      "titre": "VIDEO. \"Le moment des choix arrive\" : Marine Le Pen forme des vœux \"d'espérance\" à cent jours de la présidentielle",
       "date": "2026-12-31",
       "ecurie_id": "lepen",
-      "url": "https://www.lemonde.fr/economie/article/2026/12/31/presidentielle-2027-marine-le-pen-n-a-toujours-pas-decroche-d-emprunt-bancaire-pour-financer-sa-campagne_6826981_3234.html",
-      "resume": "Le trésorier du Rassemblement national, Kévin Pfeffer, vient d’envoyer un courrier à des dizaines de banques françaises pour solliciter un prêt. La situation pourrait contraindre la candidate à ajuster sa campagne et à décaler certains événements."
-    },
-    {
-      "key": "franceinfo",
-      "source": "franceinfo- Politique",
-      "titre": "Frappes américaines à Cuba, relations avec Jean-Luc Mélenchon, avenir du BHV... Le \"8h30 franceinfo\" de Ian Brossat",
-      "date": "2026-12-31",
-      "ecurie_id": "melenchon",
-      "url": "https://www.franceinfo.fr/replay-radio/8h30-fauvelle-dely/frappes-americaines-a-cuba-relations-avec-jean-luc-melenchon-avenir-du-bhv-le-8h30-franceinfo-de-ian-brossat_8314803.html#xtor=RSS-3-%5Bpolitique%5D",
-      "resume": "Ian Brossat, sénateur de Paris et porte-parole du parti communiste français, est l'invité du \"8h30 franceinfo\" jeudi 31 décembre 2026."
-    },
-    {
-      "key": "franceinfo",
-      "source": "franceinfo- Politique",
-      "titre": "\"Il y aura bien un bulletin de vote Fabien Roussel au premier tour\" de la présidentielle, assure Ian Brossat, directeur de campagne du communiste",
-      "date": "2026-12-31",
-      "ecurie_id": "melenchon",
-      "url": "https://www.franceinfo.fr/elections/presidentielle/candidats/il-y-aura-bien-un-bulletin-de-vote-fabien-roussel-au-premier-tour-assure-ian-brossat-directeur-de-campagne-du-communiste_8351018.html#xtor=RSS-3-%5Bpolitique%5D",
-      "resume": "\"Sur un certain nombre de sujets, nous ne pensons pas la même chose que Jean-Luc Mélenchon\", justifie le sénateur PCF de Paris, jeudi sur franceinfo."
-    },
-    {
-      "key": "franceinfo",
-      "source": "franceinfo- Politique",
-      "titre": "Vrai ou faux. Le baromètre Ifop des personnalités préférées des Français est-il \"très orienté à l'extrême droite\", comme l'affirme LFI ?",
-      "date": "2026-12-31",
-      "ecurie_id": "melenchon",
-      "url": "https://www.franceinfo.fr/replay-radio/le-vrai-du-faux/vrai-ou-faux-le-barometre-ifop-des-personnalites-preferees-des-francais-est-il-tres-oriente-a-l-extreme-droite-comme-l-affirme-lfi_8314845.html#xtor=RSS-3-%5Bpolitique%5D",
-      "resume": "Antoine Léaument, député insoumis de l'Essonne, met en cause la constitution de l'échantillon de ce sondage, alors que Jean-Luc Mélenchon arrive à la 54e place sur 60."
+      "url": "https://www.franceinfo.fr/politique/marine-le-pen/video-le-moment-des-choix-arrive-marine-le-pen-forme-des-v-ux-d-esperance-a-cent-jours-de-la-presidentielle_8351768.html#xtor=RSS-3-%5Bpolitique%5D",
+      "resume": "La candidate du RN estime que l'élection présidentielle doit permettre à la France \"de sortir du déni coupable et de l'inertie exaspérante dans lesquels le pays est plongé\".\""
     }
   ],
   "ticker": [
