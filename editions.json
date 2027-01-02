@@ -1,5 +1,54 @@
 [
   {
+    "date": "2027-01-01",
+    "titre": "À cent jours du premier tour, un remaniement envisagé et la sécurité du scrutin en question",
+    "points": [
+      {
+        "titre": "Un changement de gouvernement envisagé pour fin février",
+        "texte": "TF1 Info et Le Figaro rapportent ce vendredi que Sébastien Lecornu envisage de modifier son équipe ministérielle après la fin des travaux parlementaires, plutôt que début janvier. Certains ministres pourraient ainsi se consacrer à la campagne présidentielle ou préparer d’éventuelles législatives. La date et la composition du futur gouvernement ne sont pas officiellement annoncées.",
+        "sources": [
+          [
+            "TF1 Info",
+            "https://www.tf1info.fr/politique/elections/presidentielle/sebastien-lecornu-devrait-remanier-son-gouvernement-fin-fevrier-a-la-fin-des-travaux-parlementaires-2486015.html"
+          ],
+          [
+            "Le Figaro",
+            "https://www.lefigaro.fr/elections/presidentielles/un-remaniement-du-gouvernement-lecornu-renvoye-a-fin-fevrier-20270101"
+          ]
+        ]
+      },
+      {
+        "titre": "Gabriel Attal détaille ses propositions pour les taxis",
+        "texte": "Le site de campagne de Gabriel Attal a publié le 1er janvier une lettre aux chauffeurs de taxi, datée du 11 décembre et cosignée par Antoine Armand, maire d’Annecy. Ils proposent de renforcer les contrôles des plateformes, de donner davantage de compétences aux communes sur les voitures avec chauffeur (VTC) et d’encadrer les futurs taxis autonomes. Ces propositions ne sont pas des mesures adoptées.",
+        "sources": [
+          [
+            "Site de campagne de Gabriel Attal – courrier intégral",
+            "https://attalpresident.fr/actualites/taxis-courrier-gabriel-attal-antoine-armand"
+          ]
+        ]
+      },
+      {
+        "titre": "La sécurité des machines à voter fait débat",
+        "texte": "Dans son édition du 1er janvier, Le Parisien revient sur la demande d’audit formulée la veille par le Premier ministre auprès de l’agence nationale de cybersécurité (Anssi), après plusieurs attaques contre des services publics. Le contrôle porte notamment sur les machines utilisées dans certains bureaux de vote. Il ne signifie pas qu’un scrutin a été compromis. Pour la présidentielle, il ne s’agit pas de voter à distance sur Internet.",
+        "sources": [
+          [
+            "Le Parisien – analyse du 1er janvier",
+            "https://www.leparisien.fr/elections/presidentielle/presidentielle-2027-doit-on-craindre-des-cyberattaques-sur-le-vote-electronique-01-01-2027-O5HRCMPLJNCI3MNXIYJBM33A5I.php"
+          ],
+          [
+            "BFMTV avec AFP",
+            "https://www.bfmtv.com/police-justice/cyberattaques-sebastien-lecornu-presidera-une-cellule-interministerielle-de-crise-lundi-matin_AD-202701010179.html"
+          ],
+          [
+            "Service Public – modalités de vote",
+            "https://www.service-public.gouv.fr/particuliers/vosdroits/F11257"
+          ]
+        ]
+      }
+    ],
+    "suite": "Lundi 4 janvier, une réunion interministérielle consacrée aux cyberattaques est annoncée. Le premier tour de la présidentielle est fixé au 11 avril et le second au 25 avril."
+  },
+  {
     "date": "2026-12-30",
     "titre": "Les budgets 2027 validés, LFI réaffirme son projet ferroviaire et le calendrier électoral se précise",
     "points": [
